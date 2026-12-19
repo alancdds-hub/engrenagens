@@ -3,7 +3,7 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-Nenhuma.
+**Etapa 0, parte 0.3** · base `20f1c7314fda3c17558c08b2cd2545114e2a59da` · `engrenagens/scripts/nucleo/unidades.gd` (+ `.gd.uid`), `engrenagens/teste/checks/check_unidades.gd` (+ `.gd.uid`), `engrenagens/MAPA.md`, `PROGRESSO.md` · 19/12/2026.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
