@@ -2,7 +2,7 @@
 
 Versão 2, 19/12/2026. Modelo portátil para qualquer projeto: copiar para o repositório novo e trocar o que está entre `<...>`. Substitui o `variascontas.md` (v1). Este arquivo é só o modelo: as conversas do projeto não o leem. A regra viva é o `REGRAS.md` do repositório.
 
-Origem da v2: ajustes e verificações de 19/12/2026 registrados em `docs/regras/mudancas.md` e em `PROGRESSO.md` do repositório engrenagens.
+Origem da v2: ajustes e verificações de 19/12/2026 registrados em `docs/regras/mudancas.md` e em `PROGRESSO.md` do repositório engrenagens. O texto original da v1 não foi comparado linha a linha (não estava acessível ao montar a v2).
 
 ## 1. Ideia
 - O usuário trabalha com várias contas do Claude, **uma de cada vez**. Cada conversa começa sem memória e pode acabar a qualquer momento (limite de tokens).
@@ -102,7 +102,7 @@ Cinco linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** 
 5. Na primeira conversa de cada conta: ela grava a trava (teste de gravação) e confere os comandos de teste no ambiente dela.
 6. Primeiro commit do repositório vazio: com `create_or_update_file`; depois `push_files` funciona.
 
-## 11. O que a v2 acrescenta à v1
+## 11. O que a v2 reúne (ajustes de 19/12/2026)
 - Linha de aviso nas instruções do Projeto (item 1 da seção 9).
 - Trava com base (hash) e arquivos, e conferência da `main` antes de gravar.
 - Dois caminhos de gravação, com `sha`, e releitura do fim dos arquivos.
