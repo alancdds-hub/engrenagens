@@ -3,7 +3,7 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-Nenhuma.
+**Parte 0.4 (câmera orbital e grade; vistas ortográficas se couber)** · base `0bc41efb973ec2c7e90bf706e8732d20b11e24f3` · `engrenagens/scripts/principal.gd`, `engrenagens/scripts/nucleo/camera_orbital.gd` (novo), `engrenagens/teste/checks/check_camera.gd` (novo), `engrenagens/MAPA.md`, `PROGRESSO.md` · 19/12/2026.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
