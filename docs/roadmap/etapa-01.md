@@ -1,0 +1,13 @@
+# Etapa 1: peças e painel de propriedades
+
+Objetivo: criar, selecionar e editar peças. O usuário vê: clica numa peça, o painel abre, digita “2,5 kg” e a peça muda.
+Ler antes: `docs/gdd/jogo.md` e `docs/gdd/unidades.md`.
+
+- 1.1 peça base (`Node3D`): id, tipo, nome, transformação, dados salváveis; lista de peças na cena; peça de teste (cilindro)
+- 1.2 catálogo de materiais (densidade, atrito, cor e brilho); massa automática pelo volume ou manual
+- 1.3 seleção por raio da câmera e contorno de destaque
+- 1.4 mover (setas nos eixos) e girar (anel) com encaixe em cm e em graus
+- 1.5 painel de propriedades (`Control`): campos com unidade, valor digitado com unidade, validação, valores derivados em cinza
+- 1.6 copiar, colar, excluir
+- 1.7 desfazer e refazer
+- 1.8 salvar e carregar projeto (JSON com versão, validar antes de substituir), exportar e importar arquivo, autosave

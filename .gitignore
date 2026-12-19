@@ -1,3 +1,5 @@
-node_modules/
-teste/saida/
+.godot/
+build/
 saida/
+engrenagens/teste/saida/
+*.tmp
