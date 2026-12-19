@@ -12,8 +12,8 @@ Etapa 0, parte 0.2 (modelos em `docs/roadmap/etapa-00.md`): criar `engrenagens/t
 Nenhum aprovado ainda. Só existe a cena mínima da 0.1 (caixa laranja e um texto).
 
 ## A testar pelo usuário
-Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
-- [ ] Parte 0.1: instalar o Godot 4.8 (versão padrão, não a .NET), abrir `engrenagens/project.godot` e apertar F5. Deve aparecer uma caixa laranja sobre fundo cinza e o texto “Engrenagens: projeto aberto (parte 0.1)” no canto. Só foi testado por imagem de software, não no computador do usuário.
+Opcional: o usuário só testa quando for realmente necessário (🔒 em `REGRAS.md`). Marque [x] quando aprovar; o Claude anota aqui tudo o que for útil testar.
+- [ ] (opcional, sem pressa) Parte 0.1: instalar o Godot 4.8 (versão padrão, não a .NET), baixar o repositório (Code > Download ZIP), importar `engrenagens/project.godot` e apertar F5. Deve aparecer uma caixa laranja sobre fundo cinza e o texto “Engrenagens: projeto aberto (parte 0.1)” no canto. Só foi testado por imagem de software.
 
 ## Pedidos do usuário
 - 19/12/2026: o jogo é um simulador de física para projetar construções (ex.: carrinho de brinquedo): engrenagens, correntes, pesos, água, velocidade; depois eletricidade (gerador por peso, ímã, resistência).
@@ -26,6 +26,7 @@ Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
 - 19/12/2026: as instruções ficam no Git, separadas do jogo e em arquivos pequenos, para cada conversa ler só o que precisa (economia de tokens).
 - 19/12/2026: ajustar tudo, verificar se nada vai dar errado e testar a gravação.
 - 19/12/2026: reunir tudo o que foi ajustado e achado de errado no sistema de contas num documento `variascontas` v2.
+- 19/12/2026: o usuário só testa se realmente precisar; se algo precisar, ele faz os ajustes finais. O Claude testa tudo o que puder e não pede teste por rotina.
 
 ## Como voltar atrás
 Ver `docs/regras/recuperacao.md`.
@@ -38,6 +39,7 @@ Código: só a cena mínima da 0.1 (câmera, luz, caixa e texto, montados por c�
 - Verificação geral (19/12/2026): Godot 4.8-stable testado no ambiente de trabalho (baixa, import, check-only, executor de testes, Jolt lido, imagem por Xvfb); gravação testada pelos dois caminhos; regras e roadmap ajustados (ver `docs/regras/mudancas.md`).
 - `docs/variascontas-v2.md`: modelo portátil do sistema de várias contas, com armadilhas e correções (19/12/2026).
 - Parte 0.1 (19/12/2026): projeto Godot 4.8 em `engrenagens/` (Compatibility, Jolt, pt_BR) com cena principal mínima. Testado: `--import`, `--check-only`, execução sem janela, configuração lida (Jolt, Compatibility, pt_BR) e imagem por software.
+- Regra 🔒 “Testes do usuário” no `REGRAS.md` (19/12/2026), a pedido do usuário.
 
 ### Próxima etapa
 Etapa 0: projeto Godot e testes (`docs/roadmap/etapa-00.md`). Feita: 0.1. Faltam: 0.2 executor de testes; 0.3 `unidades.gd`; 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.

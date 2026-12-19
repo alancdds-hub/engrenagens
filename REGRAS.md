@@ -4,6 +4,8 @@
 
 🔒 **Economia de tokens:** toda conversa lê só `REGRAS.md`, `PROGRESSO.md` e `engrenagens/MAPA.md` (cerca de 4 mil tokens). Depois abre apenas os arquivos do índice no fim deste arquivo que a parte exige. Nunca ler a pasta `docs/` inteira, nem o GDD ou o roadmap inteiros.
 
+🔒 **Testes do usuário:** o usuário só testa jogando quando for realmente necessário (sensação de uso, fluidez, visual que a imagem não mostra). O Claude testa tudo o que puder no ambiente de trabalho e não pede teste por rotina. Itens “A testar” ficam anotados e opcionais; o usuário faz os ajustes finais se precisar.
+
 ## Como o sistema funciona
 O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa começa sem memória e pode acabar (limite de tokens) a qualquer momento. **O GitHub é a única memória:** tudo o que a próxima conversa precisa está em `PROGRESSO.md`. Quando o usuário diz “prossiga” numa conversa nova, significa: a conversa anterior parou; assuma de onde ela parou e faça a próxima parte.
 
@@ -29,7 +31,7 @@ O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa
 4. Cada commit deixa o projeto funcionando; nada importante fica só na conversa.
 
 ## 4. Fim da conversa (resposta final, curta)
-Cinco linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** / **Teste para você**. Se a parte terminou: tirar a trava e atualizar “Próximo passo exato”.
+Cinco linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** / **Teste para você**. Se a parte terminou: tirar a trava e atualizar “Próximo passo exato”. Em “Teste para você”, escrever “nenhum” quando o teste não for realmente necessário (ver 🔒 Testes do usuário).
 
 ## Índice: o que ler e quando (além dos 3 de sempre)
 | Tarefa | Ler |
