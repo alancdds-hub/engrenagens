@@ -2,7 +2,7 @@
 
 Ler quando: for rodar ou criar testes, ou antes de gravar.
 
-Estado: a pasta `engrenagens/teste/` nasce na etapa 0 (partes 0.1 e 0.2). Até lá: revisar linha a linha e marcar NÃO TESTADO no `PROGRESSO.md`.
+Estado: o executor existe desde a parte 0.2 (`engrenagens/teste/`). Atalho que faz tudo (importar, checar cada script, rodar os checks): `bash engrenagens/teste/checar.sh` (usa `GODOT` ou o caminho do item 2 abaixo). Check novo = arquivo `engrenagens/teste/checks/check_<assunto>.gd` com `func rodar() -> Array` (lista vazia = passou), e o executor o acha sozinho.
 
 ## Níveis
 1. **Estático:** todos os scripts carregam sem erro de sintaxe ou de tipo (`--check-only`).
@@ -16,8 +16,8 @@ O ambiente de trabalho zera a cada conversa: baixar o Godot de novo (67 MB, leva
 2. Atalho: `G=/home/claude/godot/Godot_v4.8-stable_linux.x86_64`.
 3. **Sempre primeiro**, e de novo depois de criar, renomear ou apagar arquivos com `class_name`: `timeout 120 $G --headless --path engrenagens --import`. Sem isso o `class_name` não é achado e os scripts não carregam.
 4. Checar um script (um por vez, em laço para todos): `timeout 60 $G --headless --path engrenagens --check-only --script res://scripts/x.gd`. Sai com código 1 em erro de sintaxe ou de tipo.
-5. Rodar todos os testes: `timeout 60 $G --headless --path engrenagens --script res://teste/rodar.gd`. Imprime `ok` ou `FALHA` por check e `TOTAL`; sai com 0 ou 1. Modelo do executor: `docs/roadmap/etapa-00.md`.
-6. Imagem: `timeout 90 xvfb-run -a -s "-screen 0 800x600x24" $G --path engrenagens --rendering-driver opengl3 --resolution 800x600`, com uma cena que salva o quadro em PNG e chama `quit()` (modelo em `etapa-00.md`). Leva uns 2 s. Salvar em `engrenagens/teste/saida/` (ignorada pelo Git).
+5. Rodar todos os testes: `timeout 60 $G --headless --path engrenagens --script res://teste/rodar.gd` (ou `bash engrenagens/teste/checar.sh`, que também importa e checa cada script). Imprime `ok` ou `FALHA` por check e `TOTAL`; sai com 0 ou 1. Check com erro de script conta como falha, sem travar. Depois de criar um check ou `class_name` novo, o `.gd.uid` gerado pelo import vai junto para o Git.
+6. Imagem: `timeout 90 xvfb-run -a -s "-screen 0 800x600x24" $G --path engrenagens --rendering-driver opengl3 --resolution 800x600 --script res://teste/foto.gd -- res://cenas/principal.tscn foto.png`. Os dois argumentos depois de `--` são opcionais (cena e nome do arquivo). Leva uns 2 s. A foto vai para `engrenagens/teste/saida/` (ignorada pelo Git; o script cria a pasta); olhar com `view`.
 7. Ignorar os avisos `ALSA lib ...` (sem placa de som, o Godot usa áudio de mentira).
 8. Se o ambiente for diferente do verificado (outra conta, outra versão), repetir 1 a 6 e corrigir esta lista.
 

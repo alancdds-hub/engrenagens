@@ -3,11 +3,11 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-**Etapa 0, parte 0.2 (executor de testes)** · base `de91e9754363fc68ce888b4e492360086f0af4a5` · `engrenagens/teste/rodar.gd`, `engrenagens/teste/checks/`, script de imagem em `engrenagens/teste/`, `docs/regras/testes.md`, `engrenagens/MAPA.md`, `PROGRESSO.md` · 19/12/2026 (assumida: a conversa anterior parou só com a trava gravada, sem código).
+Nenhuma.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
-Etapa 0, parte 0.2 (modelos em `docs/roadmap/etapa-00.md`): criar `engrenagens/teste/rodar.gd` e `teste/checks/` com um check de exemplo, o laço de `--check-only` sobre todos os scripts e o script de imagem; anotar em `docs/regras/testes.md` como rodar. Armadilhas: o ambiente zera a cada conversa (baixar o Godot de novo; sempre `timeout` e `--import` primeiro); o `.gd.uid` que o Godot gera ao importar também vai para o Git; `teste/saida/` não existe em projeto novo (criar antes do `save_png`).
+Etapa 0, parte 0.3 (`docs/roadmap/etapa-00.md`; unidades em `docs/gdd/unidades.md`): criar `engrenagens/scripts/nucleo/unidades.gd` (conversões, formato pt-BR 1.234,5, leitura de “1,5 kg”) e `engrenagens/teste/checks/check_unidades.gd` com respostas conhecidas. Armadilhas: `class_name` é único (procurar antes) e exige `--import` antes de testar; gravar os `.gd.uid` junto; rodar tudo com `bash engrenagens/teste/checar.sh`.
 
 ## Estável (último estado que o usuário aprovou jogando)
 Nenhum aprovado ainda. Só existe a cena mínima da 0.1 (caixa laranja e um texto).
@@ -41,21 +41,23 @@ Código: só a cena mínima da 0.1 (câmera, luz, caixa e texto, montados por c�
 - `docs/variascontas-v2.md`: modelo portátil do sistema de várias contas, com armadilhas e correções (19/12/2026).
 - Parte 0.1 (19/12/2026): projeto Godot 4.8 em `engrenagens/` (Compatibility, Jolt, pt_BR) com cena principal mínima. Testado: `--import`, `--check-only`, execução sem janela, configuração lida (Jolt, Compatibility, pt_BR) e imagem por software.
 - Regra 🔒 “Testes do usuário” no `REGRAS.md` (19/12/2026), a pedido do usuário.
+- Parte 0.2 (19/12/2026): executor de testes em `engrenagens/teste/` (`rodar.gd`, `checks/check_exemplo.gd`, `foto.gd`, `checar.sh`) (código no commit `b8d5df3`; conferido relendo a `main`: arquivos iguais e `checar.sh` ok). Testado: tudo ok; check que falha e script com erro de sintaxe são detectados (saída 1); foto da cena principal por Xvfb conferida com `view`.
 
 ### Próxima etapa
-Etapa 0: projeto Godot e testes (`docs/roadmap/etapa-00.md`). Feita: 0.1. Faltam: 0.2 executor de testes; 0.3 `unidades.gd`; 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.
+Etapa 0: projeto Godot e testes (`docs/roadmap/etapa-00.md`). Feitas: 0.1, 0.2. Faltam: 0.3 `unidades.gd`; 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.
 
-Teste: a partir da 0.2, ver `docs/regras/testes.md`.
+Teste: `bash engrenagens/teste/checar.sh` (detalhes em `docs/regras/testes.md`).
 
 ### Pendências e avisos
 - Responder as perguntas em aberto do `GDD.md` (nome do jogo, sistema operacional, sandbox ou desafios).
 - Rendimentos, orçamento de desempenho e passo de simulação do GDD são estimativas a medir nas etapas 0 e 3.
-- Comandos de teste repetidos em outra conta na 0.1 (19/12/2026): download, `--import`, `--check-only`, execução sem janela e imagem funcionaram como no `testes.md`, que não precisou mudar. O executor `rodar.gd` ainda não existe (0.2).
+- Comandos de teste repetidos em outra conta na 0.1 (19/12/2026): download, `--import`, `--check-only`, execução sem janela e imagem funcionaram como no `testes.md`, que não precisou mudar.
 - Gravação testada em 19/12/2026 com `push_files` (`1395557`, `7b9847f`) e com `create_or_update_file` (`9170d6e`): os dois funcionaram. Cada conta nova prova a sua na trava da primeira parte.
 - Decisão do usuário: se o conector do GitHub estiver desligado numa conta, a conversa não consegue ler o `REGRAS.md`. Sugestão: acrescentar nas instruções do Projeto a linha “Se não conseguir ler o REGRAS.md, avise na primeira linha e não comece”. (Já incluída no bloco de `docs/variascontas-v2.md`.)
 - `docs/variascontas-v2.md` foi montado a partir do sistema atual do repositório (`REGRAS.md`, `docs/regras/`, `mudancas.md`): o `variascontas.md` original não estava acessível na conversa de 19/12/2026 (20h). Se o usuário quiser juntar algo que só está no original, enviar o arquivo.
 - Leitura pelo nome da branch pode vir velha: em 19/12/2026 o `PROGRESSO.md` lido com `ref` main veio sem a trava que já estava na `main`; lido pelo hash (`sha`), veio certo. Correção proposta, ainda não aplicada: em `REGRAS.md`, seção 1, pegar o hash da `main` primeiro e ler os três arquivos com esse hash.
 - A trava da variascontas v2 parecia de conversa parada, mas a outra conversa ainda estava gravando (commits de 20h13). Antes de assumir uma trava, conferir se a `main` ainda anda.
+- `checar.sh` chega ao GitHub sem o bit de execução (gravação por API): rodar sempre com `bash engrenagens/teste/checar.sh`. A trava da 0.2 foi assumida em 19/12/2026 (22h31): a `main` só tinha o commit da trava, sem código, havia 10 min.
 
 ## Histórico de etapas concluídas
 - **Criação do sistema, GDD e roadmap** (19/12/2026), versão web 2D. Commit anterior (para voltar): `10b8e9291e2765be676b3c8aa2162f29b3f69ce6`.
@@ -63,3 +65,4 @@ Teste: a partir da 0.2, ver `docs/regras/testes.md`.
 - **Verificação geral e ajustes** (19/12/2026). Commit anterior (para voltar): `2106415f6fabf7a62fdd0042ec14e24d04d0ae40`.
 - **Documento variascontas v2** (19/12/2026). Commit anterior (para voltar): `2ee53ce08f1713acd2a80f1a4b4a5ae1fb8ebac9`.
 - **Etapa 0, parte 0.1: projeto Godot** (19/12/2026). Commit anterior (para voltar): `549c56eda104861cff3a5f7c68d92a961ad3336d`.
+- **Etapa 0, parte 0.2: executor de testes** (19/12/2026). Commit anterior (para voltar): `473ec649c74b2b6a0c6fcf6932bd449b50e76cf5`.
