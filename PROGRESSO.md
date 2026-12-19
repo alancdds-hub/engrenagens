@@ -34,7 +34,7 @@ Projeto novo: só documentos (regras, GDD, roadmap). Nenhum código. Tecnologia:
 
 ### Feito
 - Sistema de trabalho, GDD v2 e roadmap (23 etapas, cerca de 100 partes), divididos em arquivos pequenos em `docs/` (19/12/2026).
-- Verificação geral (19/12/2026): Godot 4.8-stable testado no ambiente de trabalho (baixa, import, check-only, executor de testes, Jolt lido, imagem por Xvfb); gravação testada; regras e roadmap ajustados (ver `docs/regras/mudancas.md`).
+- Verificação geral (19/12/2026): Godot 4.8-stable testado no ambiente de trabalho (baixa, import, check-only, executor de testes, Jolt lido, imagem por Xvfb); gravação testada pelos dois caminhos; regras e roadmap ajustados (ver `docs/regras/mudancas.md`).
 
 ### Próxima etapa
 Etapa 0: projeto Godot e testes (5 partes, em `docs/roadmap/etapa-00.md`): 0.1 projeto Godot e Godot no ambiente de trabalho; 0.2 executor de testes; 0.3 `unidades.gd`; 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.
@@ -45,7 +45,7 @@ Teste: a partir da 0.2, ver `docs/regras/testes.md`.
 - Responder as perguntas em aberto do `GDD.md` (nome do jogo, sistema operacional, sandbox ou desafios).
 - Rendimentos, orçamento de desempenho e passo de simulação do GDD são estimativas a medir nas etapas 0 e 3.
 - Comandos de teste verificados só no ambiente desta conversa de 19/12/2026; outra conta com ambiente diferente repete a verificação na 0.1.
-- Gravação testada com `push_files`; o plano B (`create_or_update_file`) ainda não foi testado.
+- Gravação testada em 19/12/2026 com `push_files` (`1395557`) e com `create_or_update_file` (`9170d6e`): os dois funcionaram nesta conta. Cada conta nova prova a sua na trava da primeira parte.
 - Decisão do usuário: se o conector do GitHub estiver desligado numa conta, a conversa não consegue ler o `REGRAS.md`. Sugestão: acrescentar nas instruções do Projeto a linha “Se não conseguir ler o REGRAS.md, avise na primeira linha e não comece”.
 
 ## Histórico de etapas concluídas
