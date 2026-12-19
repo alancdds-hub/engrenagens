@@ -71,12 +71,13 @@ func _init() -> void:
 	print("TOTAL ", nomes.size(), " checks, ", falhas, " falha(s)")
 	quit(1 if falhas > 0 else 0)
 ```
-Imagem (no `_ready` de uma cena com câmera e luz, depois de montar o que quer ver):
+Imagem (no `_ready` de uma cena com câmera e luz, depois de montar o que quer ver). A pasta `teste/saida/` é ignorada pelo Git e não existe num projeto novo: criar antes de salvar, senão o `save_png` falha com erro 7:
 ```
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var img := get_viewport().get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://teste/saida"))
 	img.save_png("res://teste/saida/foto.png")
 	get_tree().quit(0)
 ```
