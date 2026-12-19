@@ -3,17 +3,18 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-**Parte 0.4 (câmera orbital e grade; vistas ortográficas se couber)** · base `90905dce62a68b079e2e662feae852eeb22a0c0f` · `engrenagens/scripts/principal.gd`, `engrenagens/scripts/nucleo/camera_orbital.gd` (novo), `engrenagens/teste/checks/check_camera.gd` (novo), `engrenagens/MAPA.md`, `PROGRESSO.md` · 19/12/2026. Assumida por conversa nova: a anterior parou logo depois de gravar a trava (a `main` só tinha o commit da trava, sem código); recomeço do zero.
+Nenhuma.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
-Etapa 0, parte 0.4 (`docs/roadmap/etapa-00.md`; visual em `docs/gdd/arte.md`, câmeras em `docs/gdd/jogo.md`): cena base com câmera orbital (órbita, deslocar, zoom, enquadrar), piso com grade de 1 m, luz e escala visível, depois as vistas ortográficas (frente, lado, topo); trocar o `scripts/principal.gd` da 0.1. Se não couber, dividir em dois commits (câmera e grade; vistas). Armadilhas: montar os nós por código (nada de editar `.tscn`); entrada de mouse não roda sem janela, então a matemática da câmera (posição a partir de alvo, ângulos e distância, com limite de inclinação) vai em função estática com check; conferir o visual com `teste/foto.gd` (ver `docs/regras/testes.md`).
+Etapa 0, parte 0.5 (`docs/roadmap/etapa-00.md`): laço de simulação em passo fixo (sub-passos de 1/240 s dentro de `_physics_process`: 4 por quadro de física a 60 Hz), separado do desenho; play, pausa e câmera lenta (0,1×, 0,25×, 0,5×, 1×, 2×, passo a passo, ver `docs/gdd/jogo.md`); relógio na tela; proteção contra NaN que pausa e avisa na tela. Sugestão: a lógica do relógio em `scripts/sim/` sem Node (ex.: `relogio_sim.gd`, com check: passo fixo, contagem de sub-passos, pausa, NaN pausa), e só os botões e o texto em `scripts/principal.gd` (que hoje já tem o texto de info e o de ajuda; Espaço = simular/pausar). Armadilhas: nada de `randf()`; mesma entrada dá o mesmo resultado; entrada de teclado não roda sem janela (usar `Input.parse_input_event` na foto de teste, como na 0.4); tecla Espaço não pode brigar com a `CameraOrbital` (ela só usa 1, 3, 7 e F). Ao fim da 0.5 a etapa 0 termina: parar e resumir.
 
 ## Estável (último estado que o usuário aprovou jogando)
 Nenhum aprovado ainda. Só existe a cena mínima da 0.1 (caixa laranja e um texto).
 
 ## A testar pelo usuário
 Opcional: o usuário só testa quando for realmente necessário (🔒 em `REGRAS.md`). Marque [x] quando aprovar; o Claude anota aqui tudo o que for útil testar.
+- [ ] (opcional, sem pressa) Parte 0.4: com o projeto aberto (F5), ver piso claro com grade de 1 m, cubo laranja de 1 m com sombra e o texto no canto; botão direito + arrastar gira; botão do meio + arrastar desloca; roda aproxima e afasta; F enquadra o cubo; teclas 1, 3 e 7 vão para frente, lado e topo (ortográficas); girar com o mouse volta à perspectiva. Testado só por simulação de entrada e imagem de software: falta sentir a velocidade do giro e do zoom com o mouse de verdade (se ficar ruim, mudar `SENS_ORBITA` e `PASSO_ZOOM` em `camera_orbital.gd`).
 - [ ] (opcional, sem pressa) Parte 0.1: instalar o Godot 4.8 (versão padrão, não a .NET), baixar o repositório (Code > Download ZIP), importar `engrenagens/project.godot` e apertar F5. Deve aparecer uma caixa laranja sobre fundo cinza e o texto “Engrenagens: projeto aberto (parte 0.1)” no canto. Só foi testado por imagem de software.
 
 ## Pedidos do usuário
@@ -33,7 +34,7 @@ Opcional: o usuário só testa quando for realmente necessário (🔒 em `REGRAS
 Ver `docs/regras/recuperacao.md`.
 
 ## Estado do projeto
-Código: a cena mínima da 0.1 (câmera, luz, caixa e texto, montados por código), o executor de testes (0.2) e as conversões de unidades (0.3, ainda sem uso na tela). Tecnologia: Godot 4.8 em 3D, GDScript. Para jogar: instalar o Godot 4.8 (versão padrão, não a .NET), abrir `engrenagens/project.godot`, F5.
+Código: a cena base da 0.4 (câmera orbital com vistas ortográficas, piso com grade de 1 m, luz com sombras, cubo de 1 m e textos, tudo montado por código), o executor de testes (0.2) e as conversões de unidades (0.3, usadas no texto da distância). Tecnologia: Godot 4.8 em 3D, GDScript. Para jogar: instalar o Godot 4.8 (versão padrão, não a .NET), abrir `engrenagens/project.godot`, F5.
 
 ### Feito
 - Sistema de trabalho, GDD v2 e roadmap (23 etapas, cerca de 100 partes), divididos em arquivos pequenos em `docs/` (19/12/2026).
@@ -43,9 +44,10 @@ Código: a cena mínima da 0.1 (câmera, luz, caixa e texto, montados por códig
 - Regra 🔒 “Testes do usuário” no `REGRAS.md` (19/12/2026), a pedido do usuário.
 - Parte 0.2 (19/12/2026): executor de testes em `engrenagens/teste/` (`rodar.gd`, `checks/check_exemplo.gd`, `foto.gd`, `checar.sh`) (código no commit `b8d5df3`; conferido relendo a `main`: arquivos iguais e `checar.sh` ok). Testado: tudo ok; check que falha e script com erro de sintaxe são detectados (saída 1); foto da cena principal por Xvfb conferida com `view`.
 - Parte 0.3 (19/12/2026): `engrenagens/scripts/nucleo/unidades.gd` (`class_name Unidades`: conversões para e do SI, formato pt-BR 1.234,5, leitura de “1,5 kg”) e `teste/checks/check_unidades.gd` (cerca de 200 conferências com respostas de caderno). Testado: `bash engrenagens/teste/checar.sh` tudo ok (2 checks, sem avisos); 3 erros plantados de propósito (fator do cv, regra do ponto de milhar, sinal de -0) foram detectados e desfeitos.
+- Parte 0.4 (19/12/2026, código no commit `cd8e503`): `engrenagens/scripts/nucleo/camera_orbital.gd` (`class_name CameraOrbital`: girar, deslocar, zoom, enquadrar, vistas frente, lado e topo), `scripts/nucleo/piso_grade.gd` (`class_name PisoGrade`: piso com grade de 1 m por sombreador), `scripts/principal.gd` trocado (cena base, luz com sombras, cubo de 1 m, textos) e `teste/checks/check_camera.gd` (matemática e câmera inteira). Testado: `bash engrenagens/teste/checar.sh` tudo ok (3 checks, sem avisos), também num clone novo da `main` (arquivos iguais aos locais); 5 erros plantados de propósito (passo do zoom, sinal do deslocar, limite de elevação, sentido do giro, ângulo do topo) foram detectados e desfeitos; roda, botão direito, botão do meio e teclas 7, 1, 3 e F simulados pelo caminho normal de entrada (`Input.parse_input_event`) com o resultado esperado; 6 imagens por Xvfb conferidas com `view` (padrão, topo, lado, de perto, de longe, rente ao chão); a primeira trazia luz estourada e foi corrigida. Trava assumida de uma conversa que parou (`docs/regras/recuperacao.md`: sem código gravado, recomeço do zero).
 
 ### Próxima etapa
-Etapa 0: projeto Godot e testes (`docs/roadmap/etapa-00.md`). Feitas: 0.1, 0.2, 0.3. Faltam: 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.
+Etapa 0: projeto Godot e testes (`docs/roadmap/etapa-00.md`). Feitas: 0.1, 0.2, 0.3, 0.4. Falta: 0.5 laço de simulação em passo fixo com play e pausa.
 
 Teste: `bash engrenagens/teste/checar.sh` (detalhes em `docs/regras/testes.md`).
 
@@ -60,6 +62,8 @@ Teste: `bash engrenagens/teste/checar.sh` (detalhes em `docs/regras/testes.md`).
 - A trava da variascontas v2 parecia de conversa parada, mas a outra conversa ainda estava gravando (commits de 20h13). Antes de assumir uma trava, conferir se a `main` ainda anda.
 - `checar.sh` chega ao GitHub sem o bit de execução (gravação por API): rodar sempre com `bash engrenagens/teste/checar.sh`. A trava da 0.2 foi assumida em 19/12/2026 (22h31): a `main` só tinha o commit da trava, sem código, havia 10 min.
 - Escolhas pequenas da 0.3 (mudar só se o usuário quiser): o GDD lista “Elétrica” numa linha só, o código separa em tensão, corrente, resistência e carga; padrão de corrente é A (não mA) e de carga é mAh; `Pa` e apelidos digitados (“ohm”, “N.m”, “m3”, “reais”) são aceitos só na leitura. Na leitura, `1.234` vale 1234 (ponto de milhar) e `1.5` vale 1,5.
+- Escolhas e limites da 0.4 (mudar só se o usuário quiser): girar com o mouse sai da vista ortográfica e volta à perspectiva livre; F enquadra o cubo de teste (depois será a peça selecionada); zoom de 5 cm a 200 m, inclinação limitada a ±89°; sombras só até 40 m da câmera; teclas 1, 3, 7 valem também no teclado numérico. Ainda não existem: grade de 10 cm e 1 cm que muda com o zoom (`docs/gdd/arte.md`; hoje só a de 1 m, então bem de perto não há grade) e uma linha do piso nas vistas de frente e de lado (o piso é visto de lado e some).
+- Gravação desta conta provada na trava assumida da 0.4 (`create_or_update_file`, `9ad3414`) e no código (`push_files`, `cd8e503`). Leitura pelo hash (`sha`) funcionou como a pendência acima sugere; clonar o repositório por `git clone` também funciona no ambiente de trabalho (rede liberada para github.com), útil para testar e comparar com o que foi gravado.
 
 ## Histórico de etapas concluídas
 - **Criação do sistema, GDD e roadmap** (19/12/2026), versão web 2D. Commit anterior (para voltar): `10b8e9291e2765be676b3c8aa2162f29b3f69ce6`.
@@ -69,3 +73,4 @@ Teste: `bash engrenagens/teste/checar.sh` (detalhes em `docs/regras/testes.md`).
 - **Etapa 0, parte 0.1: projeto Godot** (19/12/2026). Commit anterior (para voltar): `549c56eda104861cff3a5f7c68d92a961ad3336d`.
 - **Etapa 0, parte 0.2: executor de testes** (19/12/2026). Commit anterior (para voltar): `473ec649c74b2b6a0c6fcf6932bd449b50e76cf5`.
 - **Etapa 0, parte 0.3: unidades** (19/12/2026). Commit anterior (para voltar): `20f1c7314fda3c17558c08b2cd2545114e2a59da`.
+- **Etapa 0, parte 0.4: câmera orbital e grade** (19/12/2026). Commit anterior (para voltar): `9ad3414c8c8be11f1c321f7f5b8da3c9d2e6d2f8`.
