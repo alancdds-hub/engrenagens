@@ -3,7 +3,8 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-Nenhuma. Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
+**variascontas v2 (documento portátil do sistema de contas)** · base `2ee53ce08f1713acd2a80f1a4b4a5ae1fb8ebac9` · `docs/variascontas-v2.md`, `docs/regras/mudancas.md`, `PROGRESSO.md` · 19/12/2026.
+Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
 Etapa 0, parte 0.1 (detalhes e modelos testados em `docs/roadmap/etapa-00.md`): criar o projeto Godot 4.8 em `engrenagens/` (`project.godot` e cena principal mínima, com renderizador Compatibility, Jolt e idioma pt_BR). O Godot 4.8-stable já foi verificado (baixa, roda sem janela, tira imagem): no ambiente de trabalho baixar de novo com os comandos de `docs/regras/testes.md`, rodar `--import` e confirmar que passa. Antes, ler `docs/regras/codigo.md` e `docs/regras/testes.md`. Armadilhas: sempre `timeout` e `--import` primeiro; sem arquivos externos (malhas e materiais por código); se o Godot não baixar, avisar o usuário (liberar a rede) e seguir em modo cuidadoso.
@@ -25,6 +26,7 @@ Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
 - 19/12/2026: o jogo é em 3D e usa o Godot.
 - 19/12/2026: as instruções ficam no Git, separadas do jogo e em arquivos pequenos, para cada conversa ler só o que precisa (economia de tokens).
 - 19/12/2026: ajustar tudo, verificar se nada vai dar errado e testar a gravação.
+- 19/12/2026: reunir tudo o que foi ajustado e achado de errado no sistema de contas num documento `variascontas` v2.
 
 ## Como voltar atrás
 Ver `docs/regras/recuperacao.md`.
