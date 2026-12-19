@@ -3,7 +3,8 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-Nenhuma. Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
+**Etapa 0, parte 0.2 (executor de testes)** · base `eacd7bca09d41773a7e7fac3048af07e973d820c` · `engrenagens/teste/rodar.gd`, `engrenagens/teste/checks/`, script de imagem em `engrenagens/teste/`, `docs/regras/testes.md`, `engrenagens/MAPA.md`, `PROGRESSO.md` · 19/12/2026.
+Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
 Etapa 0, parte 0.2 (modelos em `docs/roadmap/etapa-00.md`): criar `engrenagens/teste/rodar.gd` e `teste/checks/` com um check de exemplo, o laço de `--check-only` sobre todos os scripts e o script de imagem; anotar em `docs/regras/testes.md` como rodar. Armadilhas: o ambiente zera a cada conversa (baixar o Godot de novo; sempre `timeout` e `--import` primeiro); o `.gd.uid` que o Godot gera ao importar também vai para o Git; `teste/saida/` não existe em projeto novo (criar antes do `save_png`).
