@@ -26,3 +26,5 @@ Interno sempre em SI; a tela converte. Número com vírgula decimal e ponto de m
 | Custo | R$ | R$ |
 
 Gravidade padrão 9,80665 m/s² (editável por projeto).
+
+Constantes de conversão (usar sempre estas, em todas as contas): 1 kgf = 9,80665 N; 1 cv = 735,49875 W; 1 Wh = 3.600 J; 1 bar = 100 kPa; 1 rpm = 2π/60 rad/s; 1 km/h = 1/3,6 m/s; 1 L = 0,001 m³; 1 Ah = 3.600 C; 1 g/cm³ = 1.000 kg/m³.

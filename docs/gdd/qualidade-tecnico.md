@@ -13,10 +13,10 @@ Ler quando: for medir, otimizar ou decidir tecnologia.
 - Textos e mensagens em português do Brasil.
 
 ## Limites técnicos
-- Motor: Godot 4, GDScript tipado. Versão exata fixada na etapa 0.1 e registrada no `MAPA.md`.
+- Motor: Godot 4.8-stable (versão padrão, não a .NET; verificada em 19/12/2026), GDScript tipado. Só muda de versão se o usuário pedir. Registrada no `MAPA.md`.
 - Renderizador: Compatibility (padrão, roda em mais computadores; revisar depois).
-- Física do motor (Jolt, se a versão fixada tiver; senão a padrão) só para corpos livres (fase B em diante). Transmissão própria em `scripts/sim/`, em sub-passos de 1/240 s dentro de `_physics_process` (ajustar após medir), testável sem tela.
+- Física do motor: Jolt (opção do 4.8, ligada em `project.godot` com `3d/physics_engine="Jolt Physics"`; a leitura da configuração foi confirmada, a simulação com Jolt só será testada na etapa 7), só para corpos livres (fase B em diante). Transmissão própria em `scripts/sim/`, em sub-passos de 1/240 s dentro de `_physics_process` (o motor roda a 60 Hz por padrão, ajustar após medir), testável sem tela.
 - Orçamento (a medir): 100 engrenagens e 50 outras peças a 60 quadros/s num notebook comum (o usuário confirma jogando); simulação abaixo de 2 ms por quadro com 100 engrenagens (medida em Godot headless).
 - Projeto salvo em JSON com número de versão; exportar e importar arquivo; autosave.
-- Como o usuário joga: instala o Godot (grátis), abre `engrenagens/project.godot` e aperta F5. Executável pronto (Windows ou web) fica para a etapa 22.
+- Como o usuário joga: instala o Godot 4.8 (grátis), abre `engrenagens/project.godot` e aperta F5. Executável pronto (Windows ou web) fica para a etapa 22.
 - Testes: ver `docs/regras/testes.md`.

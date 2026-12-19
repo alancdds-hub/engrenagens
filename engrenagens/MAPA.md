@@ -1,6 +1,6 @@
 # Engrenagens: mapa do projeto
 
-Projeto Godot 4 (versão exata fixada na parte 0.1). Para abrir: instalar o Godot (grátis), abrir `engrenagens/project.godot` e apertar F5.
+Projeto Godot 4.8-stable (versão padrão, não a .NET; verificada em 19/12/2026, confirmada na parte 0.1). Para abrir: instalar o Godot 4.8 (grátis), abrir `engrenagens/project.godot` e apertar F5.
 
 Ainda não há código. Esta pasta só tem este mapa.
 

@@ -6,7 +6,7 @@ Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do 
 Nenhuma. Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
-Etapa 0, parte 0.1 (detalhes em `docs/roadmap/etapa-00.md`): criar o projeto Godot 4 em `engrenagens/` (`project.godot`, cena principal montada por código, renderizador Compatibility, idioma pt_BR). No ambiente de trabalho: baixar o Godot (GitHub, godotengine/godot-builds), fixar a versão no `engrenagens/MAPA.md`, confirmar que roda com `--headless` e registrar os comandos reais em `docs/regras/testes.md`. Antes, ler `docs/regras/codigo.md` e `docs/regras/testes.md`. Armadilhas: sem arquivos externos (malhas e materiais por código); se o Godot não baixar, registrar aqui e seguir em modo cuidadoso.
+Etapa 0, parte 0.1 (detalhes e modelos testados em `docs/roadmap/etapa-00.md`): criar o projeto Godot 4.8 em `engrenagens/` (`project.godot` e cena principal mínima, com renderizador Compatibility, Jolt e idioma pt_BR). O Godot 4.8-stable já foi verificado (baixa, roda sem janela, tira imagem): no ambiente de trabalho baixar de novo com os comandos de `docs/regras/testes.md`, rodar `--import` e confirmar que passa. Antes, ler `docs/regras/codigo.md` e `docs/regras/testes.md`. Armadilhas: sempre `timeout` e `--import` primeiro; sem arquivos externos (malhas e materiais por código); se o Godot não baixar, avisar o usuário (liberar a rede) e seguir em modo cuidadoso.
 
 ## Estável (último estado que o usuário aprovou jogando)
 Nenhum aprovado ainda. Ainda não há código.
@@ -24,15 +24,17 @@ Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
 - 19/12/2026: autorização permanente para gravar e juntar direto na main; responder em português, curto e direto.
 - 19/12/2026: o jogo é em 3D e usa o Godot.
 - 19/12/2026: as instruções ficam no Git, separadas do jogo e em arquivos pequenos, para cada conversa ler só o que precisa (economia de tokens).
+- 19/12/2026: ajustar tudo, verificar se nada vai dar errado e testar a gravação.
 
 ## Como voltar atrás
 Ver `docs/regras/recuperacao.md`.
 
 ## Estado do projeto
-Projeto novo: só documentos (regras, GDD, roadmap). Nenhum código. Tecnologia: Godot 4 em 3D, GDScript. Para jogar, depois da etapa 0.1: instalar o Godot, abrir `engrenagens/project.godot`, F5.
+Projeto novo: só documentos (regras, GDD, roadmap). Nenhum código. Tecnologia: Godot 4.8 em 3D, GDScript. Para jogar, depois da etapa 0.1: instalar o Godot 4.8 (versão padrão, não a .NET), abrir `engrenagens/project.godot`, F5.
 
 ### Feito
 - Sistema de trabalho, GDD v2 e roadmap (23 etapas, cerca de 100 partes), divididos em arquivos pequenos em `docs/` (19/12/2026).
+- Verificação geral (19/12/2026): Godot 4.8-stable testado no ambiente de trabalho (baixa, import, check-only, executor de testes, Jolt lido, imagem por Xvfb); gravação testada; regras e roadmap ajustados (ver `docs/regras/mudancas.md`).
 
 ### Próxima etapa
 Etapa 0: projeto Godot e testes (5 partes, em `docs/roadmap/etapa-00.md`): 0.1 projeto Godot e Godot no ambiente de trabalho; 0.2 executor de testes; 0.3 `unidades.gd`; 0.4 cena base com câmera orbital e grade; 0.5 laço de simulação em passo fixo com play e pausa.
@@ -42,8 +44,11 @@ Teste: a partir da 0.2, ver `docs/regras/testes.md`.
 ### Pendências e avisos
 - Responder as perguntas em aberto do `GDD.md` (nome do jogo, sistema operacional, sandbox ou desafios).
 - Rendimentos, orçamento de desempenho e passo de simulação do GDD são estimativas a medir nas etapas 0 e 3.
-- Os comandos de teste do Godot em `docs/regras/testes.md` são plano: confirmar na 0.1.
+- Comandos de teste verificados só no ambiente desta conversa de 19/12/2026; outra conta com ambiente diferente repete a verificação na 0.1.
+- Gravação testada com `push_files`; o plano B (`create_or_update_file`) ainda não foi testado.
+- Decisão do usuário: se o conector do GitHub estiver desligado numa conta, a conversa não consegue ler o `REGRAS.md`. Sugestão: acrescentar nas instruções do Projeto a linha “Se não conseguir ler o REGRAS.md, avise na primeira linha e não comece”.
 
 ## Histórico de etapas concluídas
 - **Criação do sistema, GDD e roadmap** (19/12/2026), versão web 2D. Commit anterior (para voltar): `10b8e9291e2765be676b3c8aa2162f29b3f69ce6`.
 - **Troca para Godot 3D e documentação dividida em `docs/`** (19/12/2026). Commit anterior (para voltar): `dfa2495d24fff3375e3de3dff9b5f08a223bad67`.
+- **Verificação geral e ajustes** (19/12/2026). Commit anterior (para voltar): `2106415f6fabf7a62fdd0042ec14e24d04d0ae40`.
