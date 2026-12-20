@@ -5,10 +5,11 @@
 ## Estado (a IA monitora lê só este bloco)
 ESTADO: TRAVA
 PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
-BASE: 1fe96fb31c7f45fbcc024c073174a50fbbb6c8c5
+BASE: 03ee54fd2d958b31e6214cbe6368f7980cc75bd8
 ARQUIVOS: scripts/ui/campo_texto.gd, campos_posicao.gd, campos_material.gd, campo_unidade.gd (limites e derivado), painel_propriedades.gd, principal.gd (1 linha), checks e integracao_campos.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+RETOMADA: conversa nova (20/12/2026) assumiu a trava; a conversa anterior parou sem gravar código da parte (main parada na trava 03ee54f); parte recomeçada do zero.
 
 ## Onde parou (20/12/2026)
 1.5-2 fechada: `CampoUnidade` (`scripts/ui/campo_unidade.gd`), ainda fora do painel. API: `CampoUnidade.new(rotulo, unidade, casas)`, `definir_si(v)` (sem sinal), `digitar(t)`, `confirmar()`, `valor_si()`, `caixa()`; sinais `mudou(valor_si)` e `invalido(msg)`. Só confirma texto editado; solta o foco com Enter, Esc ou clique fora (`_input`). `checar.sh` ok (14 checks); `integracao_campo.gd` ok; 8 erros plantados detectados. Detalhes: `docs/historico/1.5-2.md`.
