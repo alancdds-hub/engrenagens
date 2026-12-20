@@ -9,6 +9,9 @@ extends HBoxContainer
 ##   arredondado em `casas`, e reler esse texto perderia casas do valor verdadeiro).
 ## - Foco: uma caixa com foco prende o teclado (W, E, F, Espaço). Ela larga com Enter, Esc ou clique fora dela
 ##   (clicar na cena 3D não tira o foco sozinho, por isso `_input` solta o foco no clique fora).
+## - Limites (1.5-3): `definir_limites(min_si, max_si)`; valor fora deles é recusado como entrada inválida.
+## - Derivado (1.5-3/1.5-4): `definir_derivado(true)` pinta o texto de cinza (valor calculado, não digitado); com
+##   `editavel` falso a caixa não aceita digitação.
 ## Os campos entram em `PainelPropriedades.corpo()` nas partes 1.5-3 a 1.5-5.
 
 signal mudou(valor_si: float)
@@ -18,12 +21,15 @@ const COR_ROTULO: Color = Color(0.10, 0.12, 0.16)
 const TAMANHO_FONTE: int = 18
 const LARGURA_ROTULO: float = 100.0
 const LARGURA_CAIXA: float = 140.0
+const COR_DERIVADO: Color = Color(0.45, 0.48, 0.55)
 
 var _unidade: String
 var _casas: int
 var _valor_si: float = 0.0
 var _mostrado: String = ""
 var _erro: String = ""
+var _minimo: float = -INF
+var _maximo: float = INF
 var _rotulo: Label
 var _caixa: LineEdit
 
@@ -52,6 +58,24 @@ func _init(rotulo: String = "", unidade: String = "", casas: int = 2) -> void:
 	_caixa.gui_input.connect(_ao_tecla)
 	add_child(_caixa)
 	_mostrar()
+
+
+## Limites aceitos (em SI, inclusive). Vale só para o que a pessoa digita; `definir_si` de fora não confere.
+func definir_limites(minimo_si: float, maximo_si: float) -> void:
+	_minimo = minimo_si
+	_maximo = maximo_si
+
+
+## Derivado = valor calculado (cinza). `editavel` falso: a caixa não aceita digitação. Derivado e editável: o texto é
+## cinza mas digitar vale (ex.: massa automática; digitar passa para a manual).
+func definir_derivado(derivado: bool, editavel: bool = false) -> void:
+	var cor: Color = COR_DERIVADO if derivado else Color(1, 1, 1)
+	for nome_cor in ["font_color", "font_uneditable_color", "font_selected_color"]:
+		if derivado:
+			_caixa.add_theme_color_override(nome_cor, cor)
+		else:
+			_caixa.remove_theme_color_override(nome_cor)
+	_caixa.editable = editavel or not derivado
 
 
 ## Valor atual em SI (o que a simulação usa).
@@ -108,8 +132,13 @@ func confirmar() -> bool:
 		_caixa.text = _mostrado
 		invalido.emit(_erro)
 		return false
-	_erro = ""
 	var novo: float = r["si"]
+	if novo < _minimo or novo > _maximo:
+		_erro = "fora do limite (de %s a %s)" % [Unidades.formatar(_minimo, _unidade, _casas), Unidades.formatar(_maximo, _unidade, _casas)]
+		_caixa.text = _mostrado
+		invalido.emit(_erro)
+		return false
+	_erro = ""
 	var mudou_valor: bool = novo != _valor_si
 	_valor_si = novo
 	_mostrar()
