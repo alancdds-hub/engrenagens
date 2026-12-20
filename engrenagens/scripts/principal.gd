@@ -11,6 +11,8 @@ const TAMANHO_FONTE: int = 20
 
 ## Relógio da simulação (público para os testes de integração).
 var relogio: RelogioSim
+## Peças na cena (parte 1.1; público para os testes de integração).
+var pecas: ListaPecas
 
 var _camera: CameraOrbital
 var _info: Label
@@ -31,6 +33,7 @@ func _ready() -> void:
 	_montar_cubo_de_escala()
 	_montar_camera()
 	_montar_interface()
+	_montar_pecas()
 	_atualizar_info()
 	_atualizar_relogio()
 
@@ -88,6 +91,17 @@ func _montar_cubo_de_escala() -> void:
 	cubo.material_override = material
 	cubo.position = Vector3(0.5, 0.5, 0.5)
 	add_child(cubo)
+
+
+## Lista de peças com a peça de teste da 1.1: um cilindro de 30 cm de diâmetro, eixo em Z, apoiado no piso.
+func _montar_pecas() -> void:
+	pecas = ListaPecas.new()
+	pecas.name = "Pecas"
+	add_child(pecas)
+	var cilindro := PecaCilindro.new()
+	cilindro.position = Vector3(1.8, cilindro.raio, 0.5)
+	pecas.adicionar(cilindro)
+	pecas.mudou.connect(_atualizar_info)
 
 
 func _montar_camera() -> void:
@@ -196,7 +210,7 @@ func _texto_velocidade(v: float) -> String:
 func _atualizar_info() -> void:
 	var d: float = _camera.distancia
 	var dist_txt: String = Unidades.formatar(d, "cm", 0) if d < 1.0 else Unidades.formatar(d, "m", 1)
-	_info.text = "Engrenagens (parte 0.5)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt]
+	_info.text = "Engrenagens (parte 1.1)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade()]
 
 
 ## Relógio, botões e aviso (só mexe na tela quando algo mudou).
