@@ -5,7 +5,7 @@ Redividida em 20/12/2026 em partes menores (1 por conversa; ver “Tamanho de um
 Objetivo: criar, selecionar e editar peças. O usuário vê: clica numa peça, o painel abre, digita “2,5 kg” e a peça muda.
 Ler antes: `docs/gdd/jogo.md` e `docs/gdd/unidades.md`.
 
-## Feito (7 partes)
+## Feito (8 partes)
 - 1.1 peça base, lista de peças e cilindro de teste
 - 1.2 catálogo de materiais, massa automática ou manual
 - 1.3a seleção por raio da câmera
@@ -13,11 +13,11 @@ Ler antes: `docs/gdd/jogo.md` e `docs/gdd/unidades.md`.
 - 1.3b-2 contorno ligado à seleção
 - 1.4a matemática de mover e girar (encaixe, eixo, Z), sem tela: `scripts/nucleo/manipulacao.gd`
 - 1.4b-1 setas dos eixos na peça selecionada e teclas W e E: `scripts/nucleo/manipulador.gd`
+- 1.4b-2 arrastar uma seta move a peça (passo de 1 cm); a seta pega o clique antes da seleção: `Manipulador` e `principal.gd`
 
-## Falta (21 partes)
+## Falta (20 partes)
 
-**1.4b setas e anel na cena** (3 pedaços que faltam; o 1.4b-1 está feito). Na fase A as peças de transmissão só giram em torno de Z (eixos paralelos); girar em X e Y fica bloqueado (única exceção: o sem-fim, na 4.4). W = mover, E = girar.
-- 1.4b-2 arrastar uma seta move a peça (`Manipulacao.mover_por_eixo`, passo de 1 cm); o clique na seta pega antes da seleção e não desmarca a peça · **Esforço: Alto**
+**1.4b setas e anel na cena** (2 pedaços que faltam; o 1.4b-1 e o 1.4b-2 estão feitos). Na fase A as peças de transmissão só giram em torno de Z (eixos paralelos); girar em X e Y fica bloqueado (única exceção: o sem-fim, na 4.4). W = mover, E = girar.
 - 1.4b-3 anel de giro em Z desenhado no modo girar (X e Y bloqueados por `pode_girar`), só visual · **Esforço: Alto**
 - 1.4b-4 arrastar o anel gira a peça (`girar_em_z`, passo de 5°); integração com janela virtual e fotos · **Esforço: Alto**
 
