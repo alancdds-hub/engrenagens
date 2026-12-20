@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes de cada parte: `docs/roadmap/etapa-01.md` (ler só a linha da parte).
 
-1.4b-4 | Alto | arrastar o anel gira a peça (`girar_em_z`, passo de 5°); integração e fotos; a conta do ângulo do mouse em torno de Z é a parte crítica
 1.5-1 | Alto | painel à direita ao selecionar, com o nome; clicar nele não desmarca
 1.5-2 | Alto | componente `CampoUnidade` (pt-BR, aceita “2,5 kg”, inválido volta) e o check dele
 1.5-3 | Alto | campos de nome, posição X, Y, Z, giro em Z e passos (0 = sem encaixe)
