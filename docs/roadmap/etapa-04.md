@@ -20,7 +20,7 @@ Ler antes: `docs/gdd/engrenagens.md`.
 - 4.3-1 geometria da cremalheira (módulo, dentes, comprimento) e malha · **Esforço: Alto**
 - 4.3-2 peça cremalheira que desliza (1 grau de liberdade em translação, com limites) · **Esforço: Alto**
 - 4.3-3 engrenamento pinhão–cremalheira na detecção e no grafo (v = ω·r) · **Esforço: Alto**
-- 4.3-4 massa que translação vira inércia refletida (m·r²); velocidade em km/h no painel · **Esforço: Alto**
+- 4.3-4 a massa que se desloca em linha vira inércia refletida (m·r²); velocidade em km/h no painel · **Esforço: Alto**
 
 **4.4 sem-fim e coroa** (5 pedaços; eixos a 90°, rendimento baixo, autotravante)
 - 4.4-1 geometria do sem-fim (entradas, passo, avanço) e malha helicoidal · **Esforço: Alto**
