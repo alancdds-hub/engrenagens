@@ -12,6 +12,8 @@ extends Node3D
 ## Parte 1.4b-2: apertar o botão esquerdo numa seta começa o arrasto (a seta pega o clique ANTES da seleção, então a
 ## peça não é desmarcada); mexer o mouse move a peça por aquele eixo; soltar o botão termina. Ver `Manipulador`.
 ## Parte 1.4b-4: no modo girar, apertar no anel e mexer o mouse gira a peça em Z (passos de 5°); mesma regra de clique e de soltar.
+## Parte 1.5-1: o painel de propriedades (`PainelPropriedades`) fica na coluna da direita, abaixo do relógio; aparece com
+## a peça selecionada e segura o clique do mouse (clicar nele não desmarca a peça).
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -31,10 +33,13 @@ var pecas: ListaPecas
 var selecao: Selecao
 ## Setas dos eixos na peça selecionada e modo mover ou girar (parte 1.4b-1; público para os testes de integração).
 var manipulador: Manipulador
+## Painel de propriedades da peça selecionada (parte 1.5-1; público para os testes de integração).
+var painel_propriedades: PainelPropriedades
 
 ## Peça que está com o contorno ligado agora (pode já ter sido liberada: conferir com `is_instance_valid`).
 var _destacada: Peca = null
 var _camera: CameraOrbital
+var _coluna_direita: VBoxContainer
 var _info: Label
 var _texto_relogio: Label
 var _texto_aviso: Label
@@ -162,6 +167,8 @@ func _montar_pecas() -> void:
 	manipulador = Manipulador.new(selecao)
 	manipulador.modo_mudou.connect(_atualizar_info)
 	add_child(manipulador)
+	painel_propriedades = PainelPropriedades.new(selecao)
+	_coluna_direita.add_child(painel_propriedades)
 
 
 ## Liga o contorno só na peça selecionada: desliga o da anterior (se ela ainda existe) e liga o da nova.
@@ -242,6 +249,7 @@ func _montar_painel_do_relogio(camada: CanvasLayer) -> void:
 	painel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
 	painel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	camada.add_child(painel)
+	_coluna_direita = painel # o painel de propriedades entra aqui embaixo (em `_montar_pecas`)
 
 	_texto_relogio = _novo_texto()
 	_texto_relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
