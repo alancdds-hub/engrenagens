@@ -5,18 +5,18 @@
 ## Estado (a IA monitora lê só este bloco)
 ESTADO: TRAVA
 PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
-BASE: d73417a1bd3c3b2e2e41c4f1a5379fafc9e6cf69
-ULTIMO_COMMIT_DA_PARTE: d73417a1bd3c3b2e2e41c4f1a5379fafc9e6cf69
-ARQUIVOS: scripts/ui/campos_material.gd, painel_propriedades.gd, principal.gd (1 linha, se precisar), check_campos_material.gd, integracao_campos.gd, MAPA, FILA, historico
+BASE: 03590c42f378340281ff94e9a2964adc15f70b3c
+ULTIMO_COMMIT_DA_PARTE: 03590c42f378340281ff94e9a2964adc15f70b3c
+ARQUIVOS: scripts/ui/painel_propriedades.gd, campo_unidade.gd, campos_material.gd, check_campos_material.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-RETOMADA: 6ª conversa nova (20/12/2026) assumiu a trava. A 5ª gravou código: eeba2d3 (A: `CampoTexto`, limites e derivado no `CampoUnidade`, `check_campos_basicos`) e d73417a (B: `CamposPosicao` no painel, nome editável, `check_campos_posicao`). Falta: material e massa (1.5-4), integração com janela, MAPA, FILA, histórico. Gravar em commits pequenos.
+RETOMADA: 7ª conversa (20/12/2026), só correção: na main o check_campos_material chama painel.campos_material(), que não existe, então checar.sh falha. Esta conversa liga o painel e conserta isso; não avança a fila. Gravados: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd e check).
 
 ## Onde parou (20/12/2026)
-1.5-2 fechada (`CampoUnidade`). 1.5-3 já gravada na main (A e B, ver RETOMADA), ainda sem MAPA, FILA e histórico. Falta 1.5-4.
+1.5-3 gravada (A e B). 1.5-4: `CamposMaterial` gravado, falta ligar no painel. Sem MAPA, FILA e histórico das duas.
 
 ## Próximo passo exato
-Ver `scripts/ui/` na `main`; fazer `campos_material.gd` (lista de materiais por `Materiais`, massa automática ou manual, volume e massa automática em cinza), ligar no `painel_propriedades.gd`, check e integração; depois MAPA, FILA (tirar 1.5-3 e 1.5-4) e `docs/historico/1.5-3.md` e `1.5-4.md`. Trava aberta numa conversa nova: `recuperacao.md`.
+Ver `scripts/ui/` na `main`. Falta: cor do CheckBox em `campos_material.gd`; `COR_DERIVADO` mais claro e `COR_DERIVADO_FIXO` escuro em `campo_unidade.gd`; rolagem do painel em janela baixa; `principal.gd` passar o manipulador ao painel (passos chegam ao arrasto); integração nova `integracao_campos.gd`; as integrações antigas de arrasto, giro e painel falham em 800×600 porque o painel alto cobre as setas e o anel e porque `integracao_painel` conta os botões novos como do relógio. Depois MAPA, FILA (tirar 1.5-3 e 1.5-4) e `docs/historico/1.5-3.md` e `1.5-4.md`. Trava aberta: `recuperacao.md`.
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao.gd`, `integracao_arrasto.gd`, `integracao_giro.gd`, `integracao_painel.gd`; `integracao_campo.gd` só do componente).
