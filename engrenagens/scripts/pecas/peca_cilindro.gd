@@ -14,7 +14,8 @@ const SEGMENTOS: int = 48
 var raio: float = 0.15
 ## Comprimento em m, ao longo de Z (mudar só por `definir_comprimento`).
 var comprimento: float = 0.10
-var cor: Color = Color(0.35, 0.55, 0.80)
+## Cor da peça: começa com a do material e muda quando o material muda (ou por `definir_cor`).
+var cor: Color = Materiais.cor(Materiais.PADRAO)
 
 var malha: MeshInstance3D
 var _material: StandardMaterial3D
@@ -27,13 +28,17 @@ func _init() -> void:
 	_cilindro.radial_segments = SEGMENTOS
 	_cilindro.rings = 1
 	_material = StandardMaterial3D.new()
-	_material.roughness = 0.5
 	malha = MeshInstance3D.new()
 	malha.mesh = _cilindro
 	malha.material_override = _material
 	malha.rotation_degrees = Vector3(90.0, 0.0, 0.0) # o cilindro do Godot fica em Y: deita para o eixo ser Z
 	add_child(malha)
 	_atualizar_visual()
+
+
+## Volume em m³ = π × raio² × comprimento.
+func volume() -> float:
+	return PI * raio * raio * comprimento
 
 
 ## Devolve false (e não muda nada) se o valor for inválido ou fora de 1 mm a 10 m.
@@ -55,6 +60,11 @@ func definir_comprimento(valor_m: float) -> bool:
 
 func definir_cor(nova: Color) -> void:
 	cor = nova
+	_atualizar_visual()
+
+
+func _material_mudou() -> void:
+	cor = Materiais.cor(material)
 	_atualizar_visual()
 
 
@@ -95,3 +105,4 @@ func _atualizar_visual() -> void:
 	_cilindro.bottom_radius = raio
 	_cilindro.height = comprimento
 	_material.albedo_color = cor
+	_material.roughness = 1.0 - Materiais.brilho(material) # brilho 0 a 1 do material
