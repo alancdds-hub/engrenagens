@@ -1,8 +1,10 @@
 class_name Manipulador
 extends Node3D
-## Parte 1.4b-1: as setas dos eixos X, Y e Z desenhadas na peça selecionada (só visual: ainda não respondem ao
-## mouse; arrastar a seta é a 1.4b-2) e o modo mover ou girar (teclas W e E, ligadas em `principal.gd`).
-## No modo girar as setas somem (o anel de giro em Z vem na 1.4b-3).
+## Parte 1.4b-1: as setas dos eixos X, Y e Z desenhadas na peça selecionada e o modo mover ou girar (teclas W e E,
+## ligadas em `principal.gd`). No modo girar as setas somem (o anel de giro em Z vem na 1.4b-3).
+## Parte 1.4b-2: arrastar uma seta move a peça por aquele eixo (`iniciar_arrasto`, `arrastar`, `terminar_arrasto`),
+## com `Manipulacao.mover_por_eixo` (encaixe de `passo_posicao`, 1 cm). As setas são só malhas, sem colisão: o clique
+## nelas é uma conta do raio contra cada seta (`eixo_no_raio`). Quem chama (`principal.gd`) tenta a seta ANTES da seleção.
 ##
 ## As setas ficam alinhadas com os eixos do MUNDO (X vermelho, Y verde, Z azul, as cores da grade), não com a
 ## rotação da peça: `Manipulacao.mover_por_eixo` mexe na posição do mundo. Este nó precisa ficar sob um pai sem
@@ -27,9 +29,25 @@ const FRACAO_PONTA: float = 0.22
 const RAIO_HASTE: float = 0.025
 const RAIO_PONTA: float = 0.07
 
+## Parte clicável da seta: começa em 20% do comprimento (perto do centro as três se misturam, e o clique no centro
+## da peça tem que continuar sendo da seleção) e vai até a ponta.
+const INICIO_CLIQUE: float = 0.2
+## Seta quase apontando para a câmera (cosseno do ângulo entre o raio e o eixo acima disto, uns 11°): não dá para
+## arrastar por ela (o movimento do mouse quase não projeta no eixo), então ela não pega o clique.
+const COSSENO_PARALELO: float = 0.98
+
 var modo: Modo = Modo.MOVER
+## Passo do encaixe da posição ao arrastar, em m (0 = sem encaixe). A tela para editar vem na 1.5-3.
+var passo_posicao: float = Manipulacao.PASSO_POSICAO_PADRAO
+## Há um arrasto em andamento (clique numa seta, mouse ainda apertado).
+var arrastando: bool = false
 
 var _selecao: Selecao = null
+var _eixo_arrasto: int = -1
+var _peca_arrasto: Peca = null
+var _posicao_inicial: Vector3 = Vector3.ZERO
+var _ponto_da_linha: Vector3 = Vector3.ZERO
+var _parametro_inicial: float = 0.0
 
 
 func _init(selecao: Selecao = null) -> void:
@@ -50,6 +68,8 @@ func atualizar() -> void:
 	var p: Peca = null if _selecao == null else _selecao.peca()
 	var mostrar: bool = p != null and modo == Modo.MOVER
 	visible = mostrar
+	if arrastando and (not mostrar or p != _peca_arrasto):
+		terminar_arrasto() # trocou a peça, desmarcou, liberou ou virou o modo girar no meio do arrasto
 	if not mostrar:
 		return
 	position = p.centro_no_mundo()
@@ -65,6 +85,98 @@ func definir_modo(novo: int) -> void:
 	modo = novo as Modo
 	atualizar()
 	modo_mudou.emit()
+
+
+## Eixo (0, 1 ou 2) da seta que o raio (`origem`, `direcao`) pega, ou -1 se nenhuma. Só pega com as setas visíveis
+## (peça selecionada e modo mover). A seta é pega quando o raio passa a menos que o raio do cone dela (7% do
+## comprimento) mais `folga` (m; `principal.gd` passa uns 6 pixels) do trecho clicável. Setas quase apontando para a
+## câmera não pegam. Entre duas setas pega a que o raio passa mais perto.
+func eixo_no_raio(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> int:
+	if not visible or not _finito_v(origem) or not _finito_v(direcao) or direcao.length() < 1.0e-9:
+		return -1
+	var d: Vector3 = direcao.normalized()
+	var comprimento: float = scale.x
+	var tolerancia: float = RAIO_PONTA * comprimento + maxf(folga, 0.0)
+	var melhor: int = -1
+	var menor: float = INF
+	for eixo in 3:
+		var e: Vector3 = direcao_do_eixo(eixo)
+		if absf(d.dot(e)) > COSSENO_PARALELO:
+			continue
+		var s: float = parametro_no_eixo(origem, d, position, e)
+		if is_nan(s):
+			continue
+		s = clampf(s, INICIO_CLIQUE * comprimento, comprimento)
+		var ponto: Vector3 = position + e * s
+		var t: float = maxf(0.0, d.dot(ponto - origem)) # o raio só vai para a frente
+		var dist: float = (origem + d * t).distance_to(ponto)
+		if dist <= tolerancia and dist < menor:
+			menor = dist
+			melhor = eixo
+	return melhor
+
+
+## Começa o arrasto se o raio pega uma seta (ver `eixo_no_raio`). Devolve true se pegou: quem chama não deve
+## deixar esse clique chegar à seleção. A peça só se mexe em `arrastar`, então clicar sem mover não muda nada.
+func iniciar_arrasto(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> bool:
+	terminar_arrasto()
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	if p == null:
+		return false
+	var eixo: int = eixo_no_raio(origem, direcao, folga)
+	if eixo < 0:
+		return false
+	var s: float = parametro_no_eixo(origem, direcao, position, direcao_do_eixo(eixo))
+	if is_nan(s):
+		return false
+	arrastando = true
+	_eixo_arrasto = eixo
+	_peca_arrasto = p
+	_posicao_inicial = p.position
+	_ponto_da_linha = position
+	_parametro_inicial = s
+	return true
+
+
+## Mouse mexeu com o arrasto em andamento: a peça vai para a posição inicial mais o deslocamento do mouse
+## projetado no eixo, encaixado em `passo_posicao` (sempre contado da posição de partida: não acumula erro).
+## Devolve true se a posição da peça mudou. Sem arrasto, raio quase paralelo ao eixo ou posição além do limite
+## (`Peca.LIMITE_POSICAO`): nada muda (a peça fica onde estava) e devolve false.
+func arrastar(origem: Vector3, direcao: Vector3) -> bool:
+	if not arrastando:
+		return false
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	if p == null or p != _peca_arrasto or not visible:
+		terminar_arrasto()
+		return false
+	var e: Vector3 = direcao_do_eixo(_eixo_arrasto)
+	if direcao.length() < 1.0e-9 or absf(direcao.normalized().dot(e)) > COSSENO_PARALELO:
+		return false
+	var s: float = parametro_no_eixo(origem, direcao, _ponto_da_linha, e)
+	if is_nan(s):
+		return false
+	var deslocamento: float = s - _parametro_inicial
+	# Além do limite de posição a peça fica onde está (`mover_por_eixo` recusaria e devolveria a posição de PARTIDA,
+	# e a peça pularia de volta para lá); a margem de um passo garante que o encaixe também não passe do limite.
+	if not is_finite(deslocamento) or absf(_posicao_inicial[_eixo_arrasto] + deslocamento) > Peca.LIMITE_POSICAO - maxf(passo_posicao, 0.0):
+		return false
+	var nova: Vector3 = Manipulacao.mover_por_eixo(_posicao_inicial, _eixo_arrasto, deslocamento, passo_posicao)
+	if nova == p.position:
+		return false
+	p.position = nova
+	return true
+
+
+## Solta a seta (mouse solto, peça trocada, modo girar...). A peça fica onde está.
+func terminar_arrasto() -> void:
+	arrastando = false
+	_eixo_arrasto = -1
+	_peca_arrasto = null
+
+
+## Eixo da seta que está sendo arrastada (0, 1 ou 2), ou -1.
+func eixo_do_arrasto() -> int:
+	return _eixo_arrasto if arrastando else -1
 
 
 ## Ponta da seta do eixo `eixo` (0, 1 ou 2) no mundo, com o tamanho de agora. Eixo inválido: o centro das setas.
@@ -90,6 +202,28 @@ static func direcao_do_eixo(eixo: int) -> Vector3:
 		Manipulacao.EIXO_Z:
 			return Vector3.BACK
 	return Vector3.ZERO
+
+
+## Posição, na reta `ponto + s × eixo`, do ponto mais perto da reta do raio (`origem + t × direcao`): devolve `s`
+## em m. Serve para projetar o mouse num eixo: a diferença entre dois `s` é quanto o mouse andou pelo eixo.
+## Devolve NAN se algo for inválido (NaN, infinito, direção ou eixo zero) ou se o raio for quase paralelo ao eixo
+## (cosseno acima de `COSSENO_PARALELO`: aí `s` explode).
+static func parametro_no_eixo(origem: Vector3, direcao: Vector3, ponto: Vector3, eixo: Vector3) -> float:
+	if not _finito_v(origem) or not _finito_v(direcao) or not _finito_v(ponto) or not _finito_v(eixo):
+		return NAN
+	if direcao.length() < 1.0e-9 or eixo.length() < 1.0e-9:
+		return NAN
+	var d: Vector3 = direcao.normalized()
+	var e: Vector3 = eixo.normalized()
+	var b: float = d.dot(e)
+	if absf(b) > COSSENO_PARALELO:
+		return NAN
+	var w: Vector3 = origem - ponto
+	return (e.dot(w) - b * d.dot(w)) / (1.0 - b * b)
+
+
+static func _finito_v(v: Vector3) -> bool:
+	return is_finite(v.x) and is_finite(v.y) and is_finite(v.z)
 
 
 ## Nome do modo para o texto da tela.

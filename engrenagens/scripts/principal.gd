@@ -9,6 +9,8 @@ extends Node3D
 ## desmarcar, ao trocar de peça e quando a peça sai da lista ou é liberada.
 ## Parte 1.4b-1: as setas dos eixos X, Y e Z (`Manipulador`) aparecem na peça selecionada, só visual; W liga o modo
 ## mover (setas) e E o modo girar (setas somem; o anel vem na 1.4b-3). Elas não são peças: não entram em “Peças: N”.
+## Parte 1.4b-2: apertar o botão esquerdo numa seta começa o arrasto (a seta pega o clique ANTES da seleção, então a
+## peça não é desmarcada); mexer o mouse move a peça por aquele eixo; soltar o botão termina. Ver `Manipulador`.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -17,6 +19,8 @@ const TAMANHO_FONTE: int = 20
 ## O que o F enquadra quando não há peça selecionada: o cubo de 1 m (esfera de raio metade da diagonal).
 const CENTRO_CUBO: Vector3 = Vector3(0.5, 0.5, 0.5)
 const RAIO_CUBO: float = 0.87
+## Folga no clique nas setas (parte 1.4b-2): fração da distância da câmera (uns 6 pixels com a janela de 600 px).
+const FOLGA_SETA: float = 0.008
 
 ## Relógio da simulação (público para os testes de integração).
 var relogio: RelogioSim
@@ -61,14 +65,29 @@ func _physics_process(delta: float) -> void:
 ## Desenho: só atualiza textos e botões (nada de simulação aqui).
 func _process(_delta: float) -> void:
 	_atualizar_relogio()
+	if manipulador.arrastando and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		manipulador.terminar_arrasto() # o botão foi solto onde este nó não vê (sobre um botão da tela, fora da janela)
 	manipulador.atualizar() # a peça pode ter se mexido: as setas acompanham
 
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if evento is InputEventMouseButton:
 		var botao := evento as InputEventMouseButton
-		if botao.pressed and botao.button_index == MOUSE_BUTTON_LEFT:
-			_clicar(botao.position)
+		if botao.button_index == MOUSE_BUTTON_LEFT:
+			if botao.pressed:
+				if not _pegar_seta(botao.position): # a seta pega o clique antes da seleção
+					_clicar(botao.position)
+				get_viewport().set_input_as_handled()
+			elif manipulador.arrastando:
+				manipulador.terminar_arrasto()
+				get_viewport().set_input_as_handled()
+	elif evento is InputEventMouseMotion:
+		if manipulador.arrastando:
+			var mov := evento as InputEventMouseMotion
+			if mov.button_mask & MOUSE_BUTTON_MASK_LEFT:
+				manipulador.arrastar(_camera.project_ray_origin(mov.position), _camera.project_ray_normal(mov.position))
+			else:
+				manipulador.terminar_arrasto()
 			get_viewport().set_input_as_handled()
 	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
@@ -150,6 +169,13 @@ func _atualizar_destaque() -> void:
 		nova.definir_destacada(true)
 
 
+## Clique esquerdo numa seta do manipulador: começa o arrasto e devolve true (o clique não chega à seleção).
+func _pegar_seta(posicao: Vector2) -> bool:
+	var origem: Vector3 = _camera.project_ray_origin(posicao)
+	var direcao: Vector3 = _camera.project_ray_normal(posicao)
+	return manipulador.iniciar_arrasto(origem, direcao, _camera.distancia * FOLGA_SETA)
+
+
 ## Clique esquerdo na cena: o raio da câmera pelo ponto clicado escolhe a peça mais perto; sem peça no caminho, desmarca.
 func _clicar(posicao: Vector2) -> void:
 	var origem: Vector3 = _camera.project_ray_origin(posicao)
@@ -185,7 +211,7 @@ func _montar_interface() -> void:
 	camada.add_child(_info)
 
 	var ajuda := _novo_texto()
-	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   W: mover   E: girar   |   Espaço: simular/pausar"
+	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   W: mover (arraste uma seta)   E: girar   |   Espaço: simular/pausar"
 	ajuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ajuda.anchor_left = 0.0
 	ajuda.anchor_right = 1.0
