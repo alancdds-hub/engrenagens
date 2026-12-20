@@ -5,11 +5,11 @@
 ## Estado (a IA monitora lê só este bloco)
 ESTADO: TRAVA
 PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
-BASE: 328a1b79340175b88b7bc6e2946c5a1f6b179038
+BASE: a2cac7a0707bbcba42b34e38204d22f57b1baa07
 ARQUIVOS: scripts/ui/campo_texto.gd, campos_posicao.gd, campos_material.gd, campo_unidade.gd (limites e derivado), painel_propriedades.gd, principal.gd (1 linha), checks e integracao_campos.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-RETOMADA: 4ª conversa nova (20/12/2026) assumiu a trava; as anteriores pararam sem gravar código da parte (só commits de trava: 03ee54f, 8746beb, dd8ae6d, 328a1b7). Dica: as últimas esgotaram o limite cedo; gravar código em commits pequenos assim que cada arquivo passar no checar.sh.
+RETOMADA: 5ª conversa nova (20/12/2026) assumiu a trava; as anteriores pararam sem gravar código da parte (só commits de trava: 03ee54f, 8746beb, dd8ae6d, 328a1b7, a2cac7a). Dica: as últimas esgotaram o limite cedo; gravar código em commits pequenos assim que cada arquivo passar no checar.sh.
 
 ## Onde parou (20/12/2026)
 1.5-2 fechada: `CampoUnidade` (`scripts/ui/campo_unidade.gd`), ainda fora do painel. API: `CampoUnidade.new(rotulo, unidade, casas)`, `definir_si(v)` (sem sinal), `digitar(t)`, `confirmar()`, `valor_si()`, `caixa()`; sinais `mudou(valor_si)` e `invalido(msg)`. Só confirma texto editado; solta o foco com Enter, Esc ou clique fora (`_input`). `checar.sh` ok (14 checks); `integracao_campo.gd` ok; 8 erros plantados detectados. Detalhes: `docs/historico/1.5-2.md`.
