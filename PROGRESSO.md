@@ -7,7 +7,7 @@ Nenhuma.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
-Etapa 1, parte 1.1 (`docs/roadmap/etapa-01.md`; ler antes `docs/gdd/jogo.md` e `docs/gdd/unidades.md`): peça base (`Node3D`: id, tipo, nome, transformação, dados salváveis), lista de peças na cena e uma peça de teste (cilindro), em `scripts/pecas/`. Armadilhas: `class_name` único (em uso: `Unidades`, `CameraOrbital`, `PisoGrade`, `RelogioSim`); dados e regras em `scripts/sim/` sem Node; peça por nome de tipo, nunca por índice; a física das etapas seguintes entra no sinal `subpasso` de `principal.relogio` e deve passar seus números por `relogio.verificar(...)` (NaN pausa e avisa na tela); unidades só na borda, `Unidades`.
+Etapa 1, parte 1.1 (`docs/roadmap/etapa-01.md`; ler antes `docs/gdd/jogo.md` e `docs/gdd/unidades.md`): peça base (`Node3D`: id, tipo, nome, transformação, dados salváveis), lista de peças na cena e uma peça de teste (cilindro), em `scripts/pecas/`. Armadilhas: `class_name` único (em uso: `Unidades`, `CameraOrbital`, `PisoGrade`, `RelogioSim`); dados e regras em `scripts/sim/` sem Node; peça por nome de tipo, nunca por índice; a física das etapas seguintes entra no sinal `subpasso` de `principal.relogio` e deve passar seus números por `relogio.verificar(...)` (NaN pausa e avisa na tela); unidades só na borda, `Unidades`. **Esforço: Alto.**
 
 ## Estável (último estado que o usuário aprovou jogando)
 Nenhum aprovado ainda. Só existe a cena mínima da 0.1 (caixa laranja e um texto).
@@ -30,6 +30,7 @@ Opcional: o usuário só testa quando for realmente necessário (🔒 em `REGRAS
 - 19/12/2026: ajustar tudo, verificar se nada vai dar errado e testar a gravação.
 - 19/12/2026: reunir tudo o que foi ajustado e achado de errado no sistema de contas num documento `variascontas` v2.
 - 19/12/2026: o usuário só testa se realmente precisar; se algo precisar, ele faz os ajustes finais. O Claude testa tudo o que puder e não pede teste por rotina.
+- 19/12/2026: analisar cada parte do roadmap e marcar o esforço (Alto ou Máximo, o nível da conversa); o resumo final de cada conversa termina com a próxima parte e o esforço dela.
 
 ## Como voltar atrás
 Ver `docs/regras/recuperacao.md`.
@@ -38,7 +39,8 @@ Ver `docs/regras/recuperacao.md`.
 Código: a cena base da 0.4 (câmera orbital com vistas ortográficas, piso com grade de 1 m, luz com sombras, cubo de 1 m e textos, tudo montado por código), o relógio de simulação da 0.5 (passo fixo de 1/240 s, simular, pausar, passo a passo, velocidades, aviso de NaN), o executor de testes (0.2) e as conversões de unidades (0.3, usadas nos textos). Tecnologia: Godot 4.8 em 3D, GDScript. Para jogar: instalar o Godot 4.8 (versão padrão, não a .NET), abrir `engrenagens/project.godot`, F5.
 
 ### Feito
-- Sistema de trabalho, GDD v2 e roadmap (23 etapas, cerca de 100 partes), divididos em arquivos pequenos em `docs/` (19/12/2026).
+- Sistema de trabalho, GDD v2 e roadmap (23 etapas, 113 partes contadas em 19/12/2026), divididos em arquivos pequenos em `docs/` (19/12/2026).
+- Esforço por parte (19/12/2026, a pedido do usuário): cada parte do roadmap tem Esforço: Alto ou Máximo (legenda no `ROADMAP.md`; 21 de 108 partes restantes são Máximo; fases B a E provisórias); `REGRAS.md` seção 4: o resumo final tem 6 linhas e termina com a próxima parte e o esforço (`docs/regras/mudancas.md`). O `ROADMAP.md` passou a marcar a etapa 0 como feita.
 - Verificação geral (19/12/2026): Godot 4.8-stable testado no ambiente de trabalho (baixa, import, check-only, executor de testes, Jolt lido, imagem por Xvfb); gravação testada pelos dois caminhos; regras e roadmap ajustados (ver `docs/regras/mudancas.md`).
 - `docs/variascontas-v2.md`: modelo portátil do sistema de várias contas, com armadilhas e correções (19/12/2026).
 - Parte 0.1 (19/12/2026): projeto Godot 4.8 em `engrenagens/` (Compatibility, Jolt, pt_BR) com cena principal mínima. Testado: `--import`, `--check-only`, execução sem janela, configuração lida (Jolt, Compatibility, pt_BR) e imagem por software.
@@ -79,3 +81,4 @@ Teste: `bash engrenagens/teste/checar.sh` (detalhes em `docs/regras/testes.md`).
 - **Etapa 0, parte 0.3: unidades** (19/12/2026). Commit anterior (para voltar): `20f1c7314fda3c17558c08b2cd2545114e2a59da`.
 - **Etapa 0, parte 0.4: câmera orbital e grade** (19/12/2026). Commit anterior (para voltar): `9ad3414c8c8be11f1c321f7f5b8da3c9d2e6d2f8`.
 - **Etapa 0, parte 0.5: relógio de simulação, play e pausa** (19/12/2026). Commit anterior (para voltar): `d84634a2cf1c136730c7291d0610e95002c4d6b4`.
+- **Esforço por parte no roadmap** (19/12/2026). Commit anterior (para voltar): `20e3236bc42b76f1f735c0a94c68ee3ac335a33a`.
