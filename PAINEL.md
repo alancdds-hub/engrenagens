@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.5-1 · painel à direita ao selecionar, com o nome; clicar nele não desmarca
+BASE: 3dd261a29a57f2d75e2ab4f570b210df93ee224e (20/12/2026 14:40)
+ARQUIVOS: scripts/ui/painel_propriedades.gd (novo), scripts/principal.gd (poucas linhas), teste/checks/check_painel.gd e teste/integracao_painel.gd (novos), MAPA.md, FILA.md, PAINEL.md, docs/historico/1.5-1.md
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
