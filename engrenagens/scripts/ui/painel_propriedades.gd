@@ -3,6 +3,10 @@ extends PanelContainer
 ## Painel de propriedades (parte 1.5-1): caixa à direita da tela que aparece quando há uma peça selecionada e mostra
 ## o nome dela; some quando nada está selecionado. É só a moldura: os campos de edição entram nas partes 1.5-2 a 1.5-5
 ## dentro de `corpo()` (abaixo do nome).
+## Parte 1.5-3: dentro de `corpo()` ficam o campo de nome (`CampoTexto`) e os campos de posição, giro e passos
+## (`CamposPosicao`). Recusas de qualquer campo aparecem em um aviso vermelho no pé do painel (`texto_aviso()`);
+## o aviso some ao trocar de peça ou quando algum campo muda. Com um `Manipulador`, os passos do painel valem para
+## o arrasto e o giro com o mouse.
 ## Clicar no painel não pode chegar à seleção (senão desmarcaria a peça): o painel segura o clique (`mouse_filter` =
 ## STOP), então o evento acaba aqui e nunca chega ao `_unhandled_input` da cena principal. Escondido, não pega clique.
 ## A seleção avisa quando muda (`Selecao.mudou`); uma peça liberada com `free` não avisa, por isso `_process` também
@@ -12,6 +16,7 @@ const COR_FUNDO: Color = Color(0.94, 0.95, 0.97, 0.95) # cinza bem claro: o bran
 const COR_BORDA: Color = Color(0.45, 0.50, 0.60)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
 const COR_TITULO: Color = Color(0.40, 0.44, 0.52)
+const COR_AVISO: Color = Color(0.70, 0.12, 0.10)
 const LARGURA: float = 280.0
 const MARGEM: float = 12.0
 const TAMANHO_FONTE: int = 20
@@ -20,10 +25,15 @@ const TEXTO_SEM_NOME: String = "(sem nome)"
 var _selecao: Selecao
 var _nome: Label
 var _corpo: VBoxContainer
+var _manipulador: Manipulador
+var _campo_nome: CampoTexto
+var _posicao: CamposPosicao
+var _aviso: Label
 
 
-func _init(selecao: Selecao) -> void:
+func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
 	_selecao = selecao
+	_manipulador = manipulador
 	name = "PainelPropriedades"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size_flags_horizontal = Control.SIZE_SHRINK_END # fica com a largura própria, encostado à direita da coluna
@@ -55,8 +65,28 @@ func _init(selecao: Selecao) -> void:
 	_corpo.add_theme_constant_override("separation", 6)
 	coluna.add_child(_corpo)
 
+	_campo_nome = CampoTexto.new("Nome")
+	_campo_nome.mudou.connect(_ao_mudar_nome)
+	_campo_nome.invalido.connect(_mostrar_aviso)
+	_corpo.add_child(_campo_nome)
+	_posicao = CamposPosicao.new(selecao)
+	_posicao.invalido.connect(_mostrar_aviso)
+	_posicao.passo_posicao_mudou.connect(_ao_mudar_passo_posicao)
+	_posicao.passo_angulo_mudou.connect(_ao_mudar_passo_angulo)
+	_corpo.add_child(_posicao)
+	var dica: Label = _novo_texto(13, COR_TITULO)
+	dica.text = "Passo 0 = sem encaixe. Vale também para o que você digita."
+	dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dica.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
+	_corpo.add_child(dica)
+	_aviso = _novo_texto(14, COR_AVISO)
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_aviso.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
+	_aviso.visible = false
+	coluna.add_child(_aviso)
+
 	if _selecao != null:
-		_selecao.mudou.connect(atualizar)
+		_selecao.mudou.connect(_ao_mudar_selecao)
 	atualizar()
 
 
@@ -67,6 +97,20 @@ func _process(_delta: float) -> void:
 ## Onde as próximas partes (1.5-2 a 1.5-5) põem os campos de edição.
 func corpo() -> VBoxContainer:
 	return _corpo
+
+
+## Campo de nome, campos de posição e aviso (para testes).
+func campo_nome() -> CampoTexto:
+	return _campo_nome
+
+
+func campos_posicao() -> CamposPosicao:
+	return _posicao
+
+
+## Texto do aviso de recusa mostrado agora (vazio = sem aviso).
+func texto_aviso() -> String:
+	return _aviso.text
 
 
 ## Texto do nome mostrado agora (vazio quando o painel está escondido).
@@ -83,6 +127,39 @@ func atualizar() -> void:
 	if _nome.text != texto:
 		_nome.text = texto
 	visible = p != null
+	if p != null:
+		if not _campo_nome.caixa().has_focus() and _campo_nome.texto() != p.nome:
+			_campo_nome.definir(p.nome)
+		_posicao.atualizar()
+
+
+func _ao_mudar_selecao() -> void:
+	_mostrar_aviso("")
+	atualizar()
+
+
+func _ao_mudar_nome(texto: String) -> void:
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	if p != null:
+		p.nome = texto
+		_mostrar_aviso("")
+
+
+func _ao_mudar_passo_posicao(metros: float) -> void:
+	if _manipulador != null:
+		_manipulador.passo_posicao = metros
+	_mostrar_aviso("")
+
+
+func _ao_mudar_passo_angulo(radianos: float) -> void:
+	if _manipulador != null:
+		_manipulador.passo_angulo = radianos
+	_mostrar_aviso("")
+
+
+func _mostrar_aviso(mensagem: String) -> void:
+	_aviso.text = mensagem
+	_aviso.visible = mensagem != ""
 
 
 func _novo_texto(tamanho: int, cor: Color) -> Label:
