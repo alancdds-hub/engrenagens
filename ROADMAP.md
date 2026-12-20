@@ -1,11 +1,11 @@
 # Engrenagens: roadmap (índice)
 
-Cada etapa se faz em várias conversas; cada parte (N.x ou N.x-k) é 1 commit, cabe em 1 conversa e deixa o projeto funcionando. Os detalhes das partes ficam em `docs/roadmap/`: ler só o arquivo da etapa atual. Só se faz o que está em “Próxima etapa” do `PROGRESSO.md`.
+Cada etapa se faz em várias conversas; cada parte (N.x ou N.x-k) é 1 commit, cabe em 1 conversa e deixa o projeto funcionando. Os detalhes das partes ficam em `docs/roadmap/`: ler só o arquivo da etapa atual. Só se faz o que está na 1ª linha do `FILA.md` (o estado do momento está no `PAINEL.md`). Este índice só é atualizado pelo Planejador, não a cada parte: os números de partes feitas abaixo podem estar atrasados, e quem manda é o `FILA.md`.
 
 ## Tamanho de uma parte (redividido em 20/12/2026: a conta grátis não aguentava partes grandes)
 - Uma parte: no máximo 1 arquivo novo de até uns 250 linhas com o check dele, ou 1 ligação na cena com o teste de integração. Sempre 1 commit.
 - N.x-k é um pedaço de uma parte maior (N.x): fazer na ordem (k = 1, 2, 3…), um por conversa, sem juntar pedaços.
-- Se um pedaço ainda não couber na conversa, dividir em 3 a 8 pedaços menores, registrar a divisão no `PROGRESSO.md` e só então seguir. Não escrever código com a conversa no fim.
+- Se um pedaço ainda não couber na conversa, dividir em 3 a 8 pedaços menores, registrar a divisão no `FILA.md` e só então seguir. Não escrever código com a conversa no fim.
 - Partes já feitas mantêm o nome antigo (1.3a, 1.3b-1, 1.3b-2, 1.4a).
 - A ordem vai do básico ao difícil. O que estiver em aberto continua primeiro.
 
@@ -17,7 +17,7 @@ Cada parte tem **Esforço: Alto** ou **Esforço: Máximo**: é o nível a escolh
 - Fases B a E: marcas provisórias; o Planejador confere ao detalhar cada etapa.
 - O resumo final de cada conversa termina com o esforço da próxima parte (`REGRAS.md`, seção 4).
 
-## Feito
+## Feito (parado em 20/12/2026, até a 1.4b-2; o que veio depois está em `docs/historico/`)
 - Sistema de trabalho, GDD e roadmap, já para Godot 4 em 3D (19/12/2026). Nenhum código.
 - Etapa 0 (partes 0.1 a 0.5): projeto Godot, executor de testes, unidades, câmera e grade, relógio de simulação (19/12/2026).
 - Esforço Alto ou Máximo marcado em cada parte (19/12/2026).
@@ -25,7 +25,7 @@ Cada parte tem **Esforço: Alto** ou **Esforço: Máximo**: é o nível a escolh
 - Roadmap redividido em partes menores, do básico ao difícil, com o esforço de cada pedaço (20/12/2026; nenhum código).
 
 ## Em andamento
-- Etapa 1: a próxima parte é a 1.4b-3.
+- A parte atual e a ordem das próximas estão no `PAINEL.md` e no `FILA.md` (este índice não acompanha cada parte).
 
 ## Etapas (385 partes: 13 feitas e 372 por fazer; 58 por fazer são Máximo)
 Fase A: engrenagens (mecânica pura, eixos paralelos), 151 partes por fazer
