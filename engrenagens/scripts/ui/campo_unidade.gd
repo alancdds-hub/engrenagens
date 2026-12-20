@@ -21,7 +21,10 @@ const COR_ROTULO: Color = Color(0.10, 0.12, 0.16)
 const TAMANHO_FONTE: int = 18
 const LARGURA_ROTULO: float = 100.0
 const LARGURA_CAIXA: float = 140.0
-const COR_DERIVADO: Color = Color(0.45, 0.48, 0.55)
+## Texto de valor calculado. A caixa editável do tema padrão é escura sobre o painel claro: texto cinza claro nela;
+## a caixa só de leitura é clara: texto cinza escuro nela.
+const COR_DERIVADO: Color = Color(0.80, 0.83, 0.90)
+const COR_DERIVADO_FIXO: Color = Color(0.22, 0.25, 0.32)
 
 var _unidade: String
 var _casas: int
@@ -69,7 +72,7 @@ func definir_limites(minimo_si: float, maximo_si: float) -> void:
 ## Derivado = valor calculado (cinza). `editavel` falso: a caixa não aceita digitação. Derivado e editável: o texto é
 ## cinza mas digitar vale (ex.: massa automática; digitar passa para a manual).
 func definir_derivado(derivado: bool, editavel: bool = false) -> void:
-	var cor: Color = COR_DERIVADO if derivado else Color(1, 1, 1)
+	var cor: Color = COR_DERIVADO if editavel else COR_DERIVADO_FIXO
 	for nome_cor in ["font_color", "font_uneditable_color", "font_selected_color"]:
 		if derivado:
 			_caixa.add_theme_color_override(nome_cor, cor)

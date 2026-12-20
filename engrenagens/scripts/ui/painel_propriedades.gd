@@ -8,6 +8,8 @@ extends PanelContainer
 ## o aviso some ao trocar de peça ou quando algum campo muda. Com um `Manipulador`, os passos do painel valem para
 ## o arrasto e o giro com o mouse.
 ## Parte 1.5-4: abaixo da dica ficam o material, o volume e a massa (`CamposMaterial`).
+## Janela baixa: o painel não passa da borda de baixo da tela. O título, o nome e o aviso ficam fixos; só o corpo (os
+## campos) rola (`rolagem()`), com a roda do mouse sobre ele ou pela barra.
 ## Clicar no painel não pode chegar à seleção (senão desmarcaria a peça): o painel segura o clique (`mouse_filter` =
 ## STOP), então o evento acaba aqui e nunca chega ao `_unhandled_input` da cena principal. Escondido, não pega clique.
 ## A seleção avisa quando muda (`Selecao.mudou`); uma peça liberada com `free` não avisa, por isso `_process` também
@@ -22,10 +24,14 @@ const LARGURA: float = 280.0
 const MARGEM: float = 12.0
 const TAMANHO_FONTE: int = 20
 const TEXTO_SEM_NOME: String = "(sem nome)"
+const RESERVA_BAIXO: float = 12.0 # folga entre o painel e a borda de baixo da tela
+const ALTURA_MIN_ROLAGEM: float = 120.0
 
 var _selecao: Selecao
 var _nome: Label
 var _corpo: VBoxContainer
+var _coluna: VBoxContainer
+var _rolagem: ScrollContainer
 var _manipulador: Manipulador
 var _campo_nome: CampoTexto
 var _posicao: CamposPosicao
@@ -53,6 +59,7 @@ func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
 	var coluna := VBoxContainer.new()
 	coluna.add_theme_constant_override("separation", 6)
 	add_child(coluna)
+	_coluna = coluna
 
 	var titulo: Label = _novo_texto(16, COR_TITULO)
 	titulo.text = "Propriedades"
@@ -63,9 +70,14 @@ func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
 	_nome.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
 	coluna.add_child(_nome)
 
+	_rolagem = ScrollContainer.new()
+	_rolagem.name = "Rolagem"
+	_rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	coluna.add_child(_rolagem)
 	_corpo = VBoxContainer.new()
 	_corpo.add_theme_constant_override("separation", 6)
-	coluna.add_child(_corpo)
+	_corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rolagem.add_child(_corpo)
 
 	_campo_nome = CampoTexto.new("Nome")
 	_campo_nome.mudou.connect(_ao_mudar_nome)
@@ -100,9 +112,22 @@ func _process(_delta: float) -> void:
 	atualizar()
 
 
+## A roda do mouse sobre o painel nunca chega à câmera: a rolagem do corpo usa a roda, mas no fim do curso ela deixa o
+## evento passar (e o painel, sozinho, não o segura), então o painel o consome aqui.
+func _gui_input(evento: InputEvent) -> void:
+	var b := evento as InputEventMouseButton
+	if b != null and b.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
+		accept_event()
+
+
 ## Onde as próximas partes (1.5-2 a 1.5-5) põem os campos de edição.
 func corpo() -> VBoxContainer:
 	return _corpo
+
+
+## A rolagem que guarda o corpo (para testes).
+func rolagem() -> ScrollContainer:
+	return _rolagem
 
 
 ## Campo de nome, campos de posição e aviso (para testes).
@@ -142,6 +167,17 @@ func atualizar() -> void:
 			_campo_nome.definir(p.nome)
 		_posicao.atualizar()
 		_material.atualizar()
+		_ajustar_altura()
+
+
+## Altura da rolagem = a do corpo inteiro, ou só o que cabe entre o topo do painel e a borda de baixo da tela.
+func _ajustar_altura() -> void:
+	var fixo: float = _coluna.get_combined_minimum_size().y - _rolagem.get_combined_minimum_size().y
+	var natural: float = _corpo.get_combined_minimum_size().y
+	var livre: float = get_viewport_rect().size.y - global_position.y - RESERVA_BAIXO - fixo - 2.0 * MARGEM
+	var alvo: float = maxf(ALTURA_MIN_ROLAGEM, minf(natural, livre))
+	if absf(_rolagem.custom_minimum_size.y - alvo) > 0.5:
+		_rolagem.custom_minimum_size.y = alvo
 
 
 func _ao_mudar_selecao() -> void:
