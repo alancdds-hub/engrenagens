@@ -66,7 +66,8 @@ func _init(selecao: Selecao = null) -> void:
 	_automatica.button_pressed = true
 	_automatica.focus_mode = Control.FOCUS_NONE
 	_automatica.add_theme_font_size_override("font_size", TAMANHO_FONTE - 2)
-	_automatica.add_theme_color_override("font_color", COR_ROTULO)
+	for nome_cor in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color"]:
+		_automatica.add_theme_color_override(nome_cor, COR_ROTULO) # legível em todos os estados (o tema padrão é claro)
 	_automatica.toggled.connect(_ao_alternar_automatica)
 	add_child(_automatica)
 
