@@ -31,7 +31,7 @@ O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa
 4. Cada commit deixa o projeto funcionando; nada importante fica só na conversa.
 
 ## 4. Fim da conversa (resposta final, curta)
-Cinco linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** / **Teste para você**. Se a parte terminou: tirar a trava e atualizar “Próximo passo exato”. Em “Teste para você”, escrever “nenhum” quando o teste não for realmente necessário (ver 🔒 Testes do usuário).
+Seis linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** / **Teste para você** / **Próxima parte**. A última linha é sempre a próxima parte: número, nome e **Esforço: Alto** ou **Esforço: Máximo**, copiado de `docs/roadmap/` (se for Máximo, o motivo em meia linha). Se a etapa acabou, é a primeira parte da etapa seguinte. Se a parte terminou: tirar a trava e atualizar “Próximo passo exato” (com o esforço). Em “Teste para você”, escrever “nenhum” quando o teste não for realmente necessário (ver 🔒 Testes do usuário).
 
 ## Índice: o que ler e quando (além dos 3 de sempre)
 | Tarefa | Ler |
@@ -44,6 +44,7 @@ Cinco linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** 
 | “planeje...” ou “audite...” | `docs/regras/papeis.md` |
 | Mudar uma regra | `docs/regras/mudancas.md` |
 | Detalhes da etapa atual | `docs/roadmap/etapa-NN.md` (ou `fase-x.md`), ver `ROADMAP.md` |
+| Esforço (Alto ou Máximo) de uma parte | a linha da parte em `docs/roadmap/`; legenda no `ROADMAP.md` |
 | Física das engrenagens | `docs/gdd/engrenagens.md` |
 | Unidades e formatos | `docs/gdd/unidades.md` |
 | Peças, painel, controles, câmeras, materiais | `docs/gdd/jogo.md` |
