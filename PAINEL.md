@@ -6,11 +6,11 @@
 ESTADO: TRAVA
 PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
 BASE: 03590c42f378340281ff94e9a2964adc15f70b3c
-ULTIMO_COMMIT_DA_PARTE: 03590c42f378340281ff94e9a2964adc15f70b3c
+ULTIMO_COMMIT_DA_PARTE: 31bc6bc3e039f51043ad32069c8218c6fdbc99b1
 ARQUIVOS: scripts/ui/campo_unidade.gd, campos_material.gd, painel_propriedades.gd, principal.gd (1 linha), integracao_campos.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-RETOMADA: 8ª conversa (20/12/2026), só correção: `checar.sh` agora falha com `SCRIPT ERROR` (ver `docs/historico/checar-script-error.md`); parte NÃO fechada, trava mantida. Gravados antes: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd), 31bc6bc (CamposMaterial no painel).
+RETOMADA: 9ª conversa (20/12/2026): main em 2459984, checar.sh ok (18 checks); continua a parte. Gravados antes: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd), 31bc6bc (CamposMaterial no painel), 2459984 (checar.sh pega SCRIPT ERROR).
 
 ## Onde parou (20/12/2026)
 1.5-3 gravada (A e B). 1.5-4: `CamposMaterial` gravado e ligado no painel (checar.sh ok). Faltam cores, rolagem, passos no arrasto, integração, MAPA, FILA e histórico das duas.
