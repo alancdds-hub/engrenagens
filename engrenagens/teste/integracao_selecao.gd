@@ -7,6 +7,8 @@ extends SceneTree
 ## piso ou no vazio desmarca, botões e textos da tela, F, Espaço, 1, 3 e 7, inclusive nas vistas ortográficas.
 ## 1.3b-2: em todos esses passos conta também os contornos amarelos da cena (1 com peça selecionada, 0 sem);
 ## além disso, troca de peça, peça removida, peça liberada, `Peca.carregar` e `ListaPecas.carregar` com seleção.
+## 1.4b-1: as setas dos eixos (`Manipulador`) aparecem na peça selecionada, seguem a peça, não entram em “Peças: N”
+## nem no contorno, e as teclas W (mover) e E (girar) trocam o modo; no modo girar as setas somem.
 ## Fotos em `teste/saida/` (ignorada pelo Git). Sai com 0 (tudo ok) ou 1 (alguma falha). Render por software.
 
 const TOLERANCIA_PX: float = 1.5
@@ -50,6 +52,7 @@ func _rodar() -> void:
 	await _contorno()
 	await _vistas_ortograficas()
 	await _contorno_com_carregar()
+	await _manipulador()
 
 	if _falhas.is_empty():
 		print("ok    integracao_selecao (", _conferidas, " conferencias)")
@@ -375,6 +378,136 @@ func _contorno_com_carregar() -> void:
 	_conf(sel.peca() == _cilindro and _cilindro.destacada and _contornos_na_cena() == 1, "clique na peça carregada liga o contorno")
 
 
+## 1.4b-1: setas dos eixos na peça selecionada e teclas W e E. Roda por último (usa a peça nova da lista carregada).
+func _manipulador() -> void:
+	var pecas: ListaPecas = _principal.pecas
+	var sel: Selecao = _principal.selecao
+	var man: Manipulador = _principal.manipulador
+	var mudancas: Array[int] = [0]
+	man.modo_mudou.connect(func() -> void: mudancas[0] += 1)
+	_camera.definir_vista(CameraOrbital.Vista.LIVRE)
+	_camera.azimute = CameraOrbital.AZIMUTE_INICIAL
+	_camera.elevacao = CameraOrbital.ELEVACAO_INICIAL
+	_camera.alvo = _cilindro.centro_no_mundo()
+	_camera.distancia = 1.2
+	_camera.zoom(0.0)
+	sel.limpar()
+	await _quadros(2)
+
+	# Sem seleção: as setas existem na cena (escondidas), o modo é mover e nada muda no resto.
+	_conf(man.get_parent() == _principal and man.get_parent() != pecas, "o manipulador é filho da cena principal, fora da lista de peças")
+	_conf(man.modo == Manipulador.Modo.MOVER, "abre no modo mover")
+	_conf(not man.visible and _setas_visiveis() == 0, "sem peça selecionada as setas não aparecem")
+	_conf(_texto_da_tela().contains("Modo: mover"), "texto da tela mostra 'Modo: mover'")
+	_conf(pecas.quantidade() == 1 and _texto_da_tela().contains("Peças: 1"), "sem seleção: 'Peças: 1'")
+
+	# Clique na peça: setas aparecem no centro dela, com o tamanho certo; sem contorno nas setas; contagem igual.
+	await _clicar(_tela_do_cilindro())
+	_conf(sel.peca() == _cilindro, "(preparo) clique escolhe o cilindro")
+	_conf(man.visible and _setas_visiveis() == 6, "peça selecionada no modo mover: 3 setas visíveis (%d malhas)" % [_setas_visiveis()])
+	_conf(man.position.distance_to(_cilindro.centro_no_mundo()) < 1e-6, "as setas ficam no centro da peça (%s)" % [man.position])
+	var comprimento: float = Manipulador.comprimento_para(_cilindro.raio_de_enquadre())
+	_conf(absf(man.scale.x - comprimento) < 1e-6 and absf(man.scale.y - comprimento) < 1e-6 and absf(man.scale.z - comprimento) < 1e-6, "comprimento das setas = 1,6 × raio de enquadre (%.4f m)" % [man.scale.x])
+	for eixo in 3:
+		var esperada: Vector3 = _cilindro.centro_no_mundo() + Manipulador.direcao_do_eixo(eixo) * comprimento
+		_conf(man.ponta_no_mundo(eixo).distance_to(esperada) < 1e-5, "ponta da seta %d no lugar certo" % [eixo])
+		_conf(_dentro_da_tela(_camera.unproject_position(man.ponta_no_mundo(eixo))), "ponta da seta %d aparece na tela" % [eixo])
+	_conf(_contornos_na_cena() == 1 and _cilindro.destacada, "as setas não ganham contorno: só 1 contorno na cena (%d)" % [_contornos_na_cena()])
+	_conf(pecas.quantidade() == 1 and _texto_da_tela().contains("Peças: 1"), "as setas não entram em 'Peças: N'")
+	_conf(not _tem_seta_na_lista(pecas), "nenhuma seta dentro da lista de peças")
+	await _foto("man_1_mover.png")
+
+	# As setas não pegam o clique da seleção: clicar no centro da peça (onde as setas estão) mantém a seleção.
+	await _clicar(_tela_do_cilindro())
+	_conf(sel.peca() == _cilindro and man.visible, "clicar no centro, onde estão as setas, mantém a peça selecionada")
+
+	# E liga o modo girar: setas somem, seleção e contorno ficam; o texto muda.
+	await _tecla(KEY_E)
+	_conf(man.modo == Manipulador.Modo.GIRAR and mudancas[0] == 1, "E liga o modo girar (1 aviso)")
+	_conf(not man.visible and _setas_visiveis() == 0, "no modo girar as setas somem")
+	_conf(sel.peca() == _cilindro and _cilindro.destacada and _contornos_na_cena() == 1, "E não mexe na seleção nem no contorno")
+	_conf(_texto_da_tela().contains("Modo: girar"), "texto da tela mostra 'Modo: girar'")
+	await _foto("man_2_girar.png")
+	await _tecla(KEY_E)
+	_conf(man.modo == Manipulador.Modo.GIRAR and mudancas[0] == 1, "E de novo no modo girar não muda nem avisa")
+
+	# Selecionar outra coisa no modo girar não traz as setas de volta.
+	await _clicar(Vector2(40.0, 300.0))
+	_conf(not sel.tem() and _setas_visiveis() == 0, "modo girar sem seleção: sem setas")
+	await _clicar(_tela_do_cilindro())
+	_conf(sel.peca() == _cilindro and _setas_visiveis() == 0, "modo girar com peça selecionada: sem setas")
+
+	# Ctrl+W e Ctrl+E não trocam o modo.
+	await _tecla_com_ctrl(KEY_W)
+	_conf(man.modo == Manipulador.Modo.GIRAR and mudancas[0] == 1, "Ctrl+W não troca o modo")
+
+	# W volta ao modo mover: as setas voltam na peça selecionada.
+	await _tecla(KEY_W)
+	_conf(man.modo == Manipulador.Modo.MOVER and mudancas[0] == 2, "W volta ao modo mover (2 avisos)")
+	_conf(man.visible and _setas_visiveis() == 6 and sel.peca() == _cilindro, "W com peça selecionada: as setas voltam")
+	_conf(_texto_da_tela().contains("Modo: mover"), "texto volta a 'Modo: mover'")
+	await _tecla(KEY_W)
+	_conf(mudancas[0] == 2, "W de novo no modo mover não avisa")
+	await _tecla_com_ctrl(KEY_E)
+	_conf(man.modo == Manipulador.Modo.MOVER and mudancas[0] == 2, "Ctrl+E não troca o modo")
+
+	# Outras teclas (vistas, Espaço) não mexem no modo nem nas setas.
+	for codigo in [KEY_1, KEY_3, KEY_7, KEY_SPACE, KEY_SPACE, KEY_F]:
+		await _tecla(codigo)
+		_conf(man.modo == Manipulador.Modo.MOVER and man.visible and mudancas[0] == 2, "tecla %s não mexe no modo nem nas setas" % [OS.get_keycode_string(codigo)])
+	await _foto("man_3_topo.png")
+	_camera.definir_vista(CameraOrbital.Vista.LIVRE)
+
+	# A peça se mexe sem sinal: as setas acompanham no quadro seguinte.
+	var antes: Vector3 = _cilindro.position
+	_cilindro.position = antes + Vector3(0.4, 0.0, -0.3)
+	await _quadros(2)
+	_conf(man.position.distance_to(_cilindro.centro_no_mundo()) < 1e-6, "as setas acompanham a peça que se mexeu (%s)" % [man.position])
+	_cilindro.position = antes
+	await _quadros(2)
+
+	# Duas peças: as setas passam de uma para a outra, uma só vez.
+	var segunda := PecaCilindro.new()
+	segunda.position = Vector3(1.8, segunda.raio, 1.3)
+	pecas.adicionar(segunda)
+	sel.selecionar(segunda)
+	await _quadros(2)
+	_conf(man.position.distance_to(segunda.centro_no_mundo()) < 1e-6 and _setas_visiveis() == 6, "troca de peça: as setas vão para a segunda (6 malhas visíveis)")
+	_conf(_contar_manipuladores() == 1, "só existe um manipulador na cena")
+	_conf(_texto_da_tela().contains("Peças: 2"), "com duas peças o texto diz 'Peças: 2' (as setas não contam)")
+
+	# Peça pequena e peça grande: tamanho mínimo de 10 cm e proporcional ao raio de enquadre.
+	segunda.definir_raio(0.01)
+	segunda.definir_comprimento(0.01)
+	await _quadros(2)
+	_conf(absf(man.scale.x - Manipulador.COMPRIMENTO_MIN) < 1e-6, "peça minúscula: setas de 10 cm (%.4f m)" % [man.scale.x])
+	segunda.definir_raio(1.0)
+	segunda.definir_comprimento(1.0)
+	await _quadros(2)
+	var grande: float = Manipulador.FATOR_COMPRIMENTO * segunda.raio_de_enquadre()
+	_conf(absf(man.scale.x - grande) < 1e-5, "peça grande: setas de %.3f m (esperado %.3f m)" % [man.scale.x, grande])
+
+	# Peça removida e liberada: as setas somem; a primeira volta a ter setas ao ser selecionada.
+	var tirada: Peca = pecas.remover(segunda.id)
+	tirada.free()
+	await _quadros(2)
+	_conf(not sel.tem() and not man.visible and _setas_visiveis() == 0, "peça selecionada liberada: as setas somem")
+	sel.selecionar(_cilindro)
+	await _quadros(2)
+	_conf(man.visible and man.position.distance_to(_cilindro.centro_no_mundo()) < 1e-6, "selecionar a primeira de novo: as setas voltam nela")
+
+	# Fotos de perto e de longe com as setas.
+	_camera.azimute = CameraOrbital.AZIMUTE_INICIAL
+	_camera.elevacao = CameraOrbital.ELEVACAO_INICIAL
+	for par in [["perto", 0.8], ["longe", 6.0]]:
+		_camera.alvo = _cilindro.centro_no_mundo()
+		_camera.distancia = par[1]
+		_camera.zoom(0.0)
+		await _quadros(2)
+		_conf(_setas_visiveis() == 6 and _contornos_na_cena() == 1, "setas e contorno existem a %s m" % [str(par[1])])
+		await _foto("man_4_%s.png" % [par[0]])
+
+
 # ---------------------------------------------------------------- ajudantes
 
 func _conf(condicao: bool, mensagem: String) -> void:
@@ -433,6 +566,51 @@ func _contornos_na_cena() -> int:
 				n += 1
 		fila.append_array(no.get_children())
 	return n
+
+
+## Quantas malhas das setas (vermelha, verde, azul) estão visíveis na cena: 6 quando as três setas aparecem.
+func _setas_visiveis() -> int:
+	var n: int = 0
+	var cores: Array[Color] = [Manipulador.COR_X, Manipulador.COR_Y, Manipulador.COR_Z]
+	var fila: Array[Node] = [_principal]
+	while not fila.is_empty():
+		var no: Node = fila.pop_back()
+		if no is MeshInstance3D:
+			var mat := (no as MeshInstance3D).material_override as StandardMaterial3D
+			if mat != null and cores.has(mat.albedo_color) and (no as MeshInstance3D).is_visible_in_tree():
+				n += 1
+		fila.append_array(no.get_children())
+	return n
+
+
+func _contar_manipuladores() -> int:
+	var n: int = 0
+	var fila: Array[Node] = [_principal]
+	while not fila.is_empty():
+		var no: Node = fila.pop_back()
+		if no is Manipulador:
+			n += 1
+		fila.append_array(no.get_children())
+	return n
+
+
+## Alguma seta (Manipulador) dentro da lista de peças?
+func _tem_seta_na_lista(lista: ListaPecas) -> bool:
+	for f in lista.get_children():
+		if not (f is Peca):
+			return true
+	return false
+
+
+func _tecla_com_ctrl(codigo: Key) -> void:
+	for apertado in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = codigo
+		e.physical_keycode = codigo
+		e.ctrl_pressed = true
+		e.pressed = apertado
+		Input.parse_input_event(e)
+		await _quadros(2)
 
 
 func _tela_do_cilindro() -> Vector2:
