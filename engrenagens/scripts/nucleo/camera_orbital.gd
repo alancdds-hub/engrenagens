@@ -33,9 +33,12 @@ var azimute: float = AZIMUTE_INICIAL # rad, giro em torno do eixo Y
 var elevacao: float = ELEVACAO_INICIAL # rad, inclinação (positiva = câmera acima do alvo)
 var distancia: float = 4.0 # m, do alvo até a câmera
 var vista: Vista = Vista.LIVRE
-## O que a tecla F enquadra (por enquanto a cena de teste; depois será a peça selecionada).
+## O que a tecla F enquadra: centro e raio de uma esfera (m). Quem manda na câmera pode trocá-los a qualquer
+## hora e/ou pôr em `antes_de_enquadrar` uma função sem argumentos, chamada a cada F, que os atualiza (1.3a:
+## a peça selecionada, ou a cena de teste quando não há seleção).
 var foco_centro: Vector3 = Vector3(0.5, 0.5, 0.5)
 var foco_raio: float = 1.0
+var antes_de_enquadrar: Callable = Callable()
 
 
 # ---------------------------------------------------------------- matemática (estática, testada sem janela)
@@ -148,6 +151,8 @@ func enquadrar(centro: Vector3, raio: float, aspecto: float = 1.0) -> void:
 
 
 func enquadrar_foco() -> void:
+	if antes_de_enquadrar.is_valid():
+		antes_de_enquadrar.call()
 	enquadrar(foco_centro, foco_raio, _aspecto())
 
 

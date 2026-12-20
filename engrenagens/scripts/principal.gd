@@ -3,16 +3,23 @@ extends Node3D
 ## como escala, tudo montado por código. A simulação roda no relógio `RelogioSim` (passo fixo de 1/240 s),
 ## chamado em `_physics_process`; o desenho e os textos se atualizam em `_process`, separados da simulação.
 ## Espaço = simular/pausar (a CameraOrbital só usa 1, 3, 7 e F, então não há conflito).
+## Parte 1.3a: clique esquerdo seleciona a peça sob o mouse (raio da câmera); clicar no vazio desmarca; F enquadra
+## a peça selecionada (ou o cubo, sem seleção). Botões da interface ficam com o clique deles (não chega aqui).
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
 const COR_AVISO: Color = Color(0.75, 0.08, 0.08)
 const TAMANHO_FONTE: int = 20
+## O que o F enquadra quando não há peça selecionada: o cubo de 1 m (esfera de raio metade da diagonal).
+const CENTRO_CUBO: Vector3 = Vector3(0.5, 0.5, 0.5)
+const RAIO_CUBO: float = 0.87
 
 ## Relógio da simulação (público para os testes de integração).
 var relogio: RelogioSim
 ## Peças na cena (parte 1.1; público para os testes de integração).
 var pecas: ListaPecas
+## Peça selecionada (parte 1.3a; público para os testes de integração).
+var selecao: Selecao
 
 var _camera: CameraOrbital
 var _info: Label
@@ -49,7 +56,12 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento is InputEventKey:
+	if evento is InputEventMouseButton:
+		var botao := evento as InputEventMouseButton
+		if botao.pressed and botao.button_index == MOUSE_BUTTON_LEFT:
+			_clicar(botao.position)
+			get_viewport().set_input_as_handled()
+	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
 		if tecla.pressed and not tecla.echo and tecla.keycode == KEY_SPACE and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
 			relogio.alternar()
@@ -102,12 +114,33 @@ func _montar_pecas() -> void:
 	cilindro.position = Vector3(1.8, cilindro.raio, 0.5)
 	pecas.adicionar(cilindro)
 	pecas.mudou.connect(_atualizar_info)
+	selecao = Selecao.new(pecas)
+	selecao.mudou.connect(_atualizar_info)
+
+
+## Clique esquerdo na cena: o raio da câmera pelo ponto clicado escolhe a peça mais perto; sem peça no caminho, desmarca.
+func _clicar(posicao: Vector2) -> void:
+	var origem: Vector3 = _camera.project_ray_origin(posicao)
+	var direcao: Vector3 = _camera.project_ray_normal(posicao)
+	selecao.escolher_no_raio(origem, direcao)
+
+
+## Chamada pela câmera a cada F: o foco passa a ser a peça selecionada (onde ela está agora) ou o cubo.
+func _foco_da_selecao() -> void:
+	var p: Peca = selecao.peca()
+	if p != null:
+		_camera.foco_centro = p.centro_no_mundo()
+		_camera.foco_raio = p.raio_de_enquadre()
+	else:
+		_camera.foco_centro = CENTRO_CUBO
+		_camera.foco_raio = RAIO_CUBO
 
 
 func _montar_camera() -> void:
 	_camera = CameraOrbital.new()
-	_camera.foco_centro = Vector3(0.5, 0.5, 0.5)
-	_camera.foco_raio = 0.87 # metade da diagonal do cubo de 1 m
+	_camera.foco_centro = CENTRO_CUBO
+	_camera.foco_raio = RAIO_CUBO
+	_camera.antes_de_enquadrar = _foco_da_selecao
 	add_child(_camera)
 	_camera.mudou.connect(_atualizar_info)
 
@@ -120,7 +153,7 @@ func _montar_interface() -> void:
 	camada.add_child(_info)
 
 	var ajuda := _novo_texto()
-	ajuda.text = "Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   Espaço: simular/pausar"
+	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   Espaço: simular/pausar"
 	ajuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ajuda.anchor_left = 0.0
 	ajuda.anchor_right = 1.0
@@ -210,7 +243,9 @@ func _texto_velocidade(v: float) -> String:
 func _atualizar_info() -> void:
 	var d: float = _camera.distancia
 	var dist_txt: String = Unidades.formatar(d, "cm", 0) if d < 1.0 else Unidades.formatar(d, "m", 1)
-	_info.text = "Engrenagens (parte 1.1)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade()]
+	var escolhida: Peca = selecao.peca()
+	var texto_selecao: String = "nenhuma" if escolhida == null else "%s (id %d)" % [escolhida.nome, escolhida.id]
+	_info.text = "Engrenagens (parte 1.3a)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d\nSelecionada: %s" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade(), texto_selecao]
 
 
 ## Relógio, botões e aviso (só mexe na tela quando algo mudou).
