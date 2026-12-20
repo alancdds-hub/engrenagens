@@ -7,6 +7,7 @@ extends PanelContainer
 ## (`CamposPosicao`). Recusas de qualquer campo aparecem em um aviso vermelho no pé do painel (`texto_aviso()`);
 ## o aviso some ao trocar de peça ou quando algum campo muda. Com um `Manipulador`, os passos do painel valem para
 ## o arrasto e o giro com o mouse.
+## Parte 1.5-4: abaixo da dica ficam o material, o volume e a massa (`CamposMaterial`).
 ## Clicar no painel não pode chegar à seleção (senão desmarcaria a peça): o painel segura o clique (`mouse_filter` =
 ## STOP), então o evento acaba aqui e nunca chega ao `_unhandled_input` da cena principal. Escondido, não pega clique.
 ## A seleção avisa quando muda (`Selecao.mudou`); uma peça liberada com `free` não avisa, por isso `_process` também
@@ -28,6 +29,7 @@ var _corpo: VBoxContainer
 var _manipulador: Manipulador
 var _campo_nome: CampoTexto
 var _posicao: CamposPosicao
+var _material: CamposMaterial
 var _aviso: Label
 
 
@@ -79,6 +81,10 @@ func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
 	dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dica.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
 	_corpo.add_child(dica)
+	_material = CamposMaterial.new(selecao)
+	_material.invalido.connect(_mostrar_aviso)
+	_material.mudou.connect(_mostrar_aviso.bind(""))
+	_corpo.add_child(_material)
 	_aviso = _novo_texto(14, COR_AVISO)
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
@@ -108,6 +114,10 @@ func campos_posicao() -> CamposPosicao:
 	return _posicao
 
 
+func campos_material() -> CamposMaterial:
+	return _material
+
+
 ## Texto do aviso de recusa mostrado agora (vazio = sem aviso).
 func texto_aviso() -> String:
 	return _aviso.text
@@ -131,6 +141,7 @@ func atualizar() -> void:
 		if not _campo_nome.caixa().has_focus() and _campo_nome.texto() != p.nome:
 			_campo_nome.definir(p.nome)
 		_posicao.atualizar()
+		_material.atualizar()
 
 
 func _ao_mudar_selecao() -> void:
