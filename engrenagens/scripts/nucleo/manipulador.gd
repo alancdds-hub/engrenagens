@@ -4,7 +4,9 @@ extends Node3D
 ## ligadas em `principal.gd`). No modo girar as setas somem.
 ## Parte 1.4b-3: no modo girar aparece o anel de giro em Z (`anel_z`), só visual: um toro no plano XY do mundo (gira em
 ## torno de Z), em volta do centro da peça, do tamanho do comprimento das setas, por cima de tudo. Anéis de X e Y não
-## existem (`Manipulacao.pode_girar` recusa X e Y para peça de transmissão). O anel não é clicável ainda (1.4b-4).
+## existem (`Manipulacao.pode_girar` recusa X e Y para peça de transmissão).
+## Parte 1.4b-4: arrastar o anel gira a peça em Z (`iniciar_giro`, `girar`, `terminar_giro`; a conta fica em `GiroEmZ`),
+## em passos de `passo_angulo` (5°). Como as setas, o anel é só malha: o clique é uma conta do raio contra o plano dele.
 ## `visible` do manipulador vale “há algo desenhado” (setas no modo mover ou anel no modo girar); quem quer saber
 ## de cada parte usa `setas_visiveis()` e `anel_visivel()`.
 ## Parte 1.4b-2: arrastar uma seta move a peça por aquele eixo (`iniciar_arrasto`, `arrastar`, `terminar_arrasto`),
@@ -49,10 +51,17 @@ const COSSENO_PARALELO: float = 0.98
 var modo: Modo = Modo.MOVER
 ## Passo do encaixe da posição ao arrastar, em m (0 = sem encaixe). A tela para editar vem na 1.5-3.
 var passo_posicao: float = Manipulacao.PASSO_POSICAO_PADRAO
+## Passo do encaixe do giro em Z ao arrastar o anel, em rad (0 = sem encaixe). A tela para editar vem na 1.5-3.
+var passo_angulo: float = Manipulacao.PASSO_ANGULO_PADRAO
 ## Há um arrasto em andamento (clique numa seta, mouse ainda apertado).
 var arrastando: bool = false
+## Há um giro em andamento (clique no anel, mouse ainda apertado).
+var girando: bool:
+	get:
+		return _giro.ativo
 
 var _selecao: Selecao = null
+var _giro: GiroEmZ = GiroEmZ.new()
 var _setas: Array[Node3D] = []
 var _anel: MeshInstance3D = null
 var _mostrando_setas: bool = false
@@ -90,6 +99,8 @@ func atualizar() -> void:
 	_anel.visible = _mostrando_anel
 	if arrastando and (not _mostrando_setas or p != _peca_arrasto):
 		terminar_arrasto() # trocou a peça, desmarcou, liberou ou virou o modo girar no meio do arrasto
+	if _giro.ativo and (not _mostrando_anel or p != _giro.peca):
+		terminar_giro() # trocou a peça, desmarcou, liberou ou virou o modo mover no meio do giro
 	if p == null:
 		return
 	position = p.centro_no_mundo()
@@ -118,7 +129,7 @@ func definir_modo(novo: int) -> void:
 
 
 ## Eixo (0, 1 ou 2) da seta que o raio (`origem`, `direcao`) pega, ou -1 se nenhuma. Só pega com as setas visíveis
-## (peça selecionada e modo mover; o anel de giro não pega clique ainda). A seta é pega quando o raio passa a menos que o raio do cone dela (7% do
+## (peça selecionada e modo mover; o anel de giro tem a conta própria, `anel_no_raio`). A seta é pega quando o raio passa a menos que o raio do cone dela (7% do
 ## comprimento) mais `folga` (m; `principal.gd` passa uns 6 pixels) do trecho clicável. Setas quase apontando para a
 ## câmera não pegam. Entre duas setas pega a que o raio passa mais perto.
 func eixo_no_raio(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> int:
@@ -207,6 +218,54 @@ func terminar_arrasto() -> void:
 ## Eixo da seta que está sendo arrastada (0, 1 ou 2), ou -1.
 func eixo_do_arrasto() -> int:
 	return _eixo_arrasto if arrastando else -1
+
+
+## O raio pega o anel de giro? Só com o anel visível (peça selecionada que gira em Z e modo girar). Pega quando o
+## ponto do raio no plano do anel fica a menos que o raio do tubo (3% do comprimento) mais `folga` (m) da circunferência.
+## Anel quase de lado para a câmera (raio quase paralelo ao plano) não pega.
+func anel_no_raio(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> bool:
+	if not _mostrando_anel:
+		return false
+	var comprimento: float = scale.x
+	return GiroEmZ.anel_no_raio(origem, direcao, position, RAIO_ANEL * comprimento, RAIO_TUBO_ANEL * comprimento + maxf(folga, 0.0))
+
+
+## Começa o giro se o raio pega o anel. Devolve true se pegou: quem chama não deve deixar esse clique chegar à
+## seleção. A peça só gira em `girar`, então clicar sem mover não muda nada.
+func iniciar_giro(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> bool:
+	terminar_giro()
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	if p == null or not anel_no_raio(origem, direcao, folga):
+		return false
+	return _giro.iniciar(p, origem, direcao, position, scale.x)
+
+
+## Mouse mexeu com o giro em andamento: a peça vai para o ângulo inicial mais o que o mouse girou em torno do
+## centro, encaixado em `passo_angulo` (sempre contado da partida: não acumula erro). Devolve true se a rotação mudou.
+func girar(origem: Vector3, direcao: Vector3) -> bool:
+	if not _giro.ativo:
+		return false
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	if p == null or p != _giro.peca or not _mostrando_anel:
+		terminar_giro()
+		return false
+	return _giro.girar(origem, direcao, position, scale.x, passo_angulo)
+
+
+## Solta o anel (mouse solto, peça trocada, modo mover...). A peça fica onde está.
+func terminar_giro() -> void:
+	_giro.terminar()
+
+
+## Há um arrasto de seta ou um giro de anel em andamento?
+func em_gesto() -> bool:
+	return arrastando or _giro.ativo
+
+
+## Termina o arrasto e o giro, o que estiver em andamento.
+func terminar_gesto() -> void:
+	terminar_arrasto()
+	terminar_giro()
 
 
 ## Ponta da seta do eixo `eixo` (0, 1 ou 2) no mundo, com o tamanho de agora. Eixo inválido: o centro das setas.
