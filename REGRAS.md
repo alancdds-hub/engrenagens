@@ -2,7 +2,7 @@
 
 Única porta de entrada do projeto. Ordem de autoridade: o que o usuário disser na conversa, as instruções do Projeto, este arquivo. Regras com 🔒 só o usuário muda; as outras o Claude pode ajustar quando ajudar, avisando o usuário e registrando em `docs/regras/mudancas.md`.
 
-🔒 **Economia de tokens:** toda conversa lê SÓ `REGRAS.md`, `PAINEL.md` e `engrenagens/MAPA.md` (juntos, menos de 15 KB). `PROGRESSO.md` está CONGELADO como arquivo morto (tem 54 KB): não ler e não gravar. Depois abre apenas os arquivos do índice no fim deste arquivo que a parte exige. Nunca ler a pasta `docs/` inteira, nem o GDD, nem o roadmap inteiros. Tamanhos máximos: `PAINEL.md` 4 KB, `FILA.md` 3 KB, `MAPA.md` 6 KB; se passar, encurtar antes de gravar. Não ampliar arquivos grandes (mais de 15 KB): criar arquivo novo.
+🔒 **Economia de tokens:** toda conversa lê SÓ `REGRAS.md`, `PAINEL.md` e `engrenagens/MAPA.md` (juntos, hoje uns 11 KB e no máximo 16 KB). `PROGRESSO.md` está CONGELADO como arquivo morto (tem 54 KB): não ler e não gravar. Depois abre apenas os arquivos do índice no fim deste arquivo que a parte exige. Nunca ler a pasta `docs/` inteira, nem o GDD, nem o roadmap inteiros. Tamanhos máximos: `PAINEL.md` 4 KB, `FILA.md` 3 KB, `MAPA.md` 6 KB; se passar, encurtar antes de gravar. Não ampliar arquivos grandes (mais de 15 KB): criar arquivo novo.
 
 🔒 **Testes do usuário:** o usuário só testa jogando quando for realmente necessário (sensação de uso, fluidez, visual que a imagem não mostra). O Claude testa tudo o que puder no ambiente de trabalho e não pede teste por rotina. O que vale testar fica em uma linha no resumo final, opcional.
 
@@ -14,7 +14,7 @@ O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa
 ## 1. Começo de toda conversa (nesta ordem, sem perguntar nada)
 1. Pegar o hash da `main` (`get_commit` com sha `main` e detail `none`): é a **base** desta conversa.
 2. Ler `REGRAS.md`, `PAINEL.md` e `engrenagens/MAPA.md` pelo hash (`sha`), não pelo nome da branch (a leitura pelo nome pode vir velha).
-3. `ESTADO: LIVRE` no `PAINEL.md`: fazer a 1ª linha da `FILA.md`. `ESTADO: TRAVA`: é de uma conversa que parou (o usuário só abre conta nova quando a anterior acabou): ver se a `main` ainda anda; se não, assumir e seguir `docs/regras/recuperacao.md`.
+3. `ESTADO: LIVRE` no `PAINEL.md`: fazer a 1ª linha da `FILA.md`. `ESTADO: TRAVA`: é de uma conversa que parou (o usuário só abre conta nova quando a anterior acabou): seguir `docs/regras/recuperacao.md` (lá diz como ver se a `main` ainda anda; se andar, não assumir) e continuar a parte.
 4. Gravar a trava: um commit só do `PAINEL.md` (ESTADO: TRAVA, parte, base, arquivos). É também o teste de gravação.
 5. Dizer ao usuário, em no máximo 3 linhas, onde a conversa anterior parou e o que vai fazer agora.
 
