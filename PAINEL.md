@@ -3,16 +3,18 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
-PARTE: 1.5-3 · campos de nome, posição X, Y, Z, giro em Z e passos (0 = sem encaixe)
+ESTADO: TRAVA
+PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
+BASE: 1fe96fb31c7f45fbcc024c073174a50fbbb6c8c5
+ARQUIVOS: scripts/ui/campo_texto.gd, campos_posicao.gd, campos_material.gd, campo_unidade.gd (limites e derivado), painel_propriedades.gd, principal.gd (1 linha), checks e integracao_campos.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (20/12/2026)
 1.5-2 fechada: `CampoUnidade` (`scripts/ui/campo_unidade.gd`), ainda fora do painel. API: `CampoUnidade.new(rotulo, unidade, casas)`, `definir_si(v)` (sem sinal), `digitar(t)`, `confirmar()`, `valor_si()`, `caixa()`; sinais `mudou(valor_si)` e `invalido(msg)`. Só confirma texto editado; solta o foco com Enter, Esc ou clique fora (`_input`). `checar.sh` ok (14 checks); `integracao_campo.gd` ok; 8 erros plantados detectados. Detalhes: `docs/historico/1.5-2.md`.
 
-## Próximo passo exato (1.5-3)
-Ler só a linha 1.5-3 de `docs/roadmap/etapa-01.md`. Em `PainelPropriedades.corpo()` (`painel_propriedades.gd`, pequeno) pôr campos X, Y, Z (m), giro em Z (°) e dois de passo (posição e ângulo, 0 = sem encaixe) ligados à peça por `Manipulacao` (encaixe, `pode_girar`, passo válido: ver o topo de `manipulacao.gd`). Nome editável: `CampoUnidade` é só para números, então o nome precisa de campo próprio (arquivo novo). Atualizar os campos quando a peça ou a seleção mudar (como o `atualizar` já faz) e depois de mover ou girar pelo manipulador. Não ampliar `principal.gd` além do mínimo (14 KB). Integração nova `teste/integracao_campos.gd` com janela de 600 px (painel alto) e conferir que W, E, F e Espaço não vazam com o foco na caixa.
+## Próximo passo exato (1.5-3 e 1.5-4)
+Em andamento nesta conversa. Se a trava estiver aberta numa conversa nova: `recuperacao.md`; olhar `scripts/ui/` na `main` (o que já existe) e continuar de lá.
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao.gd`, `integracao_arrasto.gd`, `integracao_giro.gd`, `integracao_painel.gd`; `integracao_campo.gd` só do componente).
