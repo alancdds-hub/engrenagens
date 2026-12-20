@@ -256,7 +256,7 @@ func _vistas_ortograficas() -> void:
 		await _clicar(centro)
 		_conf(_principal.selecao.id() == _cilindro.id, "%s: clique no centro seleciona" % [nome])
 		_conf(_cilindro.destacada and _contornos_na_cena() == 1, "%s: clique no centro liga o contorno" % [nome])
-		await _clicar(Vector2(40.0, 300.0))
+		await _clicar(Vector2(40.0, 100.0))
 		_conf(not _principal.selecao.tem(), "%s: clique no vazio desmarca" % [nome])
 		_conf(_contornos_na_cena() == 0, "%s: clique no vazio desliga o contorno" % [nome])
 		var borda: Vector2 = _camera.unproject_position(caso[2])
