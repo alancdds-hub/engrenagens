@@ -24,6 +24,8 @@ var material: String = Materiais.PADRAO
 var massa_automatica: bool = true
 ## Massa digitada, em kg (vale quando `massa_automatica` é false).
 var massa_manual: float = 1.0
+## true: a peça mostra o contorno de destaque (1.3b). Não é salvo. Mudar só por `definir_destacada`.
+var destacada: bool = false
 
 
 ## Volume em m³. A peça filha sobrescreve; a base não tem forma (0).
@@ -72,6 +74,20 @@ func definir_massa_automatica(ligada: bool) -> void:
 
 ## Gancho: a peça filha atualiza o que depende do material (cor, brilho).
 func _material_mudou() -> void:
+	pass
+
+
+## Contorno de destaque (1.3b): liga ou desliga. Não vai para o arquivo salvo e não muda cor nem material da peça.
+## Quem manda é a seleção (`principal.gd`, na 1.3b parte 2); a peça só desenha.
+func definir_destacada(ligada: bool) -> void:
+	if ligada == destacada:
+		return
+	destacada = ligada
+	_destaque_mudou()
+
+
+## Gancho: a peça filha cria ou remove o desenho do contorno conforme `destacada`.
+func _destaque_mudou() -> void:
 	pass
 
 
