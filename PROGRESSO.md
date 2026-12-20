@@ -3,7 +3,7 @@
 Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md` (índice). Ordem das etapas: `ROADMAP.md` (índice). Mapa dos arquivos do jogo: `engrenagens/MAPA.md`.
 
 ## Em andamento (trava)
-Nenhuma. A 1.3a foi fechada em 20/12/2026; a próxima conversa começa a 1.3b (ver “Próximo passo exato”) e grava a trava dela.
+**1.3b (contorno de destaque na peça selecionada)** · base `2bf81d6d99980a3322e8ac86cb8f0f2512bd2997` · arquivos que vai mexer: `engrenagens/scripts/pecas/peca.gd`, `engrenagens/scripts/pecas/peca_cilindro.gd`, `engrenagens/scripts/principal.gd`, um check novo em `engrenagens/teste/checks/`, `engrenagens/teste/integracao_selecao.gd` (ou um irmão), `engrenagens/MAPA.md`, `PROGRESSO.md` · 20/12/2026.
 Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue `docs/regras/recuperacao.md`.
 
 ## Próximo passo exato
