@@ -41,6 +41,49 @@ func volume() -> float:
 	return PI * raio * raio * comprimento
 
 
+## Raio da esfera que envolve o cilindro = √(raio² + (comprimento / 2)²).
+func raio_de_enquadre() -> float:
+	var meio: float = comprimento * 0.5
+	return sqrt(raio * raio + meio * meio)
+
+
+## Raio × cilindro da peça (conta em `distancia_raio_cilindro`, feita nas coordenadas da própria peça).
+func distancia_do_raio(origem: Vector3, direcao: Vector3) -> float:
+	if not origem.is_finite() or not direcao.is_finite() or direcao.length() < 1.0e-12:
+		return -1.0
+	var inversa: Transform3D = transform_no_mundo().affine_inverse()
+	return distancia_raio_cilindro(inversa * origem, inversa.basis * direcao.normalized(), raio, comprimento)
+
+
+## Raio × cilindro de eixo em Z, centrado na origem, de raio `r` e comprimento `c`: o menor t >= 0 tal que
+## `o + t * d` está na superfície (lateral ou tampas); -1 se não toca. `d` não precisa ter módulo 1 (t anda na
+## mesma escala de d). Origem dentro: devolve a saída.
+## Lateral: (ox + t dx)² + (oy + t dy)² = r², isto é, a t² + b t + k = 0 com a = dx² + dy², b = 2 (ox dx + oy dy),
+## k = ox² + oy² − r²; vale se |oz + t dz| <= c/2. Tampas: planos z = ±c/2, t = (±c/2 − oz) / dz, com x² + y² <= r².
+static func distancia_raio_cilindro(o: Vector3, d: Vector3, r: float, c: float) -> float:
+	var meio: float = c * 0.5
+	var melhor: float = INF
+	var a: float = d.x * d.x + d.y * d.y
+	if a > 1.0e-12:
+		var b: float = 2.0 * (o.x * d.x + o.y * d.y)
+		var k: float = o.x * o.x + o.y * o.y - r * r
+		var delta: float = b * b - 4.0 * a * k
+		if delta >= 0.0:
+			var raiz: float = sqrt(delta)
+			for t_lateral: float in [(-b - raiz) / (2.0 * a), (-b + raiz) / (2.0 * a)]:
+				if t_lateral >= 0.0 and t_lateral < melhor and absf(o.z + t_lateral * d.z) <= meio:
+					melhor = t_lateral
+	if absf(d.z) > 1.0e-12:
+		for z_tampa: float in [-meio, meio]:
+			var t_tampa: float = (z_tampa - o.z) / d.z
+			if t_tampa >= 0.0 and t_tampa < melhor:
+				var x: float = o.x + t_tampa * d.x
+				var y: float = o.y + t_tampa * d.y
+				if x * x + y * y <= r * r:
+					melhor = t_tampa
+	return melhor if melhor < INF else -1.0
+
+
 ## Devolve false (e não muda nada) se o valor for inválido ou fora de 1 mm a 10 m.
 func definir_raio(valor_m: float) -> bool:
 	if not is_finite(valor_m) or valor_m < RAIO_MIN or valor_m > RAIO_MAX:

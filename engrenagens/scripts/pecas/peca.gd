@@ -75,6 +75,38 @@ func _material_mudou() -> void:
 	pass
 
 
+## Transformação da peça no mundo (1.3a). Dentro da cena é `global_transform`; fora dela (nos testes) acumula
+## a transformação dos pais Node3D.
+func transform_no_mundo() -> Transform3D:
+	if is_inside_tree():
+		return global_transform
+	var t: Transform3D = transform
+	var pai: Node = get_parent()
+	while pai is Node3D:
+		t = (pai as Node3D).transform * t
+		pai = pai.get_parent()
+	return t
+
+
+## Centro da peça no mundo, em m (a origem do nó).
+func centro_no_mundo() -> Vector3:
+	return transform_no_mundo().origin
+
+
+## Raio, em m, da menor esfera centrada em `centro_no_mundo` que contém a peça: serve para enquadrar (F).
+## A peça filha sobrescreve; a base, sem forma, usa 5 cm.
+func raio_de_enquadre() -> float:
+	return 0.05
+
+
+## Seleção por raio (1.3a). Distância em m da `origem` do raio até o primeiro ponto da peça que ele toca, andando
+## na `direcao` (os dois no mundo; a direção não precisa ter módulo 1). Menos que 0 = não toca. Origem dentro da
+## peça: devolve a distância até a saída. A peça filha sobrescreve com a conta da própria forma; a base não tem
+## forma e nunca é tocada.
+func distancia_do_raio(_origem: Vector3, _direcao: Vector3) -> float:
+	return -1.0
+
+
 func nome_padrao() -> String:
 	return tipo.capitalize()
 
