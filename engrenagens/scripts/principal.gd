@@ -11,6 +11,7 @@ extends Node3D
 ## mover (setas) e E o modo girar (setas somem; o anel vem na 1.4b-3). Elas não são peças: não entram em “Peças: N”.
 ## Parte 1.4b-2: apertar o botão esquerdo numa seta começa o arrasto (a seta pega o clique ANTES da seleção, então a
 ## peça não é desmarcada); mexer o mouse move a peça por aquele eixo; soltar o botão termina. Ver `Manipulador`.
+## Parte 1.4b-4: no modo girar, apertar no anel e mexer o mouse gira a peça em Z (passos de 5°); mesma regra de clique e de soltar.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -65,8 +66,8 @@ func _physics_process(delta: float) -> void:
 ## Desenho: só atualiza textos e botões (nada de simulação aqui).
 func _process(_delta: float) -> void:
 	_atualizar_relogio()
-	if manipulador.arrastando and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		manipulador.terminar_arrasto() # o botão foi solto onde este nó não vê (sobre um botão da tela, fora da janela)
+	if manipulador.em_gesto() and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		manipulador.terminar_gesto() # o botão foi solto onde este nó não vê (sobre um botão da tela, fora da janela)
 	manipulador.atualizar() # a peça pode ter se mexido: as setas acompanham
 
 
@@ -78,16 +79,21 @@ func _unhandled_input(evento: InputEvent) -> void:
 				if not _pegar_seta(botao.position): # a seta pega o clique antes da seleção
 					_clicar(botao.position)
 				get_viewport().set_input_as_handled()
-			elif manipulador.arrastando:
-				manipulador.terminar_arrasto()
+			elif manipulador.em_gesto():
+				manipulador.terminar_gesto()
 				get_viewport().set_input_as_handled()
 	elif evento is InputEventMouseMotion:
-		if manipulador.arrastando:
+		if manipulador.em_gesto():
 			var mov := evento as InputEventMouseMotion
 			if mov.button_mask & MOUSE_BUTTON_MASK_LEFT:
-				manipulador.arrastar(_camera.project_ray_origin(mov.position), _camera.project_ray_normal(mov.position))
+				var origem: Vector3 = _camera.project_ray_origin(mov.position)
+				var direcao: Vector3 = _camera.project_ray_normal(mov.position)
+				if manipulador.arrastando:
+					manipulador.arrastar(origem, direcao)
+				else:
+					manipulador.girar(origem, direcao)
 			else:
-				manipulador.terminar_arrasto()
+				manipulador.terminar_gesto()
 			get_viewport().set_input_as_handled()
 	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
@@ -169,11 +175,13 @@ func _atualizar_destaque() -> void:
 		nova.definir_destacada(true)
 
 
-## Clique esquerdo numa seta do manipulador: começa o arrasto e devolve true (o clique não chega à seleção).
+## Clique esquerdo numa seta (modo mover) ou no anel (modo girar) do manipulador: começa o arrasto ou o giro e devolve
+## true (o clique não chega à seleção).
 func _pegar_seta(posicao: Vector2) -> bool:
 	var origem: Vector3 = _camera.project_ray_origin(posicao)
 	var direcao: Vector3 = _camera.project_ray_normal(posicao)
-	return manipulador.iniciar_arrasto(origem, direcao, _camera.distancia * FOLGA_SETA)
+	var folga: float = _camera.distancia * FOLGA_SETA
+	return manipulador.iniciar_arrasto(origem, direcao, folga) or manipulador.iniciar_giro(origem, direcao, folga)
 
 
 ## Clique esquerdo na cena: o raio da câmera pelo ponto clicado escolhe a peça mais perto; sem peça no caminho, desmarca.
@@ -211,7 +219,7 @@ func _montar_interface() -> void:
 	camada.add_child(_info)
 
 	var ajuda := _novo_texto()
-	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   W: mover (arraste uma seta)   E: girar   |   Espaço: simular/pausar"
+	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   W: mover (arraste uma seta)   E: girar (arraste o anel)   |   Espaço: simular/pausar"
 	ajuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ajuda.anchor_left = 0.0
 	ajuda.anchor_right = 1.0
@@ -284,7 +292,7 @@ func _novo_texto() -> Label:
 
 
 ## Botão sem foco: depois de clicar, o Espaço continua sendo o atalho de simular/pausar
-## (com foco, o Espaço "apertaria" o botão de novo).
+## (com foco, o Espaço \"apertaria\" o botão de novo).
 func _novo_botao(texto: String, dica: String) -> Button:
 	var b := Button.new()
 	b.text = texto
