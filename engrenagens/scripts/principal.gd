@@ -7,6 +7,8 @@ extends Node3D
 ## a peça selecionada (ou o cubo, sem seleção). Botões da interface ficam com o clique deles (não chega aqui).
 ## Parte 1.3b-2: a peça selecionada mostra o contorno amarelo de destaque (`Peca.definir_destacada`); ele some ao
 ## desmarcar, ao trocar de peça e quando a peça sai da lista ou é liberada.
+## Parte 1.4b-1: as setas dos eixos X, Y e Z (`Manipulador`) aparecem na peça selecionada, só visual; W liga o modo
+## mover (setas) e E o modo girar (setas somem; o anel vem na 1.4b-3). Elas não são peças: não entram em “Peças: N”.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -22,6 +24,8 @@ var relogio: RelogioSim
 var pecas: ListaPecas
 ## Peça selecionada (parte 1.3a; público para os testes de integração).
 var selecao: Selecao
+## Setas dos eixos na peça selecionada e modo mover ou girar (parte 1.4b-1; público para os testes de integração).
+var manipulador: Manipulador
 
 ## Peça que está com o contorno ligado agora (pode já ter sido liberada: conferir com `is_instance_valid`).
 var _destacada: Peca = null
@@ -57,6 +61,7 @@ func _physics_process(delta: float) -> void:
 ## Desenho: só atualiza textos e botões (nada de simulação aqui).
 func _process(_delta: float) -> void:
 	_atualizar_relogio()
+	manipulador.atualizar() # a peça pode ter se mexido: as setas acompanham
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -67,9 +72,17 @@ func _unhandled_input(evento: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
-		if tecla.pressed and not tecla.echo and tecla.keycode == KEY_SPACE and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
-			relogio.alternar()
-			get_viewport().set_input_as_handled()
+		if tecla.pressed and not tecla.echo and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
+			match tecla.keycode:
+				KEY_SPACE:
+					relogio.alternar()
+					get_viewport().set_input_as_handled()
+				KEY_W:
+					manipulador.definir_modo(Manipulador.Modo.MOVER)
+					get_viewport().set_input_as_handled()
+				KEY_E:
+					manipulador.definir_modo(Manipulador.Modo.GIRAR)
+					get_viewport().set_input_as_handled()
 
 
 func _montar_ambiente() -> void:
@@ -121,6 +134,9 @@ func _montar_pecas() -> void:
 	selecao = Selecao.new(pecas)
 	selecao.mudou.connect(_atualizar_destaque)
 	selecao.mudou.connect(_atualizar_info)
+	manipulador = Manipulador.new(selecao)
+	manipulador.modo_mudou.connect(_atualizar_info)
+	add_child(manipulador)
 
 
 ## Liga o contorno só na peça selecionada: desliga o da anterior (se ela ainda existe) e liga o da nova.
@@ -169,7 +185,7 @@ func _montar_interface() -> void:
 	camada.add_child(_info)
 
 	var ajuda := _novo_texto()
-	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   Espaço: simular/pausar"
+	ajuda.text = "Clique esquerdo: selecionar   |   Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   W: mover   E: girar   |   Espaço: simular/pausar"
 	ajuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ajuda.anchor_left = 0.0
 	ajuda.anchor_right = 1.0
@@ -261,7 +277,7 @@ func _atualizar_info() -> void:
 	var dist_txt: String = Unidades.formatar(d, "cm", 0) if d < 1.0 else Unidades.formatar(d, "m", 1)
 	var escolhida: Peca = selecao.peca()
 	var texto_selecao: String = "nenhuma" if escolhida == null else "%s (id %d)" % [escolhida.nome, escolhida.id]
-	_info.text = "Engrenagens (parte 1.3b)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d\nSelecionada: %s" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade(), texto_selecao]
+	_info.text = "Engrenagens (parte 1.4b)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d\nSelecionada: %s\nModo: %s" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade(), texto_selecao, Manipulador.nome_do_modo(manipulador.modo)]
 
 
 ## Relógio, botões e aviso (só mexe na tela quando algo mudou).
