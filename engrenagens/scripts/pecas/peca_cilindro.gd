@@ -9,6 +9,11 @@ const RAIO_MAX: float = 10.0 # 10 m
 const COMPRIMENTO_MIN: float = 0.001
 const COMPRIMENTO_MAX: float = 10.0
 const SEGMENTOS: int = 48
+## Contorno de destaque (1.3b): casco invertido um pouco maior que a peça, só a face de trás, sem luz.
+const COR_DESTAQUE: Color = Color(1.0, 0.85, 0.1)
+const CONTORNO_FRACAO: float = 0.10 # da menor medida (raio ou meio comprimento)
+const CONTORNO_MIN: float = 0.002 # m
+const CONTORNO_MAX: float = 0.02 # m
 
 ## Raio em m (mudar só por `definir_raio`).
 var raio: float = 0.15
@@ -18,8 +23,11 @@ var comprimento: float = 0.10
 var cor: Color = Materiais.cor(Materiais.PADRAO)
 
 var malha: MeshInstance3D
+## Malha do contorno: só existe enquanto `destacada` é true (null nas outras horas).
+var contorno: MeshInstance3D
 var _material: StandardMaterial3D
 var _cilindro: CylinderMesh
+var _cilindro_contorno: CylinderMesh
 
 
 func _init() -> void:
@@ -34,6 +42,11 @@ func _init() -> void:
 	malha.rotation_degrees = Vector3(90.0, 0.0, 0.0) # o cilindro do Godot fica em Y: deita para o eixo ser Z
 	add_child(malha)
 	_atualizar_visual()
+
+
+## Espessura do contorno em m: 10% da menor medida (raio ou meio comprimento), de 2 mm a 2 cm.
+func espessura_do_contorno() -> float:
+	return clampf(CONTORNO_FRACAO * minf(raio, comprimento * 0.5), CONTORNO_MIN, CONTORNO_MAX)
 
 
 ## Volume em m³ = π × raio² × comprimento.
@@ -106,6 +119,29 @@ func definir_cor(nova: Color) -> void:
 	_atualizar_visual()
 
 
+func _destaque_mudou() -> void:
+	if destacada and contorno == null:
+		_cilindro_contorno = CylinderMesh.new()
+		_cilindro_contorno.radial_segments = SEGMENTOS
+		_cilindro_contorno.rings = 1
+		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED # sem luz: a cor do contorno não muda com a cena
+		mat.cull_mode = BaseMaterial3D.CULL_FRONT # só a face de trás: o miolo é coberto pela própria peça
+		mat.albedo_color = COR_DESTAQUE
+		contorno = MeshInstance3D.new()
+		contorno.mesh = _cilindro_contorno
+		contorno.material_override = mat
+		contorno.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		contorno.rotation_degrees = Vector3(90.0, 0.0, 0.0) # igual à malha: eixo em Z
+		add_child(contorno)
+	elif not destacada and contorno != null:
+		remove_child(contorno)
+		contorno.free()
+		contorno = null
+		_cilindro_contorno = null
+	_atualizar_visual()
+
+
 func _material_mudou() -> void:
 	cor = Materiais.cor(material)
 	_atualizar_visual()
@@ -149,3 +185,8 @@ func _atualizar_visual() -> void:
 	_cilindro.height = comprimento
 	_material.albedo_color = cor
 	_material.roughness = 1.0 - Materiais.brilho(material) # brilho 0 a 1 do material
+	if contorno != null: # o contorno segue as medidas da peça
+		var e: float = espessura_do_contorno()
+		_cilindro_contorno.top_radius = raio + e
+		_cilindro_contorno.bottom_radius = raio + e
+		_cilindro_contorno.height = comprimento + 2.0 * e
