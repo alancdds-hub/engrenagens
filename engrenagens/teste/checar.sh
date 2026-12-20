@@ -19,8 +19,15 @@ for f in $(find scripts teste -name '*.gd' 2>/dev/null | sort); do
 done
 
 echo "== checks =="
-timeout 60 "$G" --headless --path . --script res://teste/rodar.gd 2>&1 | grep -v '^ALSA lib' || true
-[ "${PIPESTATUS[0]}" -eq 0 ] || falhou=1
+# O rodar.gd diz "ok" mesmo quando o check dá SCRIPT ERROR (método inexistente): por isso a saída é lida aqui.
+saida=$(timeout 60 "$G" --headless --path . --script res://teste/rodar.gd 2>&1)
+codigo=$?
+printf '%s\n' "$saida" | grep -v '^ALSA lib'
+[ "$codigo" -eq 0 ] || falhou=1
+if printf '%s\n' "$saida" | grep -qE 'SCRIPT ERROR|Parse Error'; then
+	echo "FALHA erro de script na saida dos checks (ver SCRIPT ERROR acima)"
+	falhou=1
+fi
 
 if [ "$falhou" -eq 0 ]; then echo "TUDO OK"; else echo "HOUVE FALHAS"; fi
 exit "$falhou"

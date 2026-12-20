@@ -10,7 +10,7 @@ ULTIMO_COMMIT_DA_PARTE: 03590c42f378340281ff94e9a2964adc15f70b3c
 ARQUIVOS: scripts/ui/campo_unidade.gd, campos_material.gd, painel_propriedades.gd, principal.gd (1 linha), integracao_campos.gd, MAPA, FILA, historico
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-RETOMADA: 7ª conversa (20/12/2026), só correção: `CamposMaterial` ligado no painel (`campos_material()`), novo `check_painel_material`; parte NÃO fechada, trava mantida. Gravados: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd), commit desta correção (ver `docs/historico/1.5-4-correcao.md`).
+RETOMADA: 8ª conversa (20/12/2026), só correção: `checar.sh` agora falha com `SCRIPT ERROR` (ver `docs/historico/checar-script-error.md`); parte NÃO fechada, trava mantida. Gravados antes: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd), 31bc6bc (CamposMaterial no painel).
 
 ## Onde parou (20/12/2026)
 1.5-3 gravada (A e B). 1.5-4: `CamposMaterial` gravado e ligado no painel (checar.sh ok). Faltam cores, rolagem, passos no arrasto, integração, MAPA, FILA e histórico das duas.
@@ -19,7 +19,7 @@ RETOMADA: 7ª conversa (20/12/2026), só correção: `CamposMaterial` ligado no 
 Ver `scripts/ui/` na `main`. Falta: cor do CheckBox (também hover e pressed) em `campos_material.gd`; `COR_DERIVADO` mais claro e `COR_DERIVADO_FIXO` escuro em `campo_unidade.gd`; rolagem do painel em janela baixa; `principal.gd` passar o manipulador ao painel (passos chegam ao arrasto); integração nova `integracao_campos.gd`; as integrações antigas de arrasto, giro e painel falham em 800×600 porque o painel alto cobre as setas e o anel e porque `integracao_painel` conta os botões novos como do relógio. Depois MAPA, FILA (tirar 1.5-3 e 1.5-4) e `docs/historico/1.5-3.md` e `1.5-4.md`. Trava aberta: `recuperacao.md`.
 
 ## Avisos que valem sempre
-- Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). CUIDADO: `rodar.gd` diz “ok” mesmo quando o check dá `SCRIPT ERROR` (método inexistente); conferir a saída por `SCRIPT ERROR`. Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao.gd`, `integracao_arrasto.gd`, `integracao_giro.gd`, `integracao_painel.gd`; `integracao_campo.gd` só do componente).
+- Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução); ele falha se a saída dos checks tiver `SCRIPT ERROR` (o `rodar.gd` sozinho diz “ok” nesse caso). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao.gd`, `integracao_arrasto.gd`, `integracao_giro.gd`, `integracao_painel.gd`; `integracao_campo.gd` só do componente).
 - Painel de propriedades: fica no `VBoxContainer` do relógio (`_coluna_direita` em `principal.gd`); com os campos pode ficar alto: conferir com janela de 600 px. Sobre ele a roda do mouse não dá zoom.
 - `Manipulador.visible` vale “setas OU anel desenhados”: ver `setas_visiveis()` e `anel_visivel()`. Gestos: `em_gesto()` e `terminar_gesto()`.
 - `manipulador.gd` passou de 15 KB: não ampliar; coisa nova em arquivo novo.
