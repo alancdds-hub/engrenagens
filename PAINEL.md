@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.5-2 · componente `CampoUnidade` (pt-BR, aceita “2,5 kg”, inválido volta) e o check dele
+BASE: bba8a283c1cde31ab388ca7583745b829a2e0404
+ARQUIVOS: scripts/ui/campo_unidade.gd, teste/checks/check_campo_unidade.gd, docs/historico/1.5-2.md, MAPA.md, FILA.md
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
