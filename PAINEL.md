@@ -6,8 +6,8 @@
 ESTADO: TRAVA
 PARTE: 1.4b-3 · anel de giro em Z no modo girar, só visual
 ESFORCO: Alto
-BASE: 791533666fc76466d7003d9c3de6ddfb066dbc6d
-TRAVA_COMMIT: 3b426c1
+BASE: 623892a4d32ad5dcff477310d62fdf7c4b91e263
+TRAVA_COMMIT: 3b426c1 (reassumida em 20/12/2026 por nova conversa; a main só tinha commits de documento desde então)
 ULTIMO_COMMIT_DA_PARTE: fbed76223652435dc79507e8dcb86007b4470bf4
 SO_DOCUMENTO_DEPOIS_DA_TRAVA: bfb356d, d16e090, 62cced8, 5554078, 014abd9 e os commits de mensagem “Correção 6” (só documentos, da auditoria do sistema; não é outra conversa gravando e não precisa de `get_commit`)
 ARQUIVOS_DA_PARTE: engrenagens/teste/checks/check_manipulador.gd, engrenagens/teste/integracao_selecao.gd (só se falhar), PAINEL.md, FILA.md, docs/historico/1.4b-3.md
