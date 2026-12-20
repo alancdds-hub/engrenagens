@@ -1,7 +1,7 @@
 extends RefCounted
-## Check da 1.4b-1, sem janela: setas dos eixos na peça selecionada e modo mover/girar (`Manipulador`).
+## Check da 1.4b-1 e 1.4b-3, sem janela: setas dos eixos (modo mover) e anel de giro em Z (modo girar) na peça selecionada (`Manipulador`).
 ## Confere: tamanho da seta (respostas de caderno), direção e forma de cada seta, cores, sem luz nem sombra nem
-## teste de profundidade, aparece só com peça selecionada no modo mover, segue a peça (posição, tamanho,
+## teste de profundidade, aparece só com peça selecionada no modo mover (o anel, no modo girar), segue a peça (posição, tamanho,
 ## `Manipulacao.mover_por_eixo`), não gira com a peça, modo (sinal só quando muda, valor inválido), e que as setas
 ## não são peça: não entram na lista nem na contagem, não têm contorno e o raio da seleção passa por elas.
 
@@ -12,6 +12,7 @@ func rodar() -> Array:
 	_erros = []
 	_numeros()
 	_forma()
+	_anel()
 	_aparece_e_some()
 	_segue_a_peca()
 	_nao_e_peca()
@@ -71,7 +72,7 @@ func _numeros() -> void:
 
 func _forma() -> void:
 	var m := Manipulador.new(null)
-	_confere(m.get_child_count() == 3, "tem 3 setas (%d filhos)" % m.get_child_count())
+	_confere(m.get_child_count() == 4, "tem 3 setas e o anel (%d filhos)" % m.get_child_count())
 	var cores: Array[Color] = [Manipulador.COR_X, Manipulador.COR_Y, Manipulador.COR_Z]
 	_confere(cores[0] != cores[1] and cores[1] != cores[2] and cores[0] != cores[2], "as 3 cores são diferentes")
 	_confere(cores[0].r > 0.8 and cores[0].g < 0.3 and cores[0].b < 0.3, "X é vermelho")
@@ -119,6 +120,78 @@ func _forma() -> void:
 	m.free()
 
 
+func _anel() -> void:
+	var m := Manipulador.new(null)
+	var anel: MeshInstance3D = m.get_node_or_null("anel_z") as MeshInstance3D
+	_confere(anel != null, "existe anel_z")
+	if anel == null:
+		m.free()
+		return
+	var toro := anel.mesh as TorusMesh
+	_confere(toro != null, "anel_z é um toro")
+	if toro != null:
+		_confere(_perto(toro.inner_radius, 0.97) and _perto(toro.outer_radius, 1.03), "toro de raio interno 0,97 e externo 1,03 (%s e %s)" % [str(toro.inner_radius), str(toro.outer_radius)])
+	var mat := anel.material_override as StandardMaterial3D
+	_confere(mat != null, "anel tem material próprio")
+	if mat != null:
+		_confere(mat.albedo_color == Manipulador.COR_ANEL, "anel com COR_ANEL")
+		_confere(Manipulador.COR_ANEL != Manipulador.COR_Z and Manipulador.COR_ANEL != PecaCilindro.COR_DESTAQUE, "COR_ANEL é diferente do azul de Z e do amarelo do destaque")
+		_confere(mat.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED, "anel sem luz")
+		_confere(mat.no_depth_test, "anel sem teste de profundidade")
+	_confere(anel.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "anel sem sombra")
+	_confere(_perto_v(anel.transform.basis * Vector3.UP, Vector3(0.0, 0.0, 1.0)), "plano do anel com normal +Z (anel no plano XY, gira em Z) (%s)" % [anel.transform.basis * Vector3.UP])
+	_confere(_perto_v(anel.position, Vector3.ZERO) and _perto_v(anel.scale, Vector3.ONE), "anel no centro do manipulador e sem escala própria")
+	_confere(anel.get_parent() == m and not anel.top_level, "anel é filho do manipulador e não solto dele (por isso acompanha a peça na cena)")
+	_confere(not anel.visible and not m.anel_visivel(), "manipulador sem seleção nasce com o anel escondido")
+	m.free()
+
+	# Com peça: aparece só no modo girar, no centro da peça, com a mesma escala das setas, e acompanha a peça.
+	var d: Dictionary = _montar()
+	var p: PecaCilindro = d["peca"]
+	var sel: Selecao = d["selecao"]
+	var m2: Manipulador = d["manip"]
+	var anel2: MeshInstance3D = m2.get_node("anel_z") as MeshInstance3D
+	sel.selecionar(p)
+	_confere(not anel2.visible and not m2.anel_visivel(), "modo mover: anel escondido")
+	m2.definir_modo(Manipulador.Modo.GIRAR)
+	_confere(anel2.visible and m2.anel_visivel(), "modo girar com peça: anel visível")
+	for nome in ["seta_x", "seta_y", "seta_z"]:
+		_confere(not (m2.get_node(nome) as Node3D).visible, "modo girar: %s escondida" % nome)
+	var comprimento: float = Manipulador.comprimento_para(p.raio_de_enquadre())
+	_confere(_perto(m2.scale.x, comprimento) and _perto(m2.scale.y, comprimento) and _perto(m2.scale.z, comprimento), "anel com a mesma escala das setas (%s)" % [m2.scale])
+	var no_mundo: Transform3D = m2.transform * anel2.transform
+	_confere(_perto_v(no_mundo.origin, p.centro_no_mundo()), "anel no centro da peça (%s)" % [no_mundo.origin])
+	_confere(_perto_v(no_mundo.basis * Vector3.UP, Vector3(0.0, 0.0, comprimento), 1.0e-5), "normal do anel no mundo = +Z com o tamanho da seta")
+	_confere(_perto(no_mundo.basis.x.length(), comprimento, 1.0e-5), "raio do anel no mundo = comprimento da seta")
+	# Acompanha a peça quando ela anda e cresce.
+	p.position = Manipulacao.mover_por_eixo(p.position, Manipulacao.EIXO_X, 0.25, 0.01)
+	p.position = Manipulacao.mover_por_eixo(p.position, Manipulacao.EIXO_Z, -0.40, 0.01)
+	m2.atualizar()
+	no_mundo = m2.transform * anel2.transform
+	_confere(_perto_v(no_mundo.origin, p.centro_no_mundo()), "peça andou: o anel acompanha (%s)" % [no_mundo.origin])
+	p.definir_raio(0.5)
+	m2.atualizar()
+	no_mundo = m2.transform * anel2.transform
+	_confere(_perto(no_mundo.basis.x.length(), Manipulador.comprimento_para(p.raio_de_enquadre()), 1.0e-5), "peça cresceu: o anel cresce junto")
+	# Peça girada não gira o anel: ele fica no plano XY do mundo.
+	p.rotation = Vector3(0.3, 0.0, 0.5)
+	m2.atualizar()
+	_confere(m2.rotation == Vector3.ZERO, "peça girada: o anel não gira com ela")
+	# O anel não pega clique (1.4b-4): nenhum raio acha eixo nem começa arrasto no modo girar.
+	var c: Vector3 = p.centro_no_mundo()
+	var r: float = m2.scale.x
+	for ponto in [c + Vector3(r, 0.0, 0.0), c + Vector3(0.0, r, 0.0), c + Vector3(-r, 0.0, 0.0)]:
+		_confere(m2.eixo_no_raio(ponto + Vector3(0.0, 0.0, 3.0), Vector3(0.0, 0.0, -1.0)) == -1, "anel não pega clique (eixo_no_raio) em %s" % [ponto])
+		_confere(not m2.iniciar_arrasto(ponto + Vector3(0.0, 0.0, 3.0), Vector3(0.0, 0.0, -1.0)) and not m2.arrastando, "anel não começa arrasto em %s" % [ponto])
+	# Eixos X e Y não giram (peça de transmissão); só Z.
+	_confere(Manipulacao.pode_girar("cilindro", Manipulacao.EIXO_Z), "cilindro pode girar em Z")
+	_confere(not Manipulacao.pode_girar("cilindro", Manipulacao.EIXO_X) and not Manipulacao.pode_girar("cilindro", Manipulacao.EIXO_Y), "cilindro não gira em X nem em Y")
+	# Voltar ao modo mover esconde o anel.
+	m2.definir_modo(Manipulador.Modo.MOVER)
+	_confere(not anel2.visible and not m2.anel_visivel(), "voltar ao modo mover esconde o anel")
+	_liberar(d)
+
+
 func _aparece_e_some() -> void:
 	var d: Dictionary = _montar()
 	var p: PecaCilindro = d["peca"]
@@ -131,16 +204,17 @@ func _aparece_e_some() -> void:
 	_confere(_perto_v(m.position, Vector3(1.8, 0.15, 0.5)), "setas no centro da peça (%s)" % [m.position])
 	_confere(_perto(m.scale.x, comprimento) and _perto(m.scale.y, comprimento) and _perto(m.scale.z, comprimento), "escala uniforme = comprimento da seta (%s)" % [m.scale])
 	_confere(_perto(comprimento, 0.252982, 1.0e-5), "seta de 25,3 cm no cilindro de teste")
+	_confere(m.setas_visiveis() and not m.anel_visivel(), "modo mover: setas sim, anel não")
 	m.definir_modo(Manipulador.Modo.GIRAR)
-	_confere(not m.visible, "modo girar esconde as setas (o anel vem na 1.4b-3)")
+	_confere(m.visible and m.anel_visivel() and not m.setas_visiveis(), "modo girar com peça selecionada: anel sim, setas não")
 	sel.limpar()
-	_confere(not m.visible, "sem seleção e no modo girar: escondidas")
+	_confere(not m.visible and not m.anel_visivel() and not m.setas_visiveis(), "sem seleção e no modo girar: tudo escondido")
 	sel.selecionar(p)
-	_confere(not m.visible, "peça selecionada no modo girar: setas escondidas")
+	_confere(m.visible and m.anel_visivel() and not m.setas_visiveis(), "peça selecionada no modo girar: anel sim, setas não")
 	m.definir_modo(Manipulador.Modo.MOVER)
-	_confere(m.visible, "voltar ao modo mover mostra as setas da peça selecionada")
+	_confere(m.visible and m.setas_visiveis() and not m.anel_visivel(), "voltar ao modo mover mostra as setas e esconde o anel")
 	sel.limpar()
-	_confere(not m.visible, "desmarcar esconde as setas")
+	_confere(not m.visible and not m.setas_visiveis() and not m.anel_visivel(), "desmarcar esconde tudo")
 	# Peça selecionada que sai da lista (sem free): a seleção se limpa e as setas somem.
 	sel.selecionar(p)
 	var tirada: Peca = (d["lista"] as ListaPecas).remover(p.id)
@@ -209,7 +283,7 @@ func _nao_e_peca() -> void:
 			if mat != null and mat.albedo_color == PecaCilindro.COR_DESTAQUE:
 				amarelos += 1
 		fila.append_array(no.get_children())
-	_confere(nos == 1 + 3 + 6 and amarelos == 0, "setas sem contorno nem cor de destaque (%d nós, %d amarelos)" % [nos, amarelos])
+	_confere(nos == 1 + 3 + 6 + 1 and amarelos == 0, "setas e anel sem contorno nem cor de destaque (%d nós, %d amarelos)" % [nos, amarelos])
 	_confere(not p.destacada, "mostrar as setas não destaca a peça (quem destaca é `principal.gd`)")
 	# O raio da seleção passa pelas setas: um raio que cruza só a seta X (e erra a peça) desmarca em vez de escolher algo.
 	# Seta X: de x = 1,8 até 1,8 + 0,253 em y = 0,15, z = 0,5. Raio vertical em x = 2,0 (a peça tem raio 15 cm: termina em 1,95).
@@ -253,6 +327,9 @@ func _entradas_invalidas() -> void:
 	var m2 := Manipulador.new(sel)
 	sel.selecionar(base)
 	_confere(m2.visible and _perto(m2.scale.x, Manipulador.COMPRIMENTO_MIN), "peça base (sem forma): seta do tamanho mínimo (%s)" % [str(m2.scale.x)])
+	# Peça sem tipo (base): `pode_girar` recusa, então nem no modo girar o anel aparece.
+	m2.definir_modo(Manipulador.Modo.GIRAR)
+	_confere(not m2.anel_visivel() and not m2.visible, "peça sem tipo no modo girar: sem anel")
 	m2.free()
 	lista.free()
 

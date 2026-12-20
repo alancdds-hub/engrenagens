@@ -166,7 +166,7 @@ func _e_no_meio_do_arrasto() -> void:
 	await _apertar(de)
 	_conf(_man.arrastando, "(preparo) arrasto começou")
 	await _tecla(KEY_E)
-	_conf(not _man.arrastando and not _man.visible, "E no meio do arrasto termina o arrasto e some com as setas")
+	_conf(not _man.arrastando and not _man.setas_visiveis(), "E no meio do arrasto termina o arrasto e some com as setas")
 	var parada: Vector3 = _cilindro.position
 	await _mexer_apertado(de + Vector2(60.0, 0.0))
 	_conf(_cilindro.position == parada, "depois do E, mexer o mouse apertado não move a peça")

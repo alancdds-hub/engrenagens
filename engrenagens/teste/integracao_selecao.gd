@@ -424,7 +424,7 @@ func _manipulador() -> void:
 	# E liga o modo girar: setas somem, seleção e contorno ficam; o texto muda.
 	await _tecla(KEY_E)
 	_conf(man.modo == Manipulador.Modo.GIRAR and mudancas[0] == 1, "E liga o modo girar (1 aviso)")
-	_conf(not man.visible and _setas_visiveis() == 0, "no modo girar as setas somem")
+	_conf(not man.setas_visiveis() and man.anel_visivel() and _setas_visiveis() == 0, "no modo girar as setas somem e o anel aparece")
 	_conf(sel.peca() == _cilindro and _cilindro.destacada and _contornos_na_cena() == 1, "E não mexe na seleção nem no contorno")
 	_conf(_texto_da_tela().contains("Modo: girar"), "texto da tela mostra 'Modo: girar'")
 	await _foto("man_2_girar.png")
