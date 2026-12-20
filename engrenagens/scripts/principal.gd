@@ -5,6 +5,8 @@ extends Node3D
 ## Espaço = simular/pausar (a CameraOrbital só usa 1, 3, 7 e F, então não há conflito).
 ## Parte 1.3a: clique esquerdo seleciona a peça sob o mouse (raio da câmera); clicar no vazio desmarca; F enquadra
 ## a peça selecionada (ou o cubo, sem seleção). Botões da interface ficam com o clique deles (não chega aqui).
+## Parte 1.3b-2: a peça selecionada mostra o contorno amarelo de destaque (`Peca.definir_destacada`); ele some ao
+## desmarcar, ao trocar de peça e quando a peça sai da lista ou é liberada.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -21,6 +23,8 @@ var pecas: ListaPecas
 ## Peça selecionada (parte 1.3a; público para os testes de integração).
 var selecao: Selecao
 
+## Peça que está com o contorno ligado agora (pode já ter sido liberada: conferir com `is_instance_valid`).
+var _destacada: Peca = null
 var _camera: CameraOrbital
 var _info: Label
 var _texto_relogio: Label
@@ -115,7 +119,19 @@ func _montar_pecas() -> void:
 	pecas.adicionar(cilindro)
 	pecas.mudou.connect(_atualizar_info)
 	selecao = Selecao.new(pecas)
+	selecao.mudou.connect(_atualizar_destaque)
 	selecao.mudou.connect(_atualizar_info)
+
+
+## Liga o contorno só na peça selecionada: desliga o da anterior (se ela ainda existe) e liga o da nova.
+## Se a peça anterior foi liberada com `free`, não há o que desligar (o contorno foi junto com ela).
+func _atualizar_destaque() -> void:
+	var nova: Peca = selecao.peca()
+	if is_instance_valid(_destacada) and _destacada != nova:
+		_destacada.definir_destacada(false)
+	_destacada = nova
+	if nova != null:
+		nova.definir_destacada(true)
 
 
 ## Clique esquerdo na cena: o raio da câmera pelo ponto clicado escolhe a peça mais perto; sem peça no caminho, desmarca.
@@ -245,7 +261,7 @@ func _atualizar_info() -> void:
 	var dist_txt: String = Unidades.formatar(d, "cm", 0) if d < 1.0 else Unidades.formatar(d, "m", 1)
 	var escolhida: Peca = selecao.peca()
 	var texto_selecao: String = "nenhuma" if escolhida == null else "%s (id %d)" % [escolhida.nome, escolhida.id]
-	_info.text = "Engrenagens (parte 1.3a)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d\nSelecionada: %s" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade(), texto_selecao]
+	_info.text = "Engrenagens (parte 1.3b)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m\nPeças: %d\nSelecionada: %s" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt, pecas.quantidade(), texto_selecao]
 
 
 ## Relógio, botões e aviso (só mexe na tela quando algo mudou).
