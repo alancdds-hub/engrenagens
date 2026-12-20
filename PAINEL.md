@@ -3,9 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.4b-4 · arrastar o anel gira a peça em Z (passo de 5°)
 ESFORCO: Alto
+BASE: 672857ddd4644974821d6de51721232aceca3925
+ARQUIVOS: engrenagens/scripts/nucleo/manipulador.gd, engrenagens/scripts/principal.gd, arquivo novo de giro em scripts/nucleo/, teste/integracao_giro.gd, teste/checks/check_manipulador.gd, MAPA.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (20/12/2026)
