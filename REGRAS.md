@@ -9,7 +9,7 @@
 🔒 **Uma parte por conversa**, na ordem da `FILA.md`. Autorização permanente do usuário: gravar e juntar direto na `main`, sem perguntar. Responder em português, curto e direto.
 
 ## Como o sistema funciona
-O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa começa sem memória e pode acabar (limite de tokens) a qualquer momento. **O GitHub é a única memória:** tudo o que a próxima conversa precisa está em `PAINEL.md` (estado) e `FILA.md` (ordem das partes). Quando o usuário diz “prossiga” numa conversa nova, significa: a conversa anterior parou; assuma de onde ela parou e faça a próxima parte.
+O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa começa sem memória e pode acabar (limite de tokens) a qualquer momento. **O GitHub é a única memória:** tudo o que a próxima conversa precisa está em `PAINEL.md` (estado) e `FILA.md` (ordem das partes). Quando o usuário diz “prossiga” numa conversa nova, significa: a conversa anterior parou; assuma de onde ela parou e faça a próxima parte. Se a mensagem trouxer também um “Problema da conversa anterior”, corrija só esse problema, como ela mandar, e não avance a fila (uma IA monitora pode mandar isso, ver `docs/MONITOR.md`).
 
 ## 1. Começo de toda conversa (nesta ordem, sem perguntar nada)
 1. Pegar o hash da `main` (`get_commit` com sha `main` e detail `none`): é a **base** desta conversa.
@@ -36,6 +36,7 @@ O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa
 ## 4. Fim da conversa (resposta final, curta)
 Antes: `PAINEL.md` com `ESTADO: LIVRE`, `PARTE:` = próxima da fila, trava tirada, “Onde parou” e “Próximo passo exato” da próxima parte; `FILA.md` sem a linha feita; um arquivo novo `docs/historico/<parte>.md` (5 linhas: data, commits, arquivos, o que foi testado, o que não foi). Não atualizar `ROADMAP.md` nem `docs/roadmap/` (só o Planejador).
 Resposta com seis linhas: **Feito** / **Gravado** (hashes) / **Testado** / **Não testado** / **Teste para você** / **Próxima parte**. A última linha é sempre a próxima parte: número, nome e **Esforço: Alto** ou **Esforço: Máximo** (copiado da `FILA.md`; se for Máximo, o motivo em meia linha). Em “Teste para você”, escrever “nenhum” quando o teste não for realmente necessário.
+**Palavra ERRO:** a IA monitora procura a palavra `ERRO:` (maiúsculas, com dois pontos) no resumo. Escrevê-la no começo da linha onde algo falhou, não foi gravado ou ficou sem testar por defeito, dizendo o que houve. Se nada falhou, NÃO usar essa palavra em lugar nenhum do resumo (nem citada).
 
 ## Índice: o que ler e quando (além dos 3 de sempre)
 | Tarefa | Ler |

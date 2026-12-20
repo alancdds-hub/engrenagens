@@ -9,7 +9,7 @@ ESFORCO: Alto
 BASE: 791533666fc76466d7003d9c3de6ddfb066dbc6d
 TRAVA_COMMIT: 3b426c1
 ULTIMO_COMMIT_DA_PARTE: fbed76223652435dc79507e8dcb86007b4470bf4
-SO_DOCUMENTO_DEPOIS_DA_TRAVA: bfb356d, d16e090, 62cced8, 5554078 e o commit de mensagem “Correção 5” (só documentos, da auditoria do sistema; não é outra conversa gravando e não precisa de `get_commit`)
+SO_DOCUMENTO_DEPOIS_DA_TRAVA: bfb356d, d16e090, 62cced8, 5554078, 014abd9 e os commits de mensagem “Correção 6” (só documentos, da auditoria do sistema; não é outra conversa gravando e não precisa de `get_commit`)
 ARQUIVOS_DA_PARTE: engrenagens/teste/checks/check_manipulador.gd, engrenagens/teste/integracao_selecao.gd (só se falhar), PAINEL.md, FILA.md, docs/historico/1.4b-3.md
 MENSAGEM_PARA_COLAR: prossiga
 
@@ -23,4 +23,4 @@ O anel está gravado em `manipulador.gd` (`fbed762`) e foi revisado por leitura.
 - GDScript: `-0.0` escrito direto vira +0; `Vector3` guarda 32 bits (comparar com folga de 1e-6); `lista.free()` já libera as filhas; movimento de mouse com botão apertado exige `button_mask` no evento simulado; `teste/saida/` guarda as fotos da ÚLTIMA rodada.
 - Pendências do jogo: perguntas em aberto do `GDD.md` (nome, sistema operacional, sandbox ou desafios); contorno que cresce com a distância (não pedido); grade de 10 cm e 1 cm (`docs/gdd/arte.md`); o texto da tela ainda diz “parte 1.4b”.
 - Nada do que existe foi testado com mouse e placa de vídeo de verdade; o usuário só testa se for realmente necessário.
-- Correções de documentos da auditoria pós-v2: todas feitas em 20/12/2026 (1 a 5). Sem pressa e só o Planejador mexe: `docs/roadmap/etapa-01.md` parado na 1.4b-2; `docs/variascontas-v2.md` descreve o sistema antigo (ninguém lê).
+- Correções de documentos da auditoria pós-v2: todas feitas em 20/12/2026 (1 a 6). Sem pressa e só o Planejador mexe: `docs/roadmap/etapa-01.md` parado na 1.4b-2; `docs/variascontas-v2.md` descreve o sistema antigo (ninguém lê).
