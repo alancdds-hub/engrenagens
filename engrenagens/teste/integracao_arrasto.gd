@@ -291,6 +291,9 @@ func _preparar_perspectiva() -> void:
 	_camera.alvo = _cilindro.centro_no_mundo()
 	_camera.distancia = 1.5
 	_camera.zoom(0.0)
+	# Peça à esquerda do centro: o painel de propriedades (à direita, 280 px) não cobre as setas nem o anel.
+	_camera.alvo += _camera.global_transform.basis.x * 0.45
+	_camera.zoom(0.0)
 	_principal.selecao.selecionar(_cilindro)
 	_man.atualizar()
 
