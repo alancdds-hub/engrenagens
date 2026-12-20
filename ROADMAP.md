@@ -21,16 +21,16 @@ Cada parte tem **Esforço: Alto** ou **Esforço: Máximo**: é o nível a escolh
 - Sistema de trabalho, GDD e roadmap, já para Godot 4 em 3D (19/12/2026). Nenhum código.
 - Etapa 0 (partes 0.1 a 0.5): projeto Godot, executor de testes, unidades, câmera e grade, relógio de simulação (19/12/2026).
 - Esforço Alto ou Máximo marcado em cada parte (19/12/2026).
-- Etapa 1, partes 1.1, 1.2, 1.3 (1.3a, 1.3b-1, 1.3b-2) e 1.4a (20/12/2026).
+- Etapa 1, partes 1.1, 1.2, 1.3 (1.3a, 1.3b-1, 1.3b-2), 1.4a e 1.4b-1 (20/12/2026).
 - Roadmap redividido em partes menores, do básico ao difícil, com o esforço de cada pedaço (20/12/2026; nenhum código).
 
 ## Em andamento
-- Etapa 1: a próxima parte é a 1.4b-1.
+- Etapa 1: a próxima parte é a 1.4b-2.
 
-## Etapas (385 partes: 11 feitas e 374 por fazer; 58 por fazer são Máximo)
+## Etapas (385 partes: 12 feitas e 373 por fazer; 58 por fazer são Máximo)
 Fase A: engrenagens (mecânica pura, eixos paralelos), 152 partes por fazer
 - [x] 0 Projeto Godot e testes (5 partes): `docs/roadmap/etapa-00.md`
-- [ ] 1 Peças e painel de propriedades (6 feitas, 22 por fazer; Máximo: 1.7-1): `etapa-01.md`
+- [ ] 1 Peças e painel de propriedades (7 feitas, 21 por fazer; Máximo: 1.7-1): `etapa-01.md`
 - [ ] 2 Eixos, volantes e motor (23 partes; Máximo: 2.3-1, 2.3-2, 2.3-4, 2.5-1): `etapa-02.md`
 - [ ] 3 Engrenagens retas, núcleo consistente (36 partes; Máximo: 3.4-3, 3.4-4, 3.4-5, 3.5-1 a 3.5-4): `etapa-03.md`
 - [ ] 4 Mais tipos de engrenagem (26 partes; Máximo: 4.4-3 a 4.4-5, 4.5-3 a 4.5-5): `etapa-04.md`
