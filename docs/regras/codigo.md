@@ -12,6 +12,6 @@ Ler quando: for escrever ou mudar código.
 8. **Física do motor (Jolt) só onde há movimento livre** (chassi, pesos, rodas no chão). Engrenagens, eixos, correias e correntes são resolvidos pela transmissão própria (ver `docs/gdd/engrenagens.md`), não por corpos rígidos.
 9. **Toda fórmula nova:** comentário com a fórmula e teste com resposta conhecida.
 10. **Salvar projeto:** JSON com número de versão; validar antes de substituir o projeto atual; peças por nome de tipo, nunca por índice.
-11. **Arquivo novo** entra no `MAPA.md`. Antes de renomear ou mover, procurar o nome em todos os arquivos (inclusive `project.godot` e `.tscn`).
-12. **Visual:** segue `docs/gdd/arte.md`. Mudança visual: tirar imagem, olhar com olhar crítico e mostrar ao usuário (ou marcar em “A testar”).
-13. **Escopo:** o que o usuário não pediu vai para “Pendências”.
+11. **Arquivo novo** entra no `MAPA.md` com uma linha só. Antes de renomear ou mover, procurar o nome em todos os arquivos (inclusive `project.godot` e `.tscn`).
+12. **Visual:** segue `docs/gdd/arte.md`. Mudança visual: tirar imagem, olhar com olhar crítico e, se só o usuário puder julgar, dizer em “Teste para você” no resumo final.
+13. **Escopo:** o que o usuário não pediu vai para “Avisos” do `PAINEL.md` (1 linha), sem implementar.

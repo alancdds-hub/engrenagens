@@ -1,8 +1,7 @@
 # Aprovação do usuário
 
-Ler quando: o usuário aprovou ou pediu algo, ou há itens em “A testar pelo usuário”.
+Ler quando: o usuário aprovou ou pediu algo.
 
-1. “A testar pelo usuário” (no `PROGRESSO.md`) lista tudo o que só ele pode ver. Quando ele disser que está ok (“aprovado”, “ok, pode marcar”), marcar [x] e atualizar “Estável”.
-2. “Estável” = hash do último commit que o usuário aprovou jogando; é o ponto seguro para voltar. Enquanto nada foi aprovado: “Nenhum aprovado ainda” + o último commit que passou nos testes. 🔒 Só o usuário aprova; o Claude nunca marca por conta própria.
-3. Pedidos, gostos e decisões do usuário vão para “Pedidos do usuário” assim que ditos, com data.
-4. Com 3 ou mais itens visuais sem aprovação, lembrar o usuário numa linha (“tem 3 coisas esperando seu teste”) e continuar trabalhando.
+1. O que só o usuário pode ver fica na linha “Teste para você” do resumo final de cada parte e, em poucas palavras, em `docs/historico/<parte>.md`. É opcional (🔒 em `REGRAS.md`: o usuário só testa quando for realmente necessário). Não lembrar por rotina.
+2. Quando o usuário disser que está ok (“aprovado”, “ok, pode marcar”): gravar `docs/historico/aprovado.md` (arquivo pequeno, regravado inteiro) com a data, o hash da `main` e as partes aprovadas. Esse hash é o “Estável”: ponto seguro para voltar atrás. Sem o arquivo: nada foi aprovado ainda. 🔒 Só o usuário aprova; o Claude nunca marca por conta própria.
+3. Pedidos, gostos e decisões novos do usuário: acrescentar uma linha com data em `docs/pedidos.md` assim que ditos (os antigos estão no `PROGRESSO.md` morto e os que valem foram copiados para lá).
