@@ -1,16 +1,30 @@
 extends Node3D
-## Cena base (parte 0.4): câmera orbital, piso com grade de 1 m, luz com sombras leves e um cubo de 1 m
-## como escala. Tudo montado por código. O relógio de simulação e o play/pausa vêm na parte 0.5.
+## Cena base (partes 0.4 e 0.5): câmera orbital, piso com grade de 1 m, luz com sombras leves e um cubo de 1 m
+## como escala, tudo montado por código. A simulação roda no relógio `RelogioSim` (passo fixo de 1/240 s),
+## chamado em `_physics_process`; o desenho e os textos se atualizam em `_process`, separados da simulação.
+## Espaço = simular/pausar (a CameraOrbital só usa 1, 3, 7 e F, então não há conflito).
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
+const COR_AVISO: Color = Color(0.75, 0.08, 0.08)
 const TAMANHO_FONTE: int = 20
+
+## Relógio da simulação (público para os testes de integração).
+var relogio: RelogioSim
 
 var _camera: CameraOrbital
 var _info: Label
+var _texto_relogio: Label
+var _texto_aviso: Label
+var _botao_simular: Button
+var _botao_passo: Button
+var _botoes_velocidade: Array[Button] = []
+var _ultimo_texto_relogio: String = ""
+var _ultimo_aviso: String = "-"
 
 
 func _ready() -> void:
+	relogio = RelogioSim.new()
 	_montar_ambiente()
 	_montar_luz()
 	add_child(PisoGrade.new())
@@ -18,6 +32,25 @@ func _ready() -> void:
 	_montar_camera()
 	_montar_interface()
 	_atualizar_info()
+	_atualizar_relogio()
+
+
+## Simulação: só o relógio de passo fixo, uma vez por quadro de física (60 Hz: 4 sub-passos de 1/240 s).
+func _physics_process(delta: float) -> void:
+	relogio.avancar(delta)
+
+
+## Desenho: só atualiza textos e botões (nada de simulação aqui).
+func _process(_delta: float) -> void:
+	_atualizar_relogio()
+
+
+func _unhandled_input(evento: InputEvent) -> void:
+	if evento is InputEventKey:
+		var tecla := evento as InputEventKey
+		if tecla.pressed and not tecla.echo and tecla.keycode == KEY_SPACE and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
+			relogio.alternar()
+			get_viewport().set_input_as_handled()
 
 
 func _montar_ambiente() -> void:
@@ -73,7 +106,7 @@ func _montar_interface() -> void:
 	camada.add_child(_info)
 
 	var ajuda := _novo_texto()
-	ajuda.text = "Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo"
+	ajuda.text = "Botão direito + arrastar: girar   |   Botão do meio + arrastar: deslocar   |   Roda: zoom   |   F: enquadrar   |   1: frente   3: lado   7: topo   |   Espaço: simular/pausar"
 	ajuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ajuda.anchor_left = 0.0
 	ajuda.anchor_right = 1.0
@@ -86,6 +119,55 @@ func _montar_interface() -> void:
 	ajuda.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	camada.add_child(ajuda)
 
+	_montar_painel_do_relogio(camada)
+
+
+## Canto superior direito: relógio, simular/pausar, passo a passo, velocidades e o aviso de valor inválido.
+func _montar_painel_do_relogio(camada: CanvasLayer) -> void:
+	var painel := VBoxContainer.new()
+	painel.add_theme_constant_override("separation", 6)
+	painel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
+	painel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	camada.add_child(painel)
+
+	_texto_relogio = _novo_texto()
+	_texto_relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	painel.add_child(_texto_relogio)
+
+	var linha1 := HBoxContainer.new()
+	linha1.alignment = BoxContainer.ALIGNMENT_END
+	linha1.add_theme_constant_override("separation", 6)
+	painel.add_child(linha1)
+	_botao_simular = _novo_botao("Simular (Espaço)", "Simula ou pausa (Espaço)")
+	_botao_simular.custom_minimum_size.x = 190.0
+	_botao_simular.pressed.connect(func() -> void: relogio.alternar())
+	linha1.add_child(_botao_simular)
+	_botao_passo = _novo_botao("Passo", "Pausa e avança 1/60 s")
+	_botao_passo.pressed.connect(func() -> void: relogio.passo_a_passo())
+	linha1.add_child(_botao_passo)
+
+	var linha2 := HBoxContainer.new()
+	linha2.alignment = BoxContainer.ALIGNMENT_END
+	linha2.add_theme_constant_override("separation", 4)
+	painel.add_child(linha2)
+	var grupo := ButtonGroup.new()
+	for i in RelogioSim.VELOCIDADES.size():
+		var b := _novo_botao(_texto_velocidade(RelogioSim.VELOCIDADES[i]), "Velocidade da simulação")
+		b.toggle_mode = true
+		b.button_group = grupo
+		b.custom_minimum_size.x = 64.0
+		b.pressed.connect(func() -> void: relogio.definir_velocidade(i))
+		linha2.add_child(b)
+		_botoes_velocidade.append(b)
+
+	_texto_aviso = _novo_texto()
+	_texto_aviso.add_theme_color_override("font_color", COR_AVISO)
+	_texto_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_texto_aviso.custom_minimum_size.x = 380.0
+	_texto_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_texto_aviso.visible = false
+	painel.add_child(_texto_aviso)
+
 
 func _novo_texto() -> Label:
 	var t := Label.new()
@@ -96,7 +178,38 @@ func _novo_texto() -> Label:
 	return t
 
 
+## Botão sem foco: depois de clicar, o Espaço continua sendo o atalho de simular/pausar
+## (com foco, o Espaço "apertaria" o botão de novo).
+func _novo_botao(texto: String, dica: String) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.tooltip_text = dica
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 18)
+	return b
+
+
+func _texto_velocidade(v: float) -> String:
+	return Unidades.formatar_numero(v, 2) + "×"
+
+
 func _atualizar_info() -> void:
 	var d: float = _camera.distancia
 	var dist_txt: String = Unidades.formatar(d, "cm", 0) if d < 1.0 else Unidades.formatar(d, "m", 1)
-	_info.text = "Engrenagens (parte 0.4)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt]
+	_info.text = "Engrenagens (parte 0.5)\nVista: %s\nDistância até o alvo: %s\nGrade: 1 m" % [CameraOrbital.nome_da_vista(_camera.vista), dist_txt]
+
+
+## Relógio, botões e aviso (só mexe na tela quando algo mudou).
+func _atualizar_relogio() -> void:
+	var estado: String = "Simulando" if relogio.rodando else "Pausada"
+	var texto: String = "Tempo simulado: %s\n%s (%s)" % [RelogioSim.texto_tempo(relogio.tempo()), estado, _texto_velocidade(relogio.velocidade())]
+	if texto != _ultimo_texto_relogio:
+		_ultimo_texto_relogio = texto
+		_texto_relogio.text = texto
+		_botao_simular.text = "Pausar (Espaço)" if relogio.rodando else "Simular (Espaço)"
+		for i in _botoes_velocidade.size():
+			_botoes_velocidade[i].set_pressed_no_signal(i == relogio.indice_velocidade)
+	if relogio.aviso != _ultimo_aviso:
+		_ultimo_aviso = relogio.aviso
+		_texto_aviso.text = relogio.aviso
+		_texto_aviso.visible = relogio.aviso != ""
