@@ -12,6 +12,8 @@ extends Node3D
 ## Parte 1.4b-2: apertar o botão esquerdo numa seta começa o arrasto (a seta pega o clique ANTES da seleção, então a
 ## peça não é desmarcada); mexer o mouse move a peça por aquele eixo; soltar o botão termina. Ver `Manipulador`.
 ## Parte 1.4b-4: no modo girar, apertar no anel e mexer o mouse gira a peça em Z (passos de 5°); mesma regra de clique e de soltar.
+## Parte 1.5-3/1.5-4: os passos do painel valem para o arrasto e o giro; movimento e soltar do mouse durante o gesto
+## são tratados em `_input` (continuam valendo sobre o painel).
 ## Parte 1.5-1: o painel de propriedades (`PainelPropriedades`) fica na coluna da direita, abaixo do relógio; aparece com
 ## a peça selecionada e segura o clique do mouse (clicar nele não desmarca a peça).
 
@@ -76,6 +78,30 @@ func _process(_delta: float) -> void:
 	manipulador.atualizar() # a peça pode ter se mexido: as setas acompanham
 
 
+## Durante um arrasto ou giro o mouse continua valendo mesmo sobre o painel de propriedades (que segura o clique e
+## não deixaria o movimento chegar ao `_unhandled_input`): movimento e soltar do botão esquerdo são tratados aqui.
+func _input(evento: InputEvent) -> void:
+	if not manipulador.em_gesto():
+		return
+	if evento is InputEventMouseMotion:
+		var mov := evento as InputEventMouseMotion
+		if mov.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			var origem: Vector3 = _camera.project_ray_origin(mov.position)
+			var direcao: Vector3 = _camera.project_ray_normal(mov.position)
+			if manipulador.arrastando:
+				manipulador.arrastar(origem, direcao)
+			else:
+				manipulador.girar(origem, direcao)
+		else:
+			manipulador.terminar_gesto()
+		get_viewport().set_input_as_handled()
+	elif evento is InputEventMouseButton:
+		var botao := evento as InputEventMouseButton
+		if botao.button_index == MOUSE_BUTTON_LEFT and not botao.pressed:
+			manipulador.terminar_gesto()
+			get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(evento: InputEvent) -> void:
 	if evento is InputEventMouseButton:
 		var botao := evento as InputEventMouseButton
@@ -84,22 +110,6 @@ func _unhandled_input(evento: InputEvent) -> void:
 				if not _pegar_seta(botao.position): # a seta pega o clique antes da seleção
 					_clicar(botao.position)
 				get_viewport().set_input_as_handled()
-			elif manipulador.em_gesto():
-				manipulador.terminar_gesto()
-				get_viewport().set_input_as_handled()
-	elif evento is InputEventMouseMotion:
-		if manipulador.em_gesto():
-			var mov := evento as InputEventMouseMotion
-			if mov.button_mask & MOUSE_BUTTON_MASK_LEFT:
-				var origem: Vector3 = _camera.project_ray_origin(mov.position)
-				var direcao: Vector3 = _camera.project_ray_normal(mov.position)
-				if manipulador.arrastando:
-					manipulador.arrastar(origem, direcao)
-				else:
-					manipulador.girar(origem, direcao)
-			else:
-				manipulador.terminar_gesto()
-			get_viewport().set_input_as_handled()
 	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
 		if tecla.pressed and not tecla.echo and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
@@ -167,7 +177,7 @@ func _montar_pecas() -> void:
 	manipulador = Manipulador.new(selecao)
 	manipulador.modo_mudou.connect(_atualizar_info)
 	add_child(manipulador)
-	painel_propriedades = PainelPropriedades.new(selecao)
+	painel_propriedades = PainelPropriedades.new(selecao, manipulador)
 	_coluna_direita.add_child(painel_propriedades)
 
 
