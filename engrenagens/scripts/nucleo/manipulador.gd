@@ -1,7 +1,12 @@
 class_name Manipulador
 extends Node3D
 ## Parte 1.4b-1: as setas dos eixos X, Y e Z desenhadas na peça selecionada e o modo mover ou girar (teclas W e E,
-## ligadas em `principal.gd`). No modo girar as setas somem (o anel de giro em Z vem na 1.4b-3).
+## ligadas em `principal.gd`). No modo girar as setas somem.
+## Parte 1.4b-3: no modo girar aparece o anel de giro em Z (`anel_z`), só visual: um toro no plano XY do mundo (gira em
+## torno de Z), em volta do centro da peça, do tamanho do comprimento das setas, por cima de tudo. Anéis de X e Y não
+## existem (`Manipulacao.pode_girar` recusa X e Y para peça de transmissão). O anel não é clicável ainda (1.4b-4).
+## `visible` do manipulador vale “há algo desenhado” (setas no modo mover ou anel no modo girar); quem quer saber
+## de cada parte usa `setas_visiveis()` e `anel_visivel()`.
 ## Parte 1.4b-2: arrastar uma seta move a peça por aquele eixo (`iniciar_arrasto`, `arrastar`, `terminar_arrasto`),
 ## com `Manipulacao.mover_por_eixo` (encaixe de `passo_posicao`, 1 cm). As setas são só malhas, sem colisão: o clique
 ## nelas é uma conta do raio contra cada seta (`eixo_no_raio`). Quem chama (`principal.gd`) tenta a seta ANTES da seleção.
@@ -28,6 +33,11 @@ const COMPRIMENTO_MIN: float = 0.10
 const FRACAO_PONTA: float = 0.22
 const RAIO_HASTE: float = 0.025
 const RAIO_PONTA: float = 0.07
+## Anel de giro (comprimento da seta = 1): raio da linha central do tubo e raio do tubo. Azul perto do da seta Z,
+## mas de outro tom (os testes contam as setas pela cor; o anel não pode entrar nessa conta nem na do contorno amarelo).
+const COR_ANEL: Color = Color(0.30, 0.60, 1.0)
+const RAIO_ANEL: float = 1.0
+const RAIO_TUBO_ANEL: float = 0.03
 
 ## Parte clicável da seta: começa em 20% do comprimento (perto do centro as três se misturam, e o clique no centro
 ## da peça tem que continuar sendo da seleção) e vai até a ponta.
@@ -43,6 +53,10 @@ var passo_posicao: float = Manipulacao.PASSO_POSICAO_PADRAO
 var arrastando: bool = false
 
 var _selecao: Selecao = null
+var _setas: Array[Node3D] = []
+var _anel: MeshInstance3D = null
+var _mostrando_setas: bool = false
+var _mostrando_anel: bool = false
 var _eixo_arrasto: int = -1
 var _peca_arrasto: Peca = null
 var _posicao_inicial: Vector3 = Vector3.ZERO
@@ -57,23 +71,39 @@ func _init(selecao: Selecao = null) -> void:
 	_criar_seta("seta_x", COR_X, Vector3(0.0, 0.0, -90.0)) # o cilindro do Godot fica em Y; -90° em Z leva Y para +X
 	_criar_seta("seta_y", COR_Y, Vector3.ZERO)
 	_criar_seta("seta_z", COR_Z, Vector3(90.0, 0.0, 0.0)) # +90° em X leva Y para +Z
+	_criar_anel()
 	if _selecao != null:
 		_selecao.mudou.connect(atualizar)
 	atualizar()
 
 
-## Mostra as setas na peça selecionada (só no modo mover) e as leva para o centro e o tamanho certos.
-## Chamada pelo sinal da seleção e a cada quadro (a peça pode ter se mexido).
+## Mostra as setas (modo mover) ou o anel de giro em Z (modo girar) na peça selecionada e os leva para o centro e o
+## tamanho certos. Chamada pelo sinal da seleção e a cada quadro (a peça pode ter se mexido).
 func atualizar() -> void:
 	var p: Peca = null if _selecao == null else _selecao.peca()
-	var mostrar: bool = p != null and modo == Modo.MOVER
-	visible = mostrar
-	if arrastando and (not mostrar or p != _peca_arrasto):
+	_mostrando_setas = p != null and modo == Modo.MOVER
+	# O anel só existe para quem pode girar em Z (hoje toda peça com tipo; vale o que `pode_girar` disser).
+	_mostrando_anel = p != null and modo == Modo.GIRAR and Manipulacao.pode_girar(p.tipo, Manipulacao.EIXO_Z)
+	visible = _mostrando_setas or _mostrando_anel
+	for seta in _setas:
+		seta.visible = _mostrando_setas
+	_anel.visible = _mostrando_anel
+	if arrastando and (not _mostrando_setas or p != _peca_arrasto):
 		terminar_arrasto() # trocou a peça, desmarcou, liberou ou virou o modo girar no meio do arrasto
-	if not mostrar:
+	if p == null:
 		return
 	position = p.centro_no_mundo()
 	scale = Vector3.ONE * comprimento_para(p.raio_de_enquadre())
+
+
+## As três setas de mover estão desenhadas (peça selecionada e modo mover)?
+func setas_visiveis() -> bool:
+	return _mostrando_setas
+
+
+## O anel de giro em Z está desenhado (peça selecionada que pode girar em Z e modo girar)?
+func anel_visivel() -> bool:
+	return _mostrando_anel
 
 
 ## Troca o modo (Modo.MOVER ou Modo.GIRAR). Valor inválido ou o mesmo modo: nada muda e nada é avisado.
@@ -88,11 +118,11 @@ func definir_modo(novo: int) -> void:
 
 
 ## Eixo (0, 1 ou 2) da seta que o raio (`origem`, `direcao`) pega, ou -1 se nenhuma. Só pega com as setas visíveis
-## (peça selecionada e modo mover). A seta é pega quando o raio passa a menos que o raio do cone dela (7% do
+## (peça selecionada e modo mover; o anel de giro não pega clique ainda). A seta é pega quando o raio passa a menos que o raio do cone dela (7% do
 ## comprimento) mais `folga` (m; `principal.gd` passa uns 6 pixels) do trecho clicável. Setas quase apontando para a
 ## câmera não pegam. Entre duas setas pega a que o raio passa mais perto.
 func eixo_no_raio(origem: Vector3, direcao: Vector3, folga: float = 0.0) -> int:
-	if not visible or not _finito_v(origem) or not _finito_v(direcao) or direcao.length() < 1.0e-9:
+	if not _mostrando_setas or not _finito_v(origem) or not _finito_v(direcao) or direcao.length() < 1.0e-9:
 		return -1
 	var d: Vector3 = direcao.normalized()
 	var comprimento: float = scale.x
@@ -146,7 +176,7 @@ func arrastar(origem: Vector3, direcao: Vector3) -> bool:
 	if not arrastando:
 		return false
 	var p: Peca = null if _selecao == null else _selecao.peca()
-	if p == null or p != _peca_arrasto or not visible:
+	if p == null or p != _peca_arrasto or not _mostrando_setas:
 		terminar_arrasto()
 		return false
 	var e: Vector3 = direcao_do_eixo(_eixo_arrasto)
@@ -236,6 +266,7 @@ func _criar_seta(nome: String, cor: Color, rotacao_graus: Vector3) -> void:
 	seta.name = nome
 	seta.rotation_degrees = rotacao_graus
 	add_child(seta)
+	_setas.append(seta)
 	var material := StandardMaterial3D.new()
 	material.albedo_color = cor
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -244,6 +275,28 @@ func _criar_seta(nome: String, cor: Color, rotacao_graus: Vector3) -> void:
 	var comprimento_haste: float = 1.0 - FRACAO_PONTA
 	seta.add_child(_malha("haste", RAIO_HASTE, RAIO_HASTE, comprimento_haste, comprimento_haste * 0.5, material))
 	seta.add_child(_malha("ponta", 0.0, RAIO_PONTA, FRACAO_PONTA, comprimento_haste + FRACAO_PONTA * 0.5, material))
+
+
+## O anel de giro em Z: um toro de comprimento de seta 1 (escalado com o nó), no plano XY do mundo.
+func _criar_anel() -> void:
+	var toro := TorusMesh.new()
+	toro.inner_radius = RAIO_ANEL - RAIO_TUBO_ANEL
+	toro.outer_radius = RAIO_ANEL + RAIO_TUBO_ANEL
+	toro.rings = 64
+	toro.ring_segments = 8
+	var material := StandardMaterial3D.new()
+	material.albedo_color = COR_ANEL
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.no_depth_test = true
+	material.render_priority = 10
+	_anel = MeshInstance3D.new()
+	_anel.name = "anel_z"
+	_anel.mesh = toro
+	_anel.material_override = material
+	_anel.rotation_degrees = Vector3(90.0, 0.0, 0.0) # o toro do Godot gira em torno de Y; +90° em X leva Y para +Z
+	_anel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_anel.visible = false
+	add_child(_anel)
 
 
 ## Cilindro (ou cone, com raio de cima 0) ao longo de Y, de altura `altura`, com o centro em y = `centro_y`.
