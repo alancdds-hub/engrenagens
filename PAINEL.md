@@ -3,10 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.8-4 (autosave a cada 2 min e ao fechar, com recuperação)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+## Trava
+Base: `4e8851d240bf98e5e538293522d465492f0968ed`. Arquivos: script novo que estende `principal_projeto.gd`, `cenas/principal.tscn`, nó de autosave, check e integração novos, `MAPA.md`.
 
 ## Onde parou (21/12/2026)
 1.8-3 fechada: botões Exportar e Importar (`TrocaArquivo`: diálogo no computador; baixar e enviar na web). 30 checks e integrações ok.
