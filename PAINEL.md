@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.6-3 (botões Copiar, Colar e Excluir no painel; integração)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 01149acb9c6a497d53b3cbf58b295caa86449626
+ARQUIVOS: scripts/ui (painel e botões), scripts/principal.gd, teste/
 
 ## Onde parou (21/12/2026)
 1.6-2 fechada: Ctrl+C guarda `dados()` da selecionada e Ctrl+V cola peça nova (`AreaTransferencia`, `principal._copiar_ou_colar`), selecionada, +10 cm em X, nome “… (cópia)”. Sem ação no campo de texto. `checar.sh` e as 8 integrações ok.
