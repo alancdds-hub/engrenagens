@@ -6,7 +6,7 @@
 ESTADO: TRAVA
 PARTE: 2.1-5 (atrito de mancal como dado)
 ESFORCO: Alto
-BASE: 60b5025
+BASE: 29701a3
 ARQUIVOS: engrenagens/scripts/pecas/peca_mancal.gd, teste novo da 2.1-5, PAINEL.md, FILA.md, docs/historico/2.1-5.md
 MENSAGEM_PARA_COLAR: prossiga
 
