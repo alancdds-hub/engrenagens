@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.1-2 (botão Adicionar peça)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: a66faa4bebe6548db7525615149c167ed6226947
+ARQUIVOS: scripts/ui/botoes_adicionar.gd, scripts/principal_adicionar.gd, cenas/principal.tscn, teste/integracao_adicionar.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
 2.1-1 feita: `PecaEixo` (tipo “eixo”, 25 mm × 50 cm, aço) com `check_eixo.gd`. 33 checks ok. Sem tela ainda.
