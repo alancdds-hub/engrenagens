@@ -15,6 +15,7 @@ const MASSA_MAX: float = 1.0e6 # kg (1.000 t)
 ## Casas decimais de posição (m) e rotação (rad) no que `dados` grava: 0,1 µm. O Godot guarda esses números em 32 bits
 ## (1,8 vira 1,79999995…); arredondar aqui deixa o arquivo legível e o texto igual ao salvar de novo (ver `arredondar`).
 const CASAS_GRAVADAS: int = 7
+const META_BASE_SIM: StringName = &"base_sim" # transformação original de cada filho (guardada ao girar pela 1ª vez)
 
 ## Número único na lista (0 = ainda não está numa `ListaPecas`).
 var id: int = 0
@@ -33,6 +34,9 @@ var destacada: bool = false
 ## id da peça em que esta está presa (2.1-3); 0 = solta. Mudar por `LigacaoPecas.ligar`, que recusa destino
 ## inexistente e ciclo.
 var preso_a: int = 0
+## Ângulo de giro da simulação (2.3-3), rad, em torno do Z da peça. Só desenho: não é salvo nem entra no desfazer ou
+## no autosave. Mudar só por `definir_angulo_sim`.
+var angulo_sim: float = 0.0
 
 
 ## Volume em m³. A peça filha sobrescreve; a base não tem forma (0).
@@ -96,6 +100,23 @@ func definir_destacada(ligada: bool) -> void:
 ## Gancho: a peça filha cria ou remove o desenho do contorno conforme `destacada`.
 func _destaque_mudou() -> void:
 	pass
+
+
+## Gira o desenho (os filhos: malha, risco, contorno) de `rad` em torno do Z da peça: filho = R(rad) · posição original.
+## Não mexe em `rotation` (que é o giro salvo e editável), em `dados` nem no desfazer. NaN e infinito são recusados.
+func definir_angulo_sim(rad: float) -> void:
+	if not is_finite(rad) or rad == angulo_sim:
+		return
+	angulo_sim = rad
+	var giro := Basis(Vector3.BACK, rad)
+	for filho in get_children():
+		var n := filho as Node3D
+		if n == null:
+			continue
+		if not n.has_meta(META_BASE_SIM):
+			n.set_meta(META_BASE_SIM, n.transform)
+		var base: Transform3D = n.get_meta(META_BASE_SIM)
+		n.transform = Transform3D(giro * base.basis, giro * base.origin)
 
 
 ## Transformação da peça no mundo (1.3a). Dentro da cena é `global_transform`; fora dela (nos testes) acumula
