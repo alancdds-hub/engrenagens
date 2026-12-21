@@ -2,7 +2,7 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz). A versão longa antiga deste mapa está no commit `fbed762` (`get_file_contents` com `sha`): só ler se realmente precisar.
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, luz com sombras, câmera orbital), relógio de simulação (simular, pausar, passo, velocidades), um cilindro de aço de teste, seleção por clique (contorno amarelo), setas dos eixos que movem a peça (W) e modo girar (E) com anel de giro em Z. Com a peça selecionada aparece à direita o painel de propriedades: nome, X, Y, Z, giro em Z, passos de mover e girar, material, volume e massa (1.5-4). Faltam os campos do cilindro (1.5-5). Ainda não há física nem salvar.
+Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, luz com sombras, câmera orbital), relógio de simulação (simular, pausar, passo, velocidades), um cilindro de aço de teste, seleção por clique (contorno amarelo), setas dos eixos que movem a peça (W) e modo girar (E) com anel de giro em Z. Com a peça selecionada aparece à direita o painel de propriedades: nome, X, Y, Z, giro em Z, passos de mover e girar, raio e comprimento do cilindro (1.5-5), material, volume e massa (1.5-4). Ainda não há física nem salvar.
 
 Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é único: procurar antes de criar. Cada `.gd` novo gera um `.gd.uid` ao importar: gravar junto.
 
@@ -15,6 +15,7 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume (derivado) e massa automática ou manual |
+| `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio e comprimento do cilindro selecionado (some para outras peças) |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões para e do SI, formato pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
@@ -29,7 +30,7 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
+| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
