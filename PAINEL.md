@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.1-2 (botão Adicionar peça)
-ESFORCO: Alto
+ESTADO: LIVRE
+PARTE: 2.1-3 (ligação entre peças, preso_a)
+ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
-BASE: a66faa4bebe6548db7525615149c167ed6226947
-ARQUIVOS: scripts/ui/botoes_adicionar.gd, scripts/principal_adicionar.gd, cenas/principal.tscn, teste/integracao_adicionar.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
-2.1-1 feita: `PecaEixo` (tipo “eixo”, 25 mm × 50 cm, aço) com `check_eixo.gd`. 33 checks ok. Sem tela ainda.
+2.1-2 feita: botão “Adicionar: Eixo” na coluna da direita (`principal_adicionar.gd` é o script da cena). Cria no alvo da câmera, selecionado, com desfazer. 34 checks ok.
 
 ## Próximo passo exato
-2.1-2: `scripts/ui/botoes_adicionar.gd` na coluna da direita (aparece mesmo sem seleção), começa com Eixo, cria no centro da vista por `ComandoCriarPeca`. Ligar em script novo (filho do `principal_autosave.gd`, e a cena passa a apontar para ele) e `integracao_adicionar.gd`.
+2.1-3 (sem tela): `scripts/nucleo/ligacao_pecas.gd` + check. `preso_a` (id) em `Peca`: salvar/abrir, desfazer, excluir solta as presas, copiar não leva a ligação, recusa ciclo. `peca.gd` é a base: ver `validar`, `carregar` e `ListaPecas.carregar` (projeto antigo sem o campo tem que abrir).
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (`teste/integracao_*.gd`) ficam fora dele: `testes.md`, item 6b. Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
@@ -31,6 +29,7 @@ ARQUIVOS: scripts/ui/botoes_adicionar.gd, scripts/principal_adicionar.gd, cenas/
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.
 - Visual, não pedido mudar: raio maior enterra o cilindro no piso; caixa de “Comprimento” 9 px mais estreita; texto ainda diz “parte 1.4b” e a ajuda não cita Delete nem Ctrl+C/V/Z/Y; contorno cresce com a distância; falta grade de 10 cm e 1 cm (`arte.md`); anel de perfil não pega clique (de propósito).
 - Renomear não atualiza “Selecionada:” no topo até a câmera mexer.
+- Adicionar repetido empilha no mesmo ponto. Peça nova não nasce no cubo de escala nem sob o piso (sobe). Peça nova entra no menu por `BotoesAdicionar.OPCOES`.
 - Sem seleção o painel some (e o Colar junto). Desfazer exclusão não volta a seleção. Colar repetido empilha; perto de 10.000 m falha sem aviso.
 - Abrir substitui sem perguntar; há um só arquivo salvo. Testes trocam `caminho_projeto` e `caminho_autosave` (este antes do `add_child`).
 - Autosave: com a pergunta aberta o X não fecha (Espaço = Recuperar). No navegador, fechar a aba não avisa.

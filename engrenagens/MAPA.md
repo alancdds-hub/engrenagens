@@ -1,24 +1,26 @@
 # Engrenagens: mapa do projeto
 
-Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Detalhes: o topo de cada arquivo.
+Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5. Detalhes no topo de cada arquivo.
 
-Hoje: cena 3D (piso com grade de 1 m, câmera orbital), relógio e um cilindro de teste; selecionar, mover (W), girar em Z (E), editar no painel, copiar, desfazer, salvar, exportar e autosave. Ainda não há física.
+Hoje: cena 3D, relógio e cilindro de teste; adicionar, selecionar, mover, girar, editar, copiar, desfazer, salvar, exportar e autosave. Sem física ainda.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_autosave.gd` |
+| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima |
 | `scripts/principal.gd` | Monta cena, peças, seleção, manipulador, câmera, textos, coluna da direita e a entrada (mouse e teclas) |
 | `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
-| `scripts/principal_autosave.gd` | Script da cena: estende o de cima com o autosave e a pergunta de recuperar ao abrir |
+| `scripts/principal_autosave.gd` | Estende o de cima com o autosave e a pergunta de recuperar ao abrir |
+| `scripts/principal_adicionar.gd` | Script da cena: estende o de cima com “Adicionar” (peça no centro da vista) |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa da peça selecionada; `corpo()` rola; aviso no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
 | `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar, abaixo do Desfazer |
 | `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos no computador; baixar e enviar no navegador |
+| `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:”, um botão por tipo de peça |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: caixa com unidade, pt-BR, limites, modo derivado, sinais `mudou` e `invalido` |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
@@ -49,7 +51,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual, fora do `checar.sh` (`docs/regras/testes.md`, item 6b; lista no PAINEL) |
+| `teste/integracao_*.gd` | Testes com janela virtual, fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
