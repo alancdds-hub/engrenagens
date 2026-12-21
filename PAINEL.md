@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.3-1 (integrador sem atrito)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 0e8d388
+ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/, MAPA.md
 
 ## Onde parou (21/12/2026)
 2.2-4 feita: `EncaixeVolante` (volante arrastado encaixa no eixo; J do conjunto) e `ComandoMoverEixo` (o eixo leva os volantes). 41 checks e integrações ok.
