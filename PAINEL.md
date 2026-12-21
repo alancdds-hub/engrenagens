@@ -3,17 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.2-1 (peça volante com risco de referência)
+ESTADO: LIVRE
+PARTE: 2.2-2 (funções de inércia J)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-Base: 72239293. Arquivos: peca_volante.gd (novo), lista_pecas.gd, botoes_adicionar.gd, check novo, MAPA.md.
 
 ## Onde parou (21/12/2026)
-2.1-5 feita: atrito viscoso (N·m·s/rad) e seco (N·m) no mancal, 0 a 1.000, padrão 0, no painel (`CamposMancal`), com salvar e desfazer. Sem efeito ainda. 37 checks e integrações ok.
+2.2-1 feita: peça volante (`PecaVolante`, raio 15 cm, espessura 3 cm, aço = 16,65 kg), risco vermelho a 45° nas faces e na borda, botão “Volante”, painel mostra “Espessura”. 38 checks e 19 integrações ok.
 
 ## Próximo passo exato
-2.2-1: ler a linha dela em `docs/roadmap/etapa-02.md`. Criar `scripts/pecas/peca_volante.gd` (disco, herda `PecaCilindro`, como `peca_eixo.gd`); pôr em `ListaPecas.criar_por_tipo` e `BotoesAdicionar.OPCOES`.
+2.2-2: criar `scripts/sim/inercia.gd` (funções puras, SI, sem Node) e `teste/checks/check_inercia.gd`. Caderno: volante novo de aço, J = ½·m·r² = 0,18727 kg·m². `MAPA.md` está quase em 6 KB: encurtar uma linha antes de acrescentar.
 
 ## Avisos que valem sempre
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
@@ -28,10 +27,11 @@ Base: 72239293. Arquivos: peca_volante.gd (novo), lista_pecas.gd, botoes_adicion
 - `JSON.get_error_line()` conta a partir de 0. `FormatoProjeto.ler` prova numa `ListaPecas` descartável.
 - Posição e giro gravam com 7 casas (`Peca.arredondar`).
 - GDScript: `-0.0` direto vira +0; `Vector3` guarda 32 bits (folga 1e-6); `lista.free()` libera as filhas; arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
-- Checks com painel fora da cena imprimem “!is_inside_tree” (inofensivo).
+- Checks imprimem “!is_inside_tree” e avisos de vazamento (inofensivo).
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.
 - Visual, não pedido mudar: raio maior enterra o cilindro no piso; caixa de “Comprimento” 9 px mais estreita; texto ainda diz “parte 1.4b” e a ajuda não cita Delete nem Ctrl+C/V/Z/Y; contorno cresce com a distância; falta grade de 10 cm e 1 cm (`arte.md`); anel de perfil não pega clique (de propósito).
 - Renomear não atualiza “Selecionada:” no topo até a câmera mexer. O cilindro de teste ainda nasce na cena.
+- A linha “Adicionar:” cresce para a esquerda a cada botão: conferir integrações (motor, 2.4-1).
 - Adicionar repetido empilha no mesmo ponto. Peça nova não nasce no cubo de escala nem sob o piso (sobe).
 - Sem seleção o painel some (e o Colar junto). Desfazer exclusão não volta a seleção. Colar repetido empilha; perto de 10.000 m falha sem aviso.
 - Abrir substitui sem perguntar; há um só arquivo salvo. Testes trocam `caminho_projeto` e `caminho_autosave` (este antes do `add_child`).

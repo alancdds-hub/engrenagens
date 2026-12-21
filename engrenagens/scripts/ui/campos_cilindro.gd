@@ -6,6 +6,7 @@ extends VBoxContainer
 ##   (`Manipulador`) leem a peça a cada quadro. O centro da peça não se move.
 ## - `atualizar()` copia a peça para os campos (campo com foco não é tocado). Outra peça que não seja cilindro
 ##   esconde o bloco.
+## - No volante (2.2-1) o comprimento aparece como “Espessura”.
 
 ## Emitido depois de uma medida aceita, não pelo `atualizar`.
 signal mudou()
@@ -13,6 +14,7 @@ signal invalido(mensagem: String)
 
 const TEXTO_RAIO_FORA: String = "raio fora de 1 mm a 10 m"
 const TEXTO_COMPRIMENTO_FORA: String = "comprimento fora de 1 mm a 10 m"
+const TEXTO_ESPESSURA_FORA: String = "espessura fora de 1 mm a 10 m"
 
 var _selecao: Selecao
 var _raio: CampoUnidade
@@ -51,6 +53,8 @@ func atualizar() -> void:
 	visible = p != null
 	if p == null:
 		return
+	# O primeiro filho de `CampoUnidade` é o rótulo.
+	(_comprimento.get_child(0) as Label).text = "Espessura" if p is PecaVolante else "Comprimento"
 	_copiar(_raio, p.raio)
 	_copiar(_comprimento, p.comprimento)
 
@@ -89,4 +93,6 @@ func _ao_mudar_comprimento(metros: float) -> void:
 
 ## O campo fala dos limites em m; aqui a frase diz de qual medida é o erro.
 func _ao_invalido(mensagem: String, fora: String) -> void:
+	if fora == TEXTO_COMPRIMENTO_FORA and _peca() is PecaVolante:
+		fora = TEXTO_ESPESSURA_FORA
 	invalido.emit(fora if mensagem.begins_with("fora do limite") else mensagem)

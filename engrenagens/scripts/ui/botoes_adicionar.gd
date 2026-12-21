@@ -10,6 +10,7 @@ signal adicionar(tipo: String)
 const OPCOES: Array = [
 	["eixo", "Eixo", "Criar um eixo no centro da vista"],
 	["mancal", "Mancal", "Criar um mancal (suporte de eixo) no centro da vista"],
+	["volante", "Volante", "Criar um volante (disco) no centro da vista"],
 ]
 
 var _botoes: Dictionary = {} # tipo -> Button

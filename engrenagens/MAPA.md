@@ -2,14 +2,14 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
-Hoje: editor 3D de peças (cilindro de teste, eixo, mancal), sem física ainda.
+Hoje: editor 3D de peças (cilindro de teste, eixo, mancal, volante), sem física ainda.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto (não editar).
 
 | Arquivo | O que é |
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração e cena mínima |
-| `scripts/principal.gd` | Monta cena, peças, seleção, manipulador, câmera, textos, coluna da direita e entrada |
+| `scripts/principal.gd` | Monta cena, peças, ferramentas, textos e entrada |
 | `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
 | `scripts/principal_autosave.gd` | Estende o de cima com o autosave e a pergunta de recuperar ao abrir |
@@ -32,7 +32,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (peça nova, “(cópia)”, +10 cm em X, sem a ligação) |
-| `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer (`nome`, `aplicar`, `desfazer`, `juntar`); regras no topo |
+| `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: desfazer e refazer (máx. 100), junta edições até `fechar_passo` |
 | `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: liga o histórico ao painel, gestos, colar e excluir (foto da peça selecionada) |
 | `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça, com desfazer |
@@ -51,6 +51,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro com eixo em Z, raio, comprimento, contorno de destaque |
 | `scripts/pecas/peca_eixo.gd` | `PecaEixo`: eixo (cilindro fino), tipo “eixo” |
 | `scripts/pecas/peca_mancal.gd` | `PecaMancal`: bloco com furo de 25 mm em Z, tipo “mancal” |
+| `scripts/pecas/peca_volante.gd` | `PecaVolante`: disco com risco vermelho, tipo “volante” |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids únicos, adicionar, remover, `criar_por_tipo`, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON; `ler` e `carregar` conferem tudo antes de trocar |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre o projeto no disco |
