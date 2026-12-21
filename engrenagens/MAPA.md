@@ -2,13 +2,13 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
-Hoje: cena 3D, relógio e cilindro de teste; adicionar, selecionar, mover, girar, editar, copiar, desfazer, salvar, exportar, autosave, eixo e mancal com encaixe. Sem física ainda.
+Hoje: editor 3D de peças (cilindro de teste, eixo, mancal), sem física ainda.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto (não editar).
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima |
+| `project.godot`, `cenas/principal.tscn` | Configuração e cena mínima |
 | `scripts/principal.gd` | Monta cena, peças, seleção, manipulador, câmera, textos, coluna da direita e entrada |
 | `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
@@ -27,6 +27,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume (derivado) e massa automática ou manual |
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio e comprimento do cilindro selecionado |
+| `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito viscoso e seco do mancal selecionado |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões para e do SI, formato pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |

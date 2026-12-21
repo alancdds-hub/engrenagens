@@ -28,6 +28,7 @@ func ligar_painel(painel: PainelPropriedades) -> void:
 	painel.campos_cilindro().campo_raio().mudou.connect(_ao_mudar_campo.bind("raio"))
 	painel.campos_cilindro().campo_comprimento().mudou.connect(_ao_mudar_campo.bind("comprimento"))
 	painel.campos_material().mudou.connect(_ao_mudar_material)
+	painel.campos_mancal().mudou.connect(_editar)
 
 
 func fotografar() -> void:

@@ -62,7 +62,7 @@ func _tabela() -> void:
 	# Unidade padrão (a primeira) de cada grandeza.
 	var padroes: Dictionary = {
 		"comprimento": "m", "massa": "kg", "velocidade": "km/h", "rotacao": "rpm", "angulo": "°",
-		"forca": "N", "torque": "N·m", "potencia": "W", "energia": "J", "temperatura": "°C",
+		"forca": "N", "torque": "N·m", "amortecimento": "N·m·s/rad", "potencia": "W", "energia": "J", "temperatura": "°C",
 		"tempo": "s", "volume": "L", "vazao": "L/min", "pressao": "kPa", "densidade": "kg/m³",
 		"tensao": "V", "corrente": "A", "resistencia": "Ω", "carga": "mAh", "custo": "R$",
 	}

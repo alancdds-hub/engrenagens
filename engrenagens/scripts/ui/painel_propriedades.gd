@@ -9,6 +9,7 @@ extends PanelContainer
 ## o arrasto e o giro com o mouse.
 ## Parte 1.5-4: abaixo da dica ficam o material, o volume e a massa (`CamposMaterial`).
 ## Parte 1.5-5: entre a dica e o material ficam o raio e o comprimento do cilindro (`CamposCilindro`).
+## Parte 2.1-5: depois do cilindro, o atrito do mancal (`CamposMancal`).
 ## Parte 1.6-3: entre o nome e o corpo ficam os botões Copiar, Colar e Excluir (`BotoesEdicao`), fixos (não rolam).
 ## Janela baixa: o painel não passa da borda de baixo da tela. O título, o nome, os botões e o aviso ficam fixos; só o corpo (os
 ## campos) rola (`rolagem()`), com a roda do mouse sobre ele ou pela barra.
@@ -39,6 +40,7 @@ var _campo_nome: CampoTexto
 var _posicao: CamposPosicao
 var _material: CamposMaterial
 var _cilindro: CamposCilindro
+var _mancal: CamposMancal
 var _aviso: Label
 var _botoes: BotoesEdicao
 var _area: AreaTransferencia
@@ -106,6 +108,10 @@ func _init(selecao: Selecao, manipulador: Manipulador = null, area: AreaTransfer
 	_cilindro.invalido.connect(_mostrar_aviso)
 	_cilindro.mudou.connect(_mostrar_aviso.bind(""))
 	_corpo.add_child(_cilindro)
+	_mancal = CamposMancal.new(selecao)
+	_mancal.invalido.connect(_mostrar_aviso)
+	_mancal.mudou.connect(_mostrar_aviso.bind("").unbind(1))
+	_corpo.add_child(_mancal)
 	_material = CamposMaterial.new(selecao)
 	_material.invalido.connect(_mostrar_aviso)
 	_material.mudou.connect(_mostrar_aviso.bind(""))
@@ -165,6 +171,10 @@ func campos_cilindro() -> CamposCilindro:
 	return _cilindro
 
 
+func campos_mancal() -> CamposMancal:
+	return _mancal
+
+
 ## Texto do aviso de recusa mostrado agora (vazio = sem aviso).
 func texto_aviso() -> String:
 	return _aviso.text
@@ -190,6 +200,7 @@ func atualizar() -> void:
 			_campo_nome.definir(p.nome)
 		_posicao.atualizar()
 		_cilindro.atualizar()
+		_mancal.atualizar()
 		_material.atualizar()
 		_ajustar_altura()
 

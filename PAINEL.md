@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.1-5 (atrito de mancal como dado)
+ESTADO: LIVRE
+PARTE: 2.2-1 (peça volante com risco de referência)
 ESFORCO: Alto
-BASE: 29701a3
-ARQUIVOS: engrenagens/scripts/pecas/peca_mancal.gd, teste novo da 2.1-5, PAINEL.md, FILA.md, docs/historico/2.1-5.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
-2.1-4 feita: botão Mancal; soltar o eixo a até 3 cm do furo alinha e prende (`EncaixeMancal`, `principal_encaixe.gd`). Longe, valor digitado ou mancal movido solta, no mesmo desfazer. 36 checks e integrações ok.
+2.1-5 feita: atrito viscoso (N·m·s/rad) e seco (N·m) no mancal, 0 a 1.000, padrão 0, no painel (`CamposMancal`), com salvar e desfazer. Sem efeito ainda. 37 checks e integrações ok.
 
 ## Próximo passo exato
-2.1-5: ler a linha dela em `docs/roadmap/etapa-02.md`. O mancal é `scripts/pecas/peca_mancal.gd`; campo novo em `dados` deve ser opcional ao abrir (como `preso_a`).
+2.2-1: ler a linha dela em `docs/roadmap/etapa-02.md`. Criar `scripts/pecas/peca_volante.gd` (disco, herda `PecaCilindro`, como `peca_eixo.gd`); pôr em `ListaPecas.criar_por_tipo` e `BotoesAdicionar.OPCOES`.
 
 ## Avisos que valem sempre
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
@@ -33,7 +31,7 @@ MENSAGEM_PARA_COLAR: prossiga
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.
 - Visual, não pedido mudar: raio maior enterra o cilindro no piso; caixa de “Comprimento” 9 px mais estreita; texto ainda diz “parte 1.4b” e a ajuda não cita Delete nem Ctrl+C/V/Z/Y; contorno cresce com a distância; falta grade de 10 cm e 1 cm (`arte.md`); anel de perfil não pega clique (de propósito).
 - Renomear não atualiza “Selecionada:” no topo até a câmera mexer. O cilindro de teste ainda nasce na cena.
-- Adicionar repetido empilha no mesmo ponto. Peça nova não nasce no cubo de escala nem sob o piso (sobe). Peça nova entra no menu por `BotoesAdicionar.OPCOES`.
+- Adicionar repetido empilha no mesmo ponto. Peça nova não nasce no cubo de escala nem sob o piso (sobe).
 - Sem seleção o painel some (e o Colar junto). Desfazer exclusão não volta a seleção. Colar repetido empilha; perto de 10.000 m falha sem aviso.
 - Abrir substitui sem perguntar; há um só arquivo salvo. Testes trocam `caminho_projeto` e `caminho_autosave` (este antes do `add_child`).
 - Autosave: com a pergunta aberta o X não fecha (Espaço = Recuperar). No navegador, fechar a aba não avisa.

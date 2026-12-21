@@ -8,6 +8,12 @@ const TAMANHO: Vector3 = Vector3(0.08, 0.08, 0.04) # largura, altura, espessura 
 const RAIO_FURO: float = 0.0125 # furo de 25 mm, o do eixo novo
 const SEGMENTOS: int = 48 # múltiplo de 8: os cantos do quadrado caem num vértice
 const CONTORNO: float = 0.004 # m
+const ATRITO_MAX: float = 1000.0 # N·m·s/rad e N·m (só para recusar lixo)
+
+## Atrito do mancal (parte 2.1-5): só dado, ainda sem efeito (a simulação é da 2.3). 0 = mancal ideal.
+## Torque contrário previsto: viscoso × ω (rad/s) + seco.
+var atrito_viscoso: float = 0.0 # N·m·s/rad
+var atrito_seco: float = 0.0 # N·m
 
 var malha: MeshInstance3D
 ## Só existe enquanto `destacada` é true.
@@ -58,6 +64,44 @@ func distancia_do_raio(origem: Vector3, direcao: Vector3) -> float:
 	return entra if entra >= 0.0 else sai
 
 
+static func atrito_valido(v: float) -> bool:
+	return is_finite(v) and v >= 0.0 and v <= ATRITO_MAX
+
+
+## Devolve false (e não muda nada) se for NaN, infinito, negativo ou passar de `ATRITO_MAX`.
+func definir_atrito_viscoso(v: float) -> bool:
+	if not atrito_valido(v):
+		return false
+	atrito_viscoso = v
+	return true
+
+
+func definir_atrito_seco(v: float) -> bool:
+	if not atrito_valido(v):
+		return false
+	atrito_seco = v
+	return true
+
+
+func dados() -> Dictionary:
+	var d: Dictionary = super()
+	d["atrito_viscoso"] = atrito_viscoso
+	d["atrito_seco"] = atrito_seco
+	return d
+
+
+func validar(d: Dictionary) -> String:
+	var erro: String = super(d)
+	if erro != "":
+		return erro
+	# Opcionais: projeto salvo antes da 2.1-5 não tem os campos (= 0).
+	for chave: String in ["atrito_viscoso", "atrito_seco"]:
+		var v: Variant = d.get(chave, 0.0)
+		if not e_numero(v) or not atrito_valido(float(v)):
+			return "%s fora de 0 a 1.000" % chave.replace("_", " ")
+	return ""
+
+
 func _material_mudou() -> void:
 	_material.albedo_color = Materiais.cor(material)
 	_material.roughness = 1.0 - Materiais.brilho(material)
@@ -65,6 +109,8 @@ func _material_mudou() -> void:
 
 func _aplicar(d: Dictionary) -> void:
 	super._aplicar(d)
+	atrito_viscoso = float(d.get("atrito_viscoso", 0.0))
+	atrito_seco = float(d.get("atrito_seco", 0.0))
 	_material_mudou()
 
 
