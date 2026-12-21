@@ -3,10 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.7-3 (comando de mudar propriedade, juntando edições seguidas)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+## Trava
+Base: 9527a18. Arquivos: `engrenagens/scripts/nucleo/comando_mudar_propriedade.gd` (novo), o check dele, `historico_comandos.gd` (se precisar), `MAPA.md`, `PAINEL.md`, `FILA.md`, `docs/historico/1.7-3.md`.
 
 ## Onde parou (21/12/2026)
 1.7-2 fechada: `ComandoCriarPeca` (peça colada ou solta) e `ComandoExcluirPeca` (volta com os mesmos dados, id e lugar na ordem), em `scripts/nucleo/`. Ainda não ligados ao jogo. 24 checks ok.
