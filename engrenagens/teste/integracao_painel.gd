@@ -93,7 +93,7 @@ func _aparece_com_a_selecao() -> void:
 	_conf(r.size.x >= PainelPropriedades.LARGURA - 1.0, "o painel tem a largura de %s px (tem %.0f)" % [PainelPropriedades.LARGURA, r.size.x])
 	var cobre: int = 0
 	for b in _botoes():
-		if b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
+		if not _painel.is_ancestor_of(b) and b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
 			cobre += 1
 	_conf(cobre == 0, "o painel não cobre nenhum botão do relógio (%d cobertos)" % cobre)
 	_conf(not r.intersects(Rect2(_tela_do_cilindro() - Vector2(40.0, 40.0), Vector2(80.0, 80.0))), "o painel não cobre a peça no centro da tela")
@@ -251,13 +251,16 @@ func _contornos() -> int:
 	return n
 
 
-## Câmera de fora, em perspectiva livre, com o cilindro no centro da tela (não seleciona nada).
+## Câmera de fora, em perspectiva livre, com o cilindro à esquerda do centro da tela (não seleciona nada).
 func _preparar_camera() -> void:
 	_camera.definir_vista(CameraOrbital.Vista.LIVRE)
 	_camera.azimute = CameraOrbital.AZIMUTE_INICIAL
 	_camera.elevacao = CameraOrbital.ELEVACAO_INICIAL
 	_camera.alvo = _cilindro.centro_no_mundo()
 	_camera.distancia = 1.5
+	_camera.zoom(0.0)
+	# Peça à esquerda do centro: o painel de propriedades (à direita, 280 px) não cobre as setas nem o anel.
+	_camera.alvo += _camera.global_transform.basis.x * 0.45
 	_camera.zoom(0.0)
 	_man.atualizar()
 

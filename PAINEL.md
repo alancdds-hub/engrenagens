@@ -3,24 +3,21 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 1.5-3 e 1.5-4 juntas (pedido do usuário, ambas Alto): campos de nome, posição, giro, passos, material e massa
-BASE: 03590c42f378340281ff94e9a2964adc15f70b3c
-ULTIMO_COMMIT_DA_PARTE: 31bc6bc3e039f51043ad32069c8218c6fdbc99b1
-ARQUIVOS: scripts/ui/campo_unidade.gd, campos_material.gd, painel_propriedades.gd, principal.gd (1 linha), integracao_campos.gd, MAPA, FILA, historico
+ESTADO: LIVRE
+PARTE: 1.5-5 (campos do cilindro: raio, comprimento; integração e fotos)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-RETOMADA: 9ª conversa (20/12/2026): main em 2459984, checar.sh ok (18 checks); continua a parte. Gravados antes: eeba2d3 (1.5-3 A), d73417a (1.5-3 B), 03590c4 (campos_material.gd), 31bc6bc (CamposMaterial no painel), 2459984 (checar.sh pega SCRIPT ERROR).
 
 ## Onde parou (20/12/2026)
-1.5-3 gravada (A e B). 1.5-4: `CamposMaterial` gravado e ligado no painel (checar.sh ok). Faltam cores, rolagem, passos no arrasto, integração, MAPA, FILA e histórico das duas.
+1.5-3 e 1.5-4 fechadas: o painel tem nome, posição, giro, passos, material, volume e massa. `checar.sh` e as 6 integrações ok.
 
 ## Próximo passo exato
-Ver `scripts/ui/` na `main`. Falta: cor do CheckBox (também hover e pressed) em `campos_material.gd`; `COR_DERIVADO` mais claro e `COR_DERIVADO_FIXO` escuro em `campo_unidade.gd`; rolagem do painel em janela baixa; `principal.gd` passar o manipulador ao painel (passos chegam ao arrasto); integração nova `integracao_campos.gd`; as integrações antigas de arrasto, giro e painel falham em 800×600 porque o painel alto cobre as setas e o anel e porque `integracao_painel` conta os botões novos como do relógio. Depois MAPA, FILA (tirar 1.5-3 e 1.5-4) e `docs/historico/1.5-3.md` e `1.5-4.md`. Trava aberta: `recuperacao.md`.
+Criar `scripts/ui/campos_cilindro.gd` (`CamposCilindro`, com `CampoUnidade`, no modelo de `campos_material.gd`) para raio e comprimento de `PecaCilindro`; pôr no `corpo()` de `painel_propriedades.gd` (criar e `atualizar`); conferir que volume, massa automática, contorno e anel acompanham; check novo e `integracao_cilindro.gd` novo.
 
 ## Avisos que valem sempre
-- Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução); ele falha se a saída dos checks tiver `SCRIPT ERROR` (o `rodar.gd` sozinho diz “ok” nesse caso). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao.gd`, `integracao_arrasto.gd`, `integracao_giro.gd`, `integracao_painel.gd`; `integracao_campo.gd` só do componente).
-- Painel de propriedades: fica no `VBoxContainer` do relógio (`_coluna_direita` em `principal.gd`); com os campos pode ficar alto: conferir com janela de 600 px. Sobre ele a roda do mouse não dá zoom.
+- Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao`, `_arrasto`, `_giro`, `_painel`, `_campos`; `_campo` só do componente).
+- O painel cobre a direita da tela em 800×600: nas integrações, deixar a peça à esquerda do centro. Ele também cobre parte do texto de ajuda embaixo (não pedido mudar).
+- Painel: só o corpo rola; sobre ele a roda não dá zoom. `principal.gd` trata o gesto em `_input` para continuar sobre o painel.
 - `Manipulador.visible` vale “setas OU anel desenhados”: ver `setas_visiveis()` e `anel_visivel()`. Gestos: `em_gesto()` e `terminar_gesto()`.
 - `manipulador.gd` passou de 15 KB: não ampliar; coisa nova em arquivo novo.
 - O giro usa `p.rotation.z` (Euler); vale enquanto X e Y da rotação forem zero. Revisar quando existir peça livre que gire em X ou Y.
