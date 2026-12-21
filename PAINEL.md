@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 1.8-1 (formato do projeto, JSON com `versao`, e o check)
+ESTADO: LIVRE
+PARTE: 1.8-2 (salvar e abrir em `user://`, botões Salvar e Abrir)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-Trava de 21/12/2026 (retomada). Base: `bc1bc75`. Arquivos: `engrenagens/scripts/nucleo/formato_projeto.gd` e `engrenagens/teste/checks/check_formato*.gd` (novos), `MAPA.md`, `PAINEL.md`, `FILA.md`.
-
 ## Onde parou (21/12/2026)
-1.7-5 fechada (desfazer e refazer completo): Ctrl+Z, Ctrl+Y, botões abaixo do relógio e texto “Desfeito: …” / “Refeito: …” à esquerda. 27 checks e 12 integrações ok.
+1.8-1 fechada: `FormatoProjeto` (texto JSON com `formato`, `versao`, `projeto`; `ler` e `carregar` conferem tudo antes de trocar). 28 checks ok. Não mexeu em `principal.gd`.
 
 ## Próximo passo exato
-1.8-1: só o formato e o check (salvar em disco e botões são a 1.8-2). Partir de `ListaPecas.dados`/`carregar`; JSON com `versao`, peças pelo nome do tipo, validar TUDO antes de substituir, erro com texto claro (`codigo.md`, 10). Quem carregar (1.8-2) chama `ligacao.historico.limpar()`.
+1.8-2: `FormatoProjeto.para_texto(lista)` e `FormatoProjeto.carregar(texto, lista)` (devolve "" ou a frase; lista intacta no erro). Gravar em `user://` com `FileAccess` (conferir `open` nulo). Ao abrir com sucesso: `ligacao.historico.limpar()` e limpar a seleção (as peças velhas foram liberadas). Botões na coluna da direita; não ampliar `principal.gd` (estender em `principal_historico.gd` ou arquivo novo); integração nova.
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (fora dele): `testes.md`, item 6b (`integracao_selecao`, `_arrasto`, `_giro`, `_painel`, `_campos`, `_cilindro`, `_excluir`, `_copiar`, `_botoes`, `_historico`, `_desfazer`; `_campo` só do componente).
@@ -24,6 +22,7 @@ Trava de 21/12/2026 (retomada). Base: `bc1bc75`. Arquivos: `engrenagens/scripts/
 - `principal.gd` e `manipulador.gd` passam de 15 KB: não ampliar.
 - `Manipulador.visible` = “setas OU anel” (`setas_visiveis()`, `anel_visivel()`). Gestos: `em_gesto()`, `terminar_gesto()`.
 - O giro usa `p.rotation.z`; vale enquanto X e Y forem zero.
+- `JSON.get_error_line()` conta a partir de 0 (somar 1 na frase). `FormatoProjeto.ler` prova numa `ListaPecas` descartável.
 - GDScript: `-0.0` direto vira +0; `Vector3` guarda 32 bits (folga 1e-6); `lista.free()` libera as filhas; arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
 - Checks com painel fora da cena imprimem “!is_inside_tree” (inofensivo).
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.

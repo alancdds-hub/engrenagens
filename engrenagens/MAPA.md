@@ -37,10 +37,11 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/pecas/peca.gd` | `Peca`: peça base (id, tipo, nome, transformação, material, massa, `dados`, `validar`, `carregar`, destaque) |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro com eixo em Z, raio, comprimento, contorno de destaque |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids que nunca se repetem, adicionar, remover, `criar_por_tipo`, `dados` e `carregar` da lista |
+| `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em texto JSON (`formato`, `versao`, `projeto`); `ler` e `carregar` conferem tudo antes de trocar |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro, excluir, copiar, botoes, historico, desfazer), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
+| `teste/integracao_*.gd` | Testes com janela virtual, fora do `checar.sh` (`docs/regras/testes.md`, item 6b; lista no PAINEL) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
