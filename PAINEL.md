@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.3-2 (atrito viscoso implícito)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
+BASE: f105ff2
+ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/
 
 ## Onde parou (21/12/2026)
 2.3-1 feita: `IntegradorRotacional` (`scripts/sim/`): ângulo, ω, J, τ e `passo(dt)`, Euler semi-implícito, sem atrito. Entrada ruim dá NaN. 42 checks ok.
