@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.8-5 (arredondar os números gravados e ida e volta com muitas peças)
+BASE: 5c0023096f46c593e45e75a503057154ff0233a7
+ARQUIVOS: scripts/pecas/peca.gd, scripts/nucleo/formato_projeto.gd, teste/checks (check novo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
