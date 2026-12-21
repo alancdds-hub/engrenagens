@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.3-4 (testes de estabilidade)
+BASE: c3a4a31e34f69619bd3f3a9949db4d824d24f5b8
+ARQUIVOS: teste/checks/check_estabilidade_rotacional.gd (+ .uid), scripts/sim/integrador_rotacional.gd (só se achar defeito), MAPA.md (ainda não gravados)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
 
