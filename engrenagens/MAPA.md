@@ -2,7 +2,7 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Detalhes: o topo de cada arquivo.
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar/Abrir (`user://`), Exportar/Importar arquivo e autosave com recuperação. Ainda não há física.
+Hoje: cena 3D (piso com grade de 1 m, câmera orbital), relógio e um cilindro de teste; selecionar, mover (W), girar em Z (E), editar no painel, copiar, desfazer, salvar, exportar e autosave. Ainda não há física.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
@@ -41,6 +41,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base (id, tipo, nome, transformação, material, massa, `dados`, `validar`, `carregar`, destaque) |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro com eixo em Z, raio, comprimento, contorno de destaque |
+| `scripts/pecas/peca_eixo.gd` | `PecaEixo`: eixo (cilindro fino, 25 mm × 50 cm de início), tipo “eixo” |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids que nunca se repetem, adicionar, remover, `criar_por_tipo`, `dados` e `carregar` da lista |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em texto JSON (`formato`, `versao`, `projeto`); `ler` e `carregar` conferem tudo antes de trocar |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre o projeto no disco |

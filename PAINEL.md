@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.1-1 (peça eixo)
+ESTADO: LIVRE
+PARTE: 2.1-2 (botão Adicionar peça)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 3d1778e512f71483d042b812d16877c4d84bafed
-ARQUIVOS: scripts/pecas/peca_eixo.gd, scripts/pecas/lista_pecas.gd, teste/checks/check_eixo.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
-Etapa 2 planejada: 25 partes na `FILA.md`. Nenhum código mudou. Etapa 1 completa.
+2.1-1 feita: `PecaEixo` (tipo “eixo”, 25 mm × 50 cm, aço) com `check_eixo.gd`. 33 checks ok. Sem tela ainda.
 
 ## Próximo passo exato
-2.1-1: `scripts/pecas/peca_eixo.gd` herda `PecaCilindro` (assim `CamposCilindro` já serve), tipo “eixo” em `ListaPecas.criar_por_tipo`, e `check_eixo.gd`. Sem botão ainda (é a 2.1-2).
+2.1-2: `scripts/ui/botoes_adicionar.gd` na coluna da direita (aparece mesmo sem seleção), começa com Eixo, cria no centro da vista por `ComandoCriarPeca`. Ligar em script novo (filho do `principal_autosave.gd`, e a cena passa a apontar para ele) e `integracao_adicionar.gd`.
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (`teste/integracao_*.gd`) ficam fora dele: `testes.md`, item 6b. Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
