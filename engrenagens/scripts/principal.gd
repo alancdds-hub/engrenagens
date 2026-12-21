@@ -16,6 +16,7 @@ extends Node3D
 ## são tratados em `_input` (continuam valendo sobre o painel).
 ## Parte 1.5-1: o painel de propriedades (`PainelPropriedades`) fica na coluna da direita, abaixo do relógio; aparece com
 ## a peça selecionada e segura o clique do mouse (clicar nele não desmarca a peça).
+## Parte 1.6-1: Delete exclui a peça selecionada (`excluir_selecionada`); com o foco num campo de texto, não.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -123,6 +124,21 @@ func _unhandled_input(evento: InputEvent) -> void:
 				KEY_E:
 					manipulador.definir_modo(Manipulador.Modo.GIRAR)
 					get_viewport().set_input_as_handled()
+				KEY_DELETE:
+					# A caixa de só leitura (volume) com foco pode deixar a tecla passar: conferir o foco aqui.
+					if not get_viewport().gui_get_focus_owner() is LineEdit:
+						excluir_selecionada()
+						get_viewport().set_input_as_handled()
+
+
+## Tira a peça selecionada da lista e a libera (parte 1.6-1); sem seleção, não faz nada. Um arrasto ou giro em
+## andamento termina antes. Seleção, contorno, setas, painel e textos se atualizam pelo `mudou` da lista.
+func excluir_selecionada() -> void:
+	var p: Peca = selecao.peca()
+	if p == null:
+		return
+	manipulador.terminar_gesto()
+	pecas.remover(p.id).free()
 
 
 func _montar_ambiente() -> void:
