@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.3-2 (atrito viscoso implícito)
-ESFORCO: Máximo
+ESTADO: LIVRE
+PARTE: 2.3-3 (integrador ligado ao relógio e às peças)
+ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: f105ff2
-ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/
 
 ## Onde parou (21/12/2026)
-2.3-1 feita: `IntegradorRotacional` (`scripts/sim/`): ângulo, ω, J, τ e `passo(dt)`, Euler semi-implícito, sem atrito. Entrada ruim dá NaN. 42 checks ok.
+2.3-2 feita: `IntegradorRotacional` ganhou `b` (N·m·s/rad, padrão 0), atrito viscoso implícito: ω' = (J·ω + τ·dt)/(J + b·dt). 43 checks ok.
 
 ## Próximo passo exato
-2.3-2: no `integrador_rotacional.gd`, ω' = (J·ω + τ·dt)/(J + b·dt), com b = 0 de padrão (o check atual não muda); θ segue com ω'. Teste contra ω0·e^(−b·t/J); b negativo, NaN ou infinito dá NaN.
+2.3-3: ligar ao `RelogioSim` e às peças (linha do roadmap). J: `EncaixeVolante.j_conjunto(lista, eixo)`. No integrador o atrito viscoso é o `b`, fora do `torque`. `MAPA.md`: a linha do integrador ainda diz “sem atrito”.
 
 ## Avisos que valem sempre
 - Integrador: `angulo` acumula (usar `fposmod(θ, TAU)` antes de `rotation.z`). Com torque que depende do ângulo a energia oscila ~1% sem crescer (acima da regra de 0,1%).
