@@ -5,6 +5,7 @@ extends RefCounted
 ## sai). Um comando novo apaga o que havia para refazer.
 ## Enquanto um comando roda, e durante o sinal `mudou`, o histórico não muda: assim um campo do painel que reaja à
 ## própria mudança não entra como edição nova nem apaga o refazer.
+## Edições seguidas podem virar um passo só (`Comando.juntar`): quem edita chama `fechar_passo` no fim de cada gesto.
 
 ## Emitido quando as pilhas mudam (para ligar e desligar botões).
 signal mudou
@@ -14,6 +15,7 @@ const LIMITE: int = 100
 var _feitos: Array[Comando] = [] # o último é o próximo a desfazer
 var _desfeitos: Array[Comando] = [] # o último é o próximo a refazer
 var _ocupado: bool = false
+var _pode_juntar: bool = false # o próximo comando pode se juntar ao último feito
 
 
 ## Aplica e guarda. Devolve false, sem guardar nada, se o comando é nulo, se `aplicar` recusou ou se outro está rodando.
@@ -23,9 +25,17 @@ func executar(comando: Comando) -> bool:
 	_ocupado = true
 	var ok: bool = comando.aplicar()
 	if ok:
-		_feitos.append(comando)
-		if _feitos.size() > LIMITE:
-			_feitos.pop_front()
+		var ultimo: Comando = _feitos.back() if _pode_juntar and not _feitos.is_empty() else null
+		if ultimo != null and ultimo.juntar(comando):
+			# Voltou ao começo: o passo sai, e o anterior (de outro gesto) não recebe o próximo.
+			_pode_juntar = not ultimo.nao_muda_nada()
+			if not _pode_juntar:
+				_feitos.pop_back()
+		else:
+			_feitos.append(comando)
+			_pode_juntar = true
+			if _feitos.size() > LIMITE:
+				_feitos.pop_front()
 		_desfeitos.clear()
 		mudou.emit()
 	_ocupado = false
@@ -38,6 +48,7 @@ func desfazer() -> Comando:
 	if _ocupado or _feitos.is_empty():
 		return null
 	_ocupado = true
+	_pode_juntar = false
 	var comando: Comando = _feitos.pop_back()
 	var ok: bool = comando.desfazer()
 	if ok:
@@ -53,6 +64,7 @@ func refazer() -> Comando:
 	if _ocupado or _desfeitos.is_empty():
 		return null
 	_ocupado = true
+	_pode_juntar = false
 	var comando: Comando = _desfeitos.pop_back()
 	var ok: bool = comando.aplicar()
 	if ok:
@@ -68,6 +80,7 @@ func refazer() -> Comando:
 func limpar() -> bool:
 	if _ocupado:
 		return false
+	_pode_juntar = false
 	if _feitos.is_empty() and _desfeitos.is_empty():
 		return true
 	_ocupado = true
@@ -76,6 +89,11 @@ func limpar() -> bool:
 	mudou.emit()
 	_ocupado = false
 	return true
+
+
+## Fim de um gesto (soltar o arrasto, confirmar um campo, trocar a seleção): o próximo comando é um passo novo.
+func fechar_passo() -> void:
+	_pode_juntar = false
 
 
 func pode_desfazer() -> bool:

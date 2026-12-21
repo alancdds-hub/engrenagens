@@ -21,3 +21,13 @@ func aplicar() -> bool:
 
 func desfazer() -> bool:
 	return false
+
+
+## Juntar edições seguidas (1.7-3): absorve `_outro`, que acabou de ser aplicado depois deste. false = passos separados.
+func juntar(_outro: Comando) -> bool:
+	return false
+
+
+## true quando, depois de juntar, o passo voltou ao começo e pode sair do histórico.
+func nao_muda_nada() -> bool:
+	return false
