@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.4-2 (curva torque × rpm)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 66ae0c0
+ARQUIVOS: engrenagens/scripts/sim/curva_motor.gd, engrenagens/teste/checks/check_curva_motor.gd, engrenagens/MAPA.md
 
 ## Onde parou (21/12/2026)
 2.4-1 feita: `PecaMotor`, `EncaixeMotor` (eixo ou volante na saída), botão “Motor”. O motor ainda não gira.
