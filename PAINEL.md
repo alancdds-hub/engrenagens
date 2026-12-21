@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.2-2 (funções de inércia J)
+ESTADO: LIVRE
+PARTE: 2.2-3 (J e massa no painel)
 ESFORCO: Alto
-BASE: b077739505a4823aed602d15a5edafd908f7a04a
-ARQUIVOS: engrenagens/scripts/sim/inercia.gd, engrenagens/teste/checks/check_inercia.gd, engrenagens/MAPA.md, PAINEL.md, FILA.md, docs/historico/2.2-2.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
-2.2-1 feita: peça volante (`PecaVolante`, raio 15 cm, espessura 3 cm, aço = 16,65 kg), risco vermelho a 45° nas faces e na borda, botão “Volante”, painel mostra “Espessura”. 38 checks e 19 integrações ok.
+2.2-2 feita: `Inercia` em `scripts/sim/inercia.gd` (disco, eixo, cilindro_oco, disco_de_material; entrada ruim dá NaN). Volante novo de aço: J = 0,18727 kg·m². 39 checks ok; 8 erros plantados pegos.
 
 ## Próximo passo exato
-2.2-2: criar `scripts/sim/inercia.gd` (funções puras, SI, sem Node) e `teste/checks/check_inercia.gd`. Caderno: volante novo de aço, J = ½·m·r² = 0,18727 kg·m². `MAPA.md` está quase em 6 KB: encurtar uma linha antes de acrescentar.
+2.2-3: o painel mostra J (kg·m²) e massa do volante em cinza (só leitura). J = `Inercia.disco(massa(), raio)`. Falta formato de kg·m² em `Unidades` (conferir antes). Campo novo em script novo (ex.: `scripts/ui/campos_inercia.gd`), não ampliar `painel_propriedades.gd`; integração nova `integracao_inercia.gd`. `MAPA.md` está em 6,1 KB: encurtar linhas antes de acrescentar.
 
 ## Avisos que valem sempre
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
