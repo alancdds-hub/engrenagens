@@ -2,18 +2,20 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz). Mapa longo antigo: commit `fbed762`.
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, luz com sombras, câmera orbital), relógio de simulação (simular, pausar, passo, velocidades), um cilindro de aço de teste, seleção por clique (contorno amarelo), Delete para excluir, Ctrl+C e Ctrl+V para copiar e colar (também por botões no painel), desfazer e refazer (Ctrl+Z, Ctrl+Y e botões), setas dos eixos que movem a peça (W) e modo girar (E) com anel de giro em Z. Com a peça selecionada aparece à direita o painel de propriedades: nome, X, Y, Z, giro em Z, passos de mover e girar, raio e comprimento do cilindro (1.5-5), material, volume e massa (1.5-4). Ainda não há física nem salvar.
+Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar e Abrir em `user://`. Ainda não há física.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_historico.gd` |
+| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_projeto.gd` |
 | `scripts/principal.gd` | Monta a cena, a lista de peças, a seleção, o manipulador, câmera, textos, a coluna da direita (relógio e painel) e toda a entrada (mouse e teclas) |
-| `scripts/principal_historico.gd` | Script da cena: estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
+| `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
+| `scripts/principal_projeto.gd` | Script da cena: estende o de cima com Salvar e Abrir e o aviso do resultado |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa à direita com a peça selecionada; segura o clique e a roda; o corpo (`corpo()`) rola em janela baixa; aviso vermelho no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
+| `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: rótulo + caixa com unidade, pt-BR, limites, modo derivado (cinza), sinais `mudou` e `invalido` |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
@@ -38,6 +40,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro com eixo em Z, raio, comprimento, contorno de destaque |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids que nunca se repetem, adicionar, remover, `criar_por_tipo`, `dados` e `carregar` da lista |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em texto JSON (`formato`, `versao`, `projeto`); `ler` e `carregar` conferem tudo antes de trocar |
+| `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre o projeto no disco |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
