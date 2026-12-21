@@ -3,10 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.2-3 (J e massa no painel)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+## Trava (21/12/2026)
+Base: 7ae3519. Arquivos: `scripts/ui/campos_inercia.gd`, `scripts/nucleo/unidades.gd`, script da cena, `teste/`, `MAPA.md`.
 
 ## Onde parou (21/12/2026)
 2.2-2 feita: `Inercia` em `scripts/sim/inercia.gd` (disco, eixo, cilindro_oco, disco_de_material; entrada ruim dá NaN). Volante novo de aço: J = 0,18727 kg·m². 39 checks ok; 8 erros plantados pegos.
