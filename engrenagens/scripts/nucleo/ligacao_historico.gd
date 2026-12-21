@@ -47,7 +47,12 @@ func registrar(campo: String) -> bool:
 	var p: Peca = _selecao.peca()
 	if p == null:
 		return false
-	var ok: bool = historico.executar(ComandoMudarPropriedade.new(_lista, p, campo, _foto))
+	var comando: Comando
+	if p is PecaEixo and (campo == "posicao" or campo == "rotacao"):
+		comando = ComandoMoverEixo.new(_lista, p as PecaEixo, campo, _foto) # leva os volantes (2.2-4)
+	else:
+		comando = ComandoMudarPropriedade.new(_lista, p, campo, _foto)
+	var ok: bool = historico.executar(comando)
 	fotografar()
 	return ok
 

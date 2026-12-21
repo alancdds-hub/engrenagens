@@ -2,6 +2,8 @@ extends "res://scripts/principal_adicionar.gd"
 ## Parte 2.1-4: é o script da cena principal. Ao soltar o arrasto de um eixo, encaixa-o no mancal perto
 ## (`EncaixeMancal`) ou o solta. Depois de um arrasto ou de um campo de posição ou comprimento, todo eixo que ficou
 ## desalinhado do mancal é solto, no mesmo passo de desfazer. Valor digitado não encaixa sozinho.
+## Parte 2.2-4: o mesmo para o volante no eixo (`EncaixeVolante`). Levar o volante junto com o eixo é do
+## `ComandoMoverEixo`.
 
 var _partida: Vector3 = Vector3.ZERO # posição da peça no começo do arrasto
 
@@ -36,6 +38,10 @@ func _concluir_arrasto() -> void:
 		EncaixeMancal.encaixar(pecas, p as PecaEixo)
 		ligacao.registrar("posicao") # junta no passo do arrasto (leva `preso_a` junto)
 		_atualizar_info()
+	elif p is PecaVolante:
+		EncaixeVolante.encaixar(pecas, p as PecaVolante)
+		ligacao.registrar("posicao")
+		_atualizar_info()
 	_soltar_desalinhados()
 
 
@@ -46,3 +52,5 @@ func _ao_editar_medida(_valor: Variant) -> void:
 func _soltar_desalinhados() -> void:
 	for eixo in EncaixeMancal.desalinhados(pecas):
 		ligacao.historico.anexar(ComandoLigarPeca.new(pecas, eixo, 0))
+	for volante in EncaixeVolante.desalinhados(pecas):
+		ligacao.historico.anexar(ComandoLigarPeca.new(pecas, volante, 0))

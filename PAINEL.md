@@ -3,21 +3,21 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.2-4 (volante encaixa no eixo, J somado)
-ESFORCO: Alto
+ESTADO: LIVRE
+PARTE: 2.3-1 (integrador sem atrito)
+ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 7bb59b5 · ARQUIVOS: encaixe (nucleo, principal_*), campos de J, teste/
 
 ## Onde parou (21/12/2026)
-2.2-3 feita: `CamposInercia` (massa e J do volante, só leitura, abaixo das medidas), posto por `principal_inercia.gd` (agora o script da cena). 40 checks e integrações ok.
+2.2-4 feita: `EncaixeVolante` (volante arrastado encaixa no eixo; J do conjunto) e `ComandoMoverEixo` (o eixo leva os volantes). 41 checks e integrações ok.
 
 ## Próximo passo exato
-2.2-4: volante encaixa no eixo (`preso_a`), mover o eixo leva o preso, J do conjunto = soma. Ver `EncaixeMancal` (mesma ideia para volante no eixo), `LigacaoPecas` (`preso_a`) e `principal_encaixe.gd`. J somado = `Inercia.eixo` + `Inercia.disco`. `MAPA.md` está quase no limite de 6 KB.
+2.3-1: em `scripts/sim/` (sem Node), estado (ângulo, ω, J, τ) e passo α = τ/J, sem atrito; teste ω = τ·t/J. J = 0 ou entrada ruim dá NaN. Ligar às peças é só na 2.3-3 (J em `EncaixeVolante.j_conjunto`).
 
 ## Avisos que valem sempre
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
-- Arrasto de eixo cortado por tecla (W, E, Ctrl+V) antes de soltar o mouse não encaixa nem solta.
+- Volante só encaixa arrastando o volante (não o eixo até ele); sobreposição não é conferida. Colar eixo não copia volantes.
+- Arrasto cortado por tecla (W, E, Ctrl+V) não encaixa nem solta.
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (`teste/integracao_*.gd`) ficam fora dele: `testes.md`, item 6b. Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
 - O painel cobre a direita da tela em 800×600: nas integrações, peça à esquerda do centro.
 - Controle novo à esquerda ou no alto cobre o anel ou a peça (quebra `_giro` e `_selecao`): pôr na coluna da direita.
@@ -39,4 +39,4 @@ BASE: 7bb59b5 · ARQUIVOS: encaixe (nucleo, principal_*), campos de J, teste/
 - Autosave: com a pergunta aberta o X não fecha (Espaço = Recuperar). No navegador, fechar a aba não avisa.
 - `ConfirmationDialog`: fechar conta como cancelar; para escolha que apaga, `AcceptDialog` + `add_button`.
 - Diálogo do Godot tem textos em inglês. Navegador nunca testado; nada testado com mouse e placa de vídeo de verdade.
-- GitHub: `tool_search` antes; ler pelo hash. Sem rede: tentar mesmo assim.
+- GitHub: `tool_search` antes; o repositório é público (`git clone` serve para ler). Sem rede: tentar mesmo assim.

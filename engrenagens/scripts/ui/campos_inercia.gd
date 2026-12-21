@@ -2,7 +2,8 @@ class_name CamposInercia
 extends VBoxContainer
 ## Bloco do volante no painel (parte 2.2-3): massa e momento de inércia J, em cinza, só leitura.
 ## J = ½·m·r² (`Inercia.disco`), com a massa da peça (automática ou manual) e o raio do disco.
-## Aparece só com um volante selecionado e confere a cada quadro (massa, raio e material mudam por fora).
+## Massa e J aparecem com um volante selecionado. “J do conjunto” (2.2-4: eixo + volantes presos) aparece com o
+## volante preso ou o eixo que tem volante. Confere a cada quadro (massa, raio e material mudam por fora).
 
 const CASAS_MASSA: int = 3 # como o campo de massa do material
 const ALGARISMOS_J: int = 5 # J vai de 1e-10 a 1e9 kg·m²: as casas acompanham o tamanho
@@ -27,6 +28,7 @@ class LeituraJ extends Leitura:
 var _selecao: Selecao
 var _massa: Leitura
 var _j: LeituraJ
+var _conjunto: LeituraJ
 
 
 func _init(selecao: Selecao = null) -> void:
@@ -38,6 +40,8 @@ func _init(selecao: Selecao = null) -> void:
 	_preparar(_massa)
 	_j = LeituraJ.new("Inércia J", "kg·m²", ALGARISMOS_J)
 	_preparar(_j)
+	_conjunto = LeituraJ.new("J do conjunto", "kg·m²", ALGARISMOS_J)
+	_preparar(_conjunto)
 
 
 func _process(_delta: float) -> void:
@@ -52,15 +56,31 @@ func campo_j() -> CampoUnidade:
 	return _j
 
 
-## Copia o volante selecionado para os campos; sem volante, o bloco some.
+func campo_conjunto() -> CampoUnidade:
+	return _conjunto
+
+
+## Copia a peça selecionada para os campos; sem nada para mostrar, o bloco some.
 func atualizar() -> void:
-	var v: PecaVolante = null if _selecao == null else _selecao.peca() as PecaVolante
-	visible = v != null
-	if v == null:
-		return
-	var j: float = Inercia.disco(v.massa(), v.raio)
-	_massa.mostrar(v.massa(), CASAS_MASSA)
-	_j.mostrar(j, casas_de(j))
+	var p: Peca = null if _selecao == null else _selecao.peca()
+	var v := p as PecaVolante
+	var eixo := p as PecaEixo
+	var lista: ListaPecas = null if p == null else p.get_parent() as ListaPecas
+	if v != null and lista != null:
+		eixo = lista.por_id(v.preso_a) as PecaEixo
+	if eixo != null and (lista == null or EncaixeVolante.volantes_de(lista, eixo.id).is_empty()):
+		eixo = null
+	visible = v != null or eixo != null
+	_massa.visible = v != null
+	_j.visible = v != null
+	_conjunto.visible = eixo != null
+	if v != null:
+		var j: float = Inercia.disco(v.massa(), v.raio)
+		_massa.mostrar(v.massa(), CASAS_MASSA)
+		_j.mostrar(j, casas_de(j))
+	if eixo != null:
+		var total: float = EncaixeVolante.j_conjunto(lista, eixo)
+		_conjunto.mostrar(total, casas_de(total))
 
 
 ## Casas decimais para J aparecer com `ALGARISMOS_J` algarismos (0,18727; 0,000012 não vira "0").
