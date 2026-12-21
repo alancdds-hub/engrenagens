@@ -11,6 +11,9 @@ const LIMITE_ROTACAO: float = 1000.0 # rad
 const TAMANHO_MAX_NOME: int = 80
 const MASSA_MIN: float = 0.0001 # kg (0,1 g)
 const MASSA_MAX: float = 1.0e6 # kg (1.000 t)
+## Casas decimais de posição (m) e rotação (rad) no que `dados` grava: 0,1 µm. O Godot guarda esses números em 32 bits
+## (1,8 vira 1,79999995…); arredondar aqui deixa o arquivo legível e o texto igual ao salvar de novo (ver `arredondar`).
+const CASAS_GRAVADAS: int = 7
 
 ## Número único na lista (0 = ainda não está numa `ListaPecas`).
 var id: int = 0
@@ -133,8 +136,8 @@ func dados() -> Dictionary:
 		"tipo": tipo,
 		"id": id,
 		"nome": nome,
-		"posicao": [position.x, position.y, position.z],
-		"rotacao": [rotation.x, rotation.y, rotation.z],
+		"posicao": [arredondar(position.x), arredondar(position.y), arredondar(position.z)],
+		"rotacao": [arredondar(rotation.x), arredondar(rotation.y), arredondar(rotation.z)],
 		"material": material,
 		"massa_automatica": massa_automatica,
 		"massa_manual": massa_manual,
@@ -188,6 +191,15 @@ func _aplicar(d: Dictionary) -> void:
 	massa_manual = float(d["massa_manual"])
 	if get_parent() == null:
 		name = "peca_%d" % id
+
+
+## Arredonda para `CASAS_GRAVADAS` casas decimais (a conta é pelo texto, que dá o decimal mais próximo). NaN e infinito
+## passam como estão (o erro não pode sumir). Ao reler, o 32 bits do Godot volta ao mesmo número (ou a menos de 0,1 µm),
+## e arredondar de novo dá o mesmo valor: salvar, abrir e salvar dá texto idêntico.
+static func arredondar(v: float) -> float:
+	if not is_finite(v):
+		return v
+	return float("%.7f" % v) # texto -0.0000000 já volta como 0.0 (sem sinal)
 
 
 ## Número comum (inteiro ou decimal) e finito. Texto, booleano, NaN e infinito não valem.

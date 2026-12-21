@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 1.8-5 (arredondar os números gravados e ida e volta com muitas peças)
-BASE: 5c0023096f46c593e45e75a503057154ff0233a7
-ARQUIVOS: scripts/pecas/peca.gd, scripts/nucleo/formato_projeto.gd, teste/checks (check novo)
+ESTADO: LIVRE
+PARTE: nenhuma (fila vazia): pedir “planeje a etapa 2” (Planejador)
 ESFORCO: Alto
-MENSAGEM_PARA_COLAR: prossiga
+MENSAGEM_PARA_COLAR: planeje a etapa 2
 
 ## Onde parou (21/12/2026)
-1.8-4 fechada: `Autosave` (2 min e ao fechar) e pergunta “Recuperar / Descartar” ao abrir. 31 checks e 15 integrações ok.
+1.8-5 fechada: posição e giro gravam com 7 casas (`Peca.arredondar`; 1,8 sai 1.8). Texto igual em 3 ciclos de salvar/abrir com 300 peças. 32 checks ok; integrações autosave, projeto, excluir, desfazer e copiar ok. A etapa 1 acabou.
 
 ## Próximo passo exato
-1.8-5: arredondar no que `Peca.dados` / `FormatoProjeto.para_texto` gravam (hoje 1,8 sai 1.79999995…) e check de ida e volta com muitas peças. Armadilha: o autosave compara TEXTO (`ha_o_que_recuperar`, `_ultimo`): salvar, abrir e salvar de novo tem de dar texto idêntico. Depois dela, a fila acaba: pedir “planeje a etapa 2”.
+A fila acabou. O usuário pede “planeje a etapa 2”: o Planejador lê `docs/roadmap/etapa-02.md` e gera a `FILA.md` nova.
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (fora dele): `testes.md`, item 6b (`integracao_selecao`, `_arrasto`, `_giro`, `_painel`, `_campos`, `_cilindro`, `_excluir`, `_copiar`, `_botoes`, `_historico`, `_desfazer`, `_projeto`, `_arquivo`, `_autosave`; `_campo` só do componente). Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
@@ -25,6 +23,7 @@ MENSAGEM_PARA_COLAR: prossiga
 - `Manipulador.visible` = “setas OU anel” (`setas_visiveis()`, `anel_visivel()`). Gestos: `em_gesto()`, `terminar_gesto()`.
 - O giro usa `p.rotation.z`; vale enquanto X e Y forem zero.
 - `JSON.get_error_line()` conta a partir de 0 (somar 1 na frase). `FormatoProjeto.ler` prova numa `ListaPecas` descartável.
+- Posição e giro gravam com 7 casas (`Peca.arredondar`); o 32 bits volta a menos de 0,1 µm. Raio, comprimento e massa são double e já saem limpos.
 - GDScript: `-0.0` direto vira +0; `Vector3` guarda 32 bits (folga 1e-6); `lista.free()` libera as filhas; arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
 - Checks com painel fora da cena imprimem “!is_inside_tree” (inofensivo).
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.
