@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.4-2 (curva torque × rpm)
+ESTADO: LIVRE
+PARTE: 2.4-3 (motor acelera o volante)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 66ae0c0
-ARQUIVOS: engrenagens/scripts/sim/curva_motor.gd, engrenagens/teste/checks/check_curva_motor.gd, engrenagens/MAPA.md
 
 ## Onde parou (21/12/2026)
-2.4-1 feita: `PecaMotor`, `EncaixeMotor` (eixo ou volante na saída), botão “Motor”. O motor ainda não gira.
+2.4-2 feita: `CurvaMotor.torque(ω, ω₀, τmáx)`, reta em toda a faixa (freia acima de ω₀). O motor ainda não gira.
 
 ## Próximo passo exato
-2.4-2 (Alto): função pura τ = τmáx·(1 − ω/ω₀) em `scripts/sim/` (arquivo novo), check e linha no `MAPA.md`. ω₀ = `velocidade_alvo` (rad/s), τmáx = `torque_maximo`. Decidir e testar ω > ω₀ e ω < 0.
+2.4-3 (Alto): motor no integrador, em `SimRotacao`: eixo ou volante na saída acelera até ω₀; liga e desliga. Teste sem atrito: ω(t) = ω₀·(1 − e^(−t·τmáx/(ω₀·J))).
 
 ## Avisos que valem sempre
 - 2.4-3: no integrador usar τ = τmáx e b += τmáx/ω₀ (não `torque = −c·ω`). Volante direto no motor não tem integrador e `SimRotacao._limpar` zera o ângulo dele.
