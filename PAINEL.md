@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.2-1 (peça volante com risco de referência)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+Base: 2952763f. Arquivos: peca_volante.gd (novo), lista_pecas.gd, botoes_adicionar.gd, check novo, MAPA.md.
 
 ## Onde parou (21/12/2026)
 2.1-5 feita: atrito viscoso (N·m·s/rad) e seco (N·m) no mancal, 0 a 1.000, padrão 0, no painel (`CamposMancal`), com salvar e desfazer. Sem efeito ainda. 37 checks e integrações ok.
