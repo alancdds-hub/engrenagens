@@ -1,18 +1,19 @@
 # Engrenagens: mapa do projeto (versão curta, 20/12/2026)
 
-Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz). A versão longa antiga deste mapa está no commit `fbed762` (`get_file_contents` com `sha`): só ler se realmente precisar.
+Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz). Mapa longo antigo: commit `fbed762`.
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, luz com sombras, câmera orbital), relógio de simulação (simular, pausar, passo, velocidades), um cilindro de aço de teste, seleção por clique (contorno amarelo), Delete para excluir, Ctrl+C e Ctrl+V para copiar e colar (também por botões no painel), setas dos eixos que movem a peça (W) e modo girar (E) com anel de giro em Z. Com a peça selecionada aparece à direita o painel de propriedades: nome, X, Y, Z, giro em Z, passos de mover e girar, raio e comprimento do cilindro (1.5-5), material, volume e massa (1.5-4). Ainda não há física nem salvar.
+Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, luz com sombras, câmera orbital), relógio de simulação (simular, pausar, passo, velocidades), um cilindro de aço de teste, seleção por clique (contorno amarelo), Delete para excluir, Ctrl+C e Ctrl+V para copiar e colar (também por botões no painel), desfazer e refazer (Ctrl+Z, Ctrl+Y e botões), setas dos eixos que movem a peça (W) e modo girar (E) com anel de giro em Z. Com a peça selecionada aparece à direita o painel de propriedades: nome, X, Y, Z, giro em Z, passos de mover e girar, raio e comprimento do cilindro (1.5-5), material, volume e massa (1.5-4). Ainda não há física nem salvar.
 
-Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é único: procurar antes de criar. Cada `.gd` novo gera um `.gd.uid` ao importar: gravar junto.
+Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_historico.gd` |
 | `scripts/principal.gd` | Monta a cena, a lista de peças, a seleção, o manipulador, câmera, textos, a coluna da direita (relógio e painel) e toda a entrada (mouse e teclas) |
-| `scripts/principal_historico.gd` | Script da cena: estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico |
+| `scripts/principal_historico.gd` | Script da cena: estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa à direita com a peça selecionada; segura o clique e a roda; o corpo (`corpo()`) rola em janela baixa; aviso vermelho no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
+| `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: rótulo + caixa com unidade, pt-BR, limites, modo derivado (cinza), sinais `mudou` e `invalido` |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
@@ -39,7 +40,7 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro, excluir, copiar, botoes, historico), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
+| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro, excluir, copiar, botoes, historico, desfazer), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
@@ -48,4 +49,4 @@ Plano de pastas: `scripts/sim/` (física e dados, sem Node), `scripts/nucleo/` (
 ## Como alterar
 1. Ler este mapa e abrir só os arquivos ligados à mudança.
 2. Ao criar ou mover um arquivo, acrescentar uma linha aqui (uma linha só, sem detalhes; máximo 6 KB no total).
-3. Arquivo de teste de integração novo por parte: não ampliar os antigos (regravar 30 KB custa caro).
+3. Teste de integração: arquivo novo por parte.

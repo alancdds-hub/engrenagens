@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes de cada parte: `docs/roadmap/etapa-01.md` (ler só a linha da parte).
 
-1.7-5 | Alto | Ctrl+Z e Ctrl+Y, botões e texto “Desfeito: …”; integração
 1.8-1 | Alto | formato do projeto (JSON com `versao`) e o check
 1.8-2 | Alto | salvar e abrir (`user://`), botões Salvar e Abrir
 1.8-3 | Alto | exportar e importar arquivo
