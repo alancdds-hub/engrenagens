@@ -3,8 +3,8 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
-PARTE: nenhuma (fila vazia): pedir “planeje a etapa 2” (Planejador)
+ESTADO: TRAVA
+PARTE: planejar etapa 2 (base 0dd8764; grava FILA.md, PAINEL.md, ROADMAP.md, docs/roadmap/)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: planeje a etapa 2
 
