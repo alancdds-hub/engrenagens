@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.6-1 (excluir a peça selecionada com Delete)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+Trava (21/12/2026): base `01f1103862e70cb1e39e0c6862fb3b49e51b1415`. Arquivos: `scripts/principal.gd`, `teste/checks/` (check novo), `teste/integracao_excluir.gd`, `MAPA.md`, `FILA.md`, `docs/historico/1.6-1.md`.
 
 ## Onde parou (20/12/2026)
 1.5 inteira fechada: o painel tem nome, posição, giro, passos, raio, comprimento, material, volume e massa. `checar.sh` e as 7 integrações ok.
