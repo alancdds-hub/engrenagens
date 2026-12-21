@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.7-1 (estrutura de comandos: `Comando`, pilhas, limite de 100, check)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 6634f212dfcb3cf50c01664cc579256f624b9c61
+ARQUIVOS: scripts/nucleo (comandos, novos), teste/checks, MAPA.md
 
 ## Onde parou (21/12/2026)
 1.6-3 fechada: botões Copiar, Colar e Excluir no painel, fixos abaixo do nome (`BotoesEdicao`, sinais ligados em `principal`). Colar desligado sem cópia. `checar.sh` e as 9 integrações ok.
