@@ -8,11 +8,11 @@ PARTE: 1.7-4 (ligar o desfazer às ações que já existem)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-## Trava (21/12/2026)
-Base: a9d65ac. Arquivos: arquivo novo em scripts/nucleo/ (ligação do histórico), principal.gd (ligações curtas), check e integração novos, MAPA.md, PAINEL.md, FILA.md, docs/historico/1.7-4.md.
+## Trava (21/12/2026, retomada)
+Base: 87f1057. Arquivos: arquivo novo em scripts/nucleo/ (ligação do histórico), principal.gd (ligações curtas), check e integração novos, MAPA.md, PAINEL.md, FILA.md, docs/historico/1.7-4.md.
 
 ## Onde parou (21/12/2026)
-1.7-3 fechada: `ComandoMudarPropriedade` e junção de edições no `HistoricoComandos` (`fechar_passo`). Nada ligado ao jogo ainda. 25 checks ok.
+1.7-3 fechada: `ComandoMudarPropriedade` e junção de edições no `HistoricoComandos` (`fechar_passo`). Nada ligado ao jogo ainda. 25 checks ok. A 1ª conversa da 1.7-4 parou sem gravar código.
 
 ## Próximo passo exato
 1.7-4: criar o histórico e ligar mover, girar, painel, colar e excluir (arquivo novo; `principal.gd` só ligações curtas). Mudança: `antes = peca.dados()`, muda, `executar(ComandoMudarPropriedade.new(lista, peca, campo, antes))`; `fechar_passo()` ao soltar o arrasto, confirmar campo e trocar a seleção. Colar: `ComandoCriarPeca`. Excluir: soltar a seleção antes; desfazer cria nó NOVO (seleção não volta sozinha). `ListaPecas.mudou` sai antes de a peça voltar ao lugar na ordem. Painel e manipulador precisam reler a peça após desfazer.
