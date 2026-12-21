@@ -8,7 +8,7 @@ PARTE: 1.8-1 (formato do projeto, JSON com `versao`, e o check)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-Trava de 21/12/2026. Base: `e2d455c`. Arquivos: `engrenagens/scripts/nucleo/formato_projeto.gd` e `engrenagens/teste/checks/check_formato*.gd` (novos), `MAPA.md`, `PAINEL.md`, `FILA.md`.
+Trava de 21/12/2026 (retomada). Base: `bc1bc75`. Arquivos: `engrenagens/scripts/nucleo/formato_projeto.gd` e `engrenagens/teste/checks/check_formato*.gd` (novos), `MAPA.md`, `PAINEL.md`, `FILA.md`.
 
 ## Onde parou (21/12/2026)
 1.7-5 fechada (desfazer e refazer completo): Ctrl+Z, Ctrl+Y, botões abaixo do relógio e texto “Desfeito: …” / “Refeito: …” à esquerda. 27 checks e 12 integrações ok.
