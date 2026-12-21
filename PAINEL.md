@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.1-1 (peça eixo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 3d1778e512f71483d042b812d16877c4d84bafed
+ARQUIVOS: scripts/pecas/peca_eixo.gd, scripts/pecas/lista_pecas.gd, teste/checks/check_eixo.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
 Etapa 2 planejada: 25 partes na `FILA.md`. Nenhum código mudou. Etapa 1 completa.
