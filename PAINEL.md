@@ -3,10 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.5-5 (campos do cilindro: raio, comprimento; integração e fotos)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+## Trava (20/12/2026)
+Base: 7cffb76. Arquivos: `scripts/ui/campos_cilindro.gd` (novo), `scripts/ui/painel_propriedades.gd`, check e `integracao_cilindro.gd` novos, `MAPA.md`, `PAINEL.md`, `FILA.md`, `docs/historico/1.5-5.md`.
 
 ## Onde parou (20/12/2026)
 1.5-3 e 1.5-4 fechadas: o painel tem nome, posição, giro, passos, material, volume e massa. `checar.sh` e as 6 integrações ok.
