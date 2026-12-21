@@ -1,21 +1,23 @@
-# Engrenagens: mapa do projeto (versão curta, 20/12/2026)
+# Engrenagens: mapa do projeto
 
-Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz). Mapa longo antigo: commit `fbed762`.
+Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz).
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar e Abrir em `user://`. Ainda não há física.
+Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar/Abrir (`user://`) e Exportar/Importar arquivo. Ainda não há física.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_projeto.gd` |
-| `scripts/principal.gd` | Monta a cena, a lista de peças, a seleção, o manipulador, câmera, textos, a coluna da direita (relógio e painel) e toda a entrada (mouse e teclas) |
+| `scripts/principal.gd` | Monta cena, peças, seleção, manipulador, câmera, textos, coluna da direita e a entrada (mouse e teclas) |
 | `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
-| `scripts/principal_projeto.gd` | Script da cena: estende o de cima com Salvar e Abrir e o aviso do resultado |
-| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa à direita com a peça selecionada; segura o clique e a roda; o corpo (`corpo()`) rola em janela baixa; aviso vermelho no pé |
+| `scripts/principal_projeto.gd` | Script da cena: estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
+| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa da peça selecionada; segura clique e roda; `corpo()` rola; aviso no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
+| `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar, abaixo do Desfazer |
+| `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos no computador; baixar e enviar no navegador |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: rótulo + caixa com unidade, pt-BR, limites, modo derivado (cinza), sinais `mudou` e `invalido` |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
@@ -28,7 +30,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer (`nome`, `aplicar`, `desfazer`, `juntar`); as regras das filhas estão no topo |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: pilhas de desfazer e refazer (máximo 100), junta edições até `fechar_passo`, sinal `mudou` |
 | `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: liga o histórico ao painel, gestos, colar e excluir (foto da peça selecionada) |
-| `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça (colada ou solta); desfazer tira e libera, refazer cria nó novo com o mesmo id |
+| `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça; desfazer libera, refazer recria com o mesmo id |
 | `scripts/nucleo/comando_excluir_peca.gd` | `ComandoExcluirPeca`: excluir peça; desfazer recria com os mesmos dados, id e lugar na ordem |
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade`: posição, giro, nome, material, massa, medidas; guarda só o que mudou |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: matemática estática de encaixe, mover por eixo, girar em Z, `pode_girar` |
