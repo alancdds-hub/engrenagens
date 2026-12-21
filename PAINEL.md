@@ -3,24 +3,23 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.3-1 (integrador sem atrito)
+ESTADO: LIVRE
+PARTE: 2.3-2 (atrito viscoso implícito)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 0e8d388
-ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/, MAPA.md
 
 ## Onde parou (21/12/2026)
-2.2-4 feita: `EncaixeVolante` (volante arrastado encaixa no eixo; J do conjunto) e `ComandoMoverEixo` (o eixo leva os volantes). 41 checks e integrações ok.
+2.3-1 feita: `IntegradorRotacional` (`scripts/sim/`): ângulo, ω, J, τ e `passo(dt)`, Euler semi-implícito, sem atrito. Entrada ruim dá NaN. 42 checks ok.
 
 ## Próximo passo exato
-2.3-1: em `scripts/sim/` (sem Node), estado (ângulo, ω, J, τ) e passo α = τ/J, sem atrito; teste ω = τ·t/J. J = 0 ou entrada ruim dá NaN. Ligar às peças é só na 2.3-3 (J em `EncaixeVolante.j_conjunto`).
+2.3-2: no `integrador_rotacional.gd`, ω' = (J·ω + τ·dt)/(J + b·dt), com b = 0 de padrão (o check atual não muda); θ segue com ω'. Teste contra ω0·e^(−b·t/J); b negativo, NaN ou infinito dá NaN.
 
 ## Avisos que valem sempre
+- Integrador: `angulo` acumula (usar `fposmod(θ, TAU)` antes de `rotation.z`). Com torque que depende do ângulo a energia oscila ~1% sem crescer (acima da regra de 0,1%).
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
 - Volante só encaixa arrastando o volante (não o eixo até ele); sobreposição não é conferida. Colar eixo não copia volantes.
 - Arrasto cortado por tecla (W, E, Ctrl+V) não encaixa nem solta.
-- Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (`teste/integracao_*.gd`) ficam fora dele: `testes.md`, item 6b. Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
+- Se sobrar `user://autosave.json`, a pergunta trava as integrações antigas: apagar.
 - O painel cobre a direita da tela em 800×600: nas integrações, peça à esquerda do centro.
 - Controle novo à esquerda ou no alto cobre o anel ou a peça (quebra `_giro` e `_selecao`): pôr na coluna da direita.
 - Painel: só o corpo rola; sobre ele a roda não dá zoom. `principal.gd` trata o gesto em `_input`. Novidade na entrada: estender em script filho.
@@ -41,4 +40,4 @@ ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/, MAPA.md
 - Autosave: com a pergunta aberta o X não fecha (Espaço = Recuperar). No navegador, fechar a aba não avisa.
 - `ConfirmationDialog`: fechar conta como cancelar; para escolha que apaga, `AcceptDialog` + `add_button`.
 - Diálogo do Godot tem textos em inglês. Navegador nunca testado; nada testado com mouse e placa de vídeo de verdade.
-- GitHub: `tool_search` antes; o repositório é público (`git clone` serve para ler). Sem rede: tentar mesmo assim.
+- O repositório é público (`git clone` serve para ler).

@@ -62,6 +62,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/autosave.gd` | `Autosave`: grava em `user://autosave.json` a cada 2 min e ao fechar, só se mudou |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²) de disco, eixo, cilindro oco e disco por material; entrada ruim dá NaN |
+| `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, sem atrito |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check por assunto |
 | `teste/integracao_*.gd` | Testes com janela virtual, fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
