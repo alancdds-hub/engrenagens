@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.7-2 (comandos de criar e excluir peça)
+BASE: 4c8a9ea
+ARQUIVOS: scripts/nucleo/comando_criar_peca.gd, comando_excluir_peca.gd, teste/checks/check_comandos_peca.gd, MAPA.md
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
