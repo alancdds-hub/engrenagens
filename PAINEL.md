@@ -3,9 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.6-2 (copiar e colar, Ctrl+C e Ctrl+V)
 ESFORCO: Alto
+BASE: 1b1d7eb723571bb0a667e8c7c795516d5370bf64
+ARQUIVOS: engrenagens/scripts/principal.gd, teste/checks/check_copiar.gd, teste/integracao_copiar.gd, PAINEL.md, FILA.md, docs/historico/1.6-2.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
