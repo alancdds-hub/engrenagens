@@ -21,6 +21,8 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar guarda `dados()` da peça; colar cria peça nova (id novo, “(cópia)”, +10 cm em X) |
+| `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer (`nome`, `aplicar`, `desfazer`); as regras das filhas estão no topo |
+| `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: pilhas de desfazer e refazer (máximo 100), sinal `mudou`; ainda não ligado ao jogo |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: matemática estática de encaixe, mover por eixo, girar em Z, `pode_girar` |
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro (clicar e arrastar), modo mover ou girar. Passa de 15 KB: não ampliar |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: conta do ângulo do mouse em torno de Z e o estado de um giro |

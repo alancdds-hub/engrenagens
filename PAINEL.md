@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 1.7-1 (estrutura de comandos: `Comando`, pilhas, limite de 100, check)
-ESFORCO: Máximo
+ESTADO: LIVRE
+PARTE: 1.7-2 (comandos de criar e excluir peça)
+ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 6634f212dfcb3cf50c01664cc579256f624b9c61
-ARQUIVOS: scripts/nucleo (comandos, novos), teste/checks, MAPA.md
 
 ## Onde parou (21/12/2026)
-1.6-3 fechada: botões Copiar, Colar e Excluir no painel, fixos abaixo do nome (`BotoesEdicao`, sinais ligados em `principal`). Colar desligado sem cópia. `checar.sh` e as 9 integrações ok.
+1.7-1 fechada: `Comando` e `HistoricoComandos` (`scripts/nucleo/`), 100 passos, falha ao desfazer descarta o passo, nada entra enquanto um comando roda. Ainda não ligado ao jogo. 23 checks ok.
 
 ## Próximo passo exato
-1.7-1: ler a linha dela em `docs/roadmap/etapa-01.md`. Arquivos novos (sem Node) e um check; Esforço Máximo = bateria completa de erros plantados. Não ligar às ações ainda (é a 1.7-4).
+1.7-2: comandos de criar e excluir em arquivos novos, filhos de `Comando` (regras no topo dele). Recriar com `criar_por_tipo` + `carregar` + `lista.adicionar` (mantém o id); tirar com `lista.remover(id)` + `free()`. Atenção: `AreaTransferencia.colar` já põe a peça na lista. Não ligar ao jogo (1.7-4).
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao`, `_arrasto`, `_giro`, `_painel`, `_campos`, `_cilindro`, `_excluir`, `_copiar`, `_botoes`; `_campo` só do componente).
