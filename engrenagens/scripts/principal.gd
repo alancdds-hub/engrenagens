@@ -18,6 +18,7 @@ extends Node3D
 ## a peça selecionada e segura o clique do mouse (clicar nele não desmarca a peça).
 ## Parte 1.6-1: Delete exclui a peça selecionada (`excluir_selecionada`); com o foco num campo de texto, não.
 ## Parte 1.6-2: Ctrl+C copia a selecionada e Ctrl+V cola uma nova ao lado (`AreaTransferencia`); idem: não no campo de texto.
+## Parte 1.6-3: os botões Copiar, Colar e Excluir do painel chamam as mesmas funções.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -211,7 +212,11 @@ func _montar_pecas() -> void:
 	manipulador = Manipulador.new(selecao)
 	manipulador.modo_mudou.connect(_atualizar_info)
 	add_child(manipulador)
-	painel_propriedades = PainelPropriedades.new(selecao, manipulador)
+	painel_propriedades = PainelPropriedades.new(selecao, manipulador, area_transferencia)
+	var botoes: BotoesEdicao = painel_propriedades.botoes_edicao()
+	botoes.copiar.connect(_copiar_ou_colar.bind(true))
+	botoes.colar.connect(_copiar_ou_colar.bind(false))
+	botoes.excluir.connect(excluir_selecionada)
 	_coluna_direita.add_child(painel_propriedades)
 
 

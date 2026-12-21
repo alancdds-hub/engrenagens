@@ -9,7 +9,8 @@ extends PanelContainer
 ## o arrasto e o giro com o mouse.
 ## Parte 1.5-4: abaixo da dica ficam o material, o volume e a massa (`CamposMaterial`).
 ## Parte 1.5-5: entre a dica e o material ficam o raio e o comprimento do cilindro (`CamposCilindro`).
-## Janela baixa: o painel não passa da borda de baixo da tela. O título, o nome e o aviso ficam fixos; só o corpo (os
+## Parte 1.6-3: entre o nome e o corpo ficam os botões Copiar, Colar e Excluir (`BotoesEdicao`), fixos (não rolam).
+## Janela baixa: o painel não passa da borda de baixo da tela. O título, o nome, os botões e o aviso ficam fixos; só o corpo (os
 ## campos) rola (`rolagem()`), com a roda do mouse sobre ele ou pela barra.
 ## Clicar no painel não pode chegar à seleção (senão desmarcaria a peça): o painel segura o clique (`mouse_filter` =
 ## STOP), então o evento acaba aqui e nunca chega ao `_unhandled_input` da cena principal. Escondido, não pega clique.
@@ -39,11 +40,14 @@ var _posicao: CamposPosicao
 var _material: CamposMaterial
 var _cilindro: CamposCilindro
 var _aviso: Label
+var _botoes: BotoesEdicao
+var _area: AreaTransferencia
 
 
-func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
+func _init(selecao: Selecao, manipulador: Manipulador = null, area: AreaTransferencia = null) -> void:
 	_selecao = selecao
 	_manipulador = manipulador
+	_area = area
 	name = "PainelPropriedades"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size_flags_horizontal = Control.SIZE_SHRINK_END # fica com a largura própria, encostado à direita da coluna
@@ -71,6 +75,9 @@ func _init(selecao: Selecao, manipulador: Manipulador = null) -> void:
 	_nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_nome.custom_minimum_size.x = LARGURA - 2.0 * MARGEM
 	coluna.add_child(_nome)
+
+	_botoes = BotoesEdicao.new()
+	coluna.add_child(_botoes)
 
 	_rolagem = ScrollContainer.new()
 	_rolagem.name = "Rolagem"
@@ -136,6 +143,11 @@ func rolagem() -> ScrollContainer:
 	return _rolagem
 
 
+## Botões Copiar, Colar e Excluir: a cena liga os sinais deles.
+func botoes_edicao() -> BotoesEdicao:
+	return _botoes
+
+
 ## Campo de nome, campos de posição e aviso (para testes).
 func campo_nome() -> CampoTexto:
 	return _campo_nome
@@ -172,6 +184,7 @@ func atualizar() -> void:
 	if _nome.text != texto:
 		_nome.text = texto
 	visible = p != null
+	_botoes.definir_pode_colar(_area != null and _area.tem())
 	if p != null:
 		if not _campo_nome.caixa().has_focus() and _campo_nome.texto() != p.nome:
 			_campo_nome.definir(p.nome)
