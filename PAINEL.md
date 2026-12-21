@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.1-3 (ligação entre peças, preso_a)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
+BASE: e2829fe4de0c6054cc227ecf5bcc2ed2d2b96372
+ARQUIVOS: scripts/pecas/peca.gd, scripts/pecas/lista_pecas.gd, scripts/nucleo/ligacao_pecas.gd, scripts/nucleo/comando_ligar_peca.gd, scripts/nucleo/comando_excluir_peca.gd, scripts/nucleo/area_transferencia.gd, teste/checks/check_ligacao_pecas.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
 2.1-2 feita: botão “Adicionar: Eixo” na coluna da direita (`principal_adicionar.gd` é o script da cena). Cria no alvo da câmera, selecionado, com desfazer. 34 checks ok.
