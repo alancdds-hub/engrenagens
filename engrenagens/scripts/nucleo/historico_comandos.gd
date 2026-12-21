@@ -42,6 +42,26 @@ func executar(comando: Comando) -> bool:
 	return ok
 
 
+## Aplica `comando` e o junta ao último passo feito, por ser consequência dele (um Ctrl+Z desfaz os dois).
+## Devolve false, sem mudar nada, sem passo anterior, com outro comando rodando ou se `aplicar` recusou.
+func anexar(comando: Comando) -> bool:
+	if _ocupado or comando == null or _feitos.is_empty():
+		return false
+	_ocupado = true
+	var ok: bool = comando.aplicar()
+	if ok:
+		var grupo := _feitos.back() as ComandoGrupo
+		if grupo == null:
+			grupo = ComandoGrupo.new(_feitos.back())
+			_feitos[-1] = grupo
+		grupo.somar(comando)
+		_pode_juntar = false
+		_desfeitos.clear()
+		mudou.emit()
+	_ocupado = false
+	return ok
+
+
 ## Desfaz o último passo e devolve o comando (para o texto na tela); null se não há o que desfazer.
 ## Um comando que não consegue desfazer sai do histórico (devolve null), para não travar os anteriores.
 func desfazer() -> Comando:

@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes: `docs/roadmap/etapa-02.md` (ler só a linha da parte).
 
-2.1-4 | Alto | mancal e encaixe do eixo
 2.1-5 | Alto | atrito de mancal como dado
 2.2-1 | Alto | peça volante com risco de referência
 2.2-2 | Alto | funções de inércia J

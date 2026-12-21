@@ -26,6 +26,8 @@ func adicionar_peca(tipo: String) -> Peca:
 	if nova is PecaCilindro:
 		var c := nova as PecaCilindro
 		meia = Vector3(c.raio, c.raio, c.comprimento * 0.5)
+	elif nova is PecaMancal:
+		meia = PecaMancal.TAMANHO * 0.5
 	nova.position = posicao_de_criacao(_camera.alvo, meia)
 	if not pecas.adicionar(nova):
 		nova.free()
