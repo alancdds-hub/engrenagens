@@ -1,24 +1,25 @@
 # Engrenagens: mapa do projeto
 
-Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Para detalhes de um arquivo, abrir o próprio arquivo (o topo e os nomes das funções dizem o que ele faz).
+Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `engrenagens/project.godot` e apertar F5. Detalhes: o topo de cada arquivo.
 
-Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar/Abrir (`user://`) e Exportar/Importar arquivo. Ainda não há física.
+Hoje o jogo abre uma cena 3D (piso com grade de 1 m, cubo de 1 m, sombras, câmera orbital), relógio de simulação e um cilindro de aço de teste. Há seleção por clique, excluir, copiar e colar, desfazer e refazer, mover (W) e girar em Z (E), painel de propriedades à direita e Salvar/Abrir (`user://`), Exportar/Importar arquivo e autosave com recuperação. Ainda não há física.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_projeto.gd` |
+| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_autosave.gd` |
 | `scripts/principal.gd` | Monta cena, peças, seleção, manipulador, câmera, textos, coluna da direita e a entrada (mouse e teclas) |
 | `scripts/principal_historico.gd` | Estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
-| `scripts/principal_projeto.gd` | Script da cena: estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
-| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa da peça selecionada; segura clique e roda; `corpo()` rola; aviso no pé |
+| `scripts/principal_projeto.gd` | Estende o de cima com Salvar, Abrir, Exportar, Importar e o aviso do resultado |
+| `scripts/principal_autosave.gd` | Script da cena: estende o de cima com o autosave e a pergunta de recuperar ao abrir |
+| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa da peça selecionada; `corpo()` rola; aviso no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
 | `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar, abaixo do Desfazer |
 | `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos no computador; baixar e enviar no navegador |
-| `scripts/ui/campo_unidade.gd` | `CampoUnidade`: rótulo + caixa com unidade, pt-BR, limites, modo derivado (cinza), sinais `mudou` e `invalido` |
+| `scripts/ui/campo_unidade.gd` | `CampoUnidade`: caixa com unidade, pt-BR, limites, modo derivado, sinais `mudou` e `invalido` |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os dois passos (0 = sem encaixe) |
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume (derivado) e massa automática ou manual |
@@ -34,7 +35,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/comando_excluir_peca.gd` | `ComandoExcluirPeca`: excluir peça; desfazer recria com os mesmos dados, id e lugar na ordem |
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade`: posição, giro, nome, material, massa, medidas; guarda só o que mudou |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: matemática estática de encaixe, mover por eixo, girar em Z, `pode_girar` |
-| `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro (clicar e arrastar), modo mover ou girar. Passa de 15 KB: não ampliar |
+| `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro (clicar e arrastar), modo mover ou girar. Passa de 15 KB |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: conta do ângulo do mouse em torno de Z e o estado de um giro |
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, deslocar, zoom, enquadrar (F), vistas 1, 3 e 7 |
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
@@ -43,6 +44,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids que nunca se repetem, adicionar, remover, `criar_por_tipo`, `dados` e `carregar` da lista |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em texto JSON (`formato`, `versao`, `projeto`); `ler` e `carregar` conferem tudo antes de trocar |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre o projeto no disco |
+| `scripts/nucleo/autosave.gd` | `Autosave`: grava em `user://autosave.json` a cada 2 min e ao fechar, só se mudou |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
@@ -50,7 +52,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
-Plano de pastas: `scripts/sim/` (física e dados, sem Node), `scripts/nucleo/` (unidades, materiais, seleção, manipulação), `scripts/pecas/`, `scripts/ui/`, `cenas/`, `teste/`.
+Pastas: ver `docs/regras/codigo.md`.
 
 ## Como alterar
 1. Ler este mapa e abrir só os arquivos ligados à mudança.

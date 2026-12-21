@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes de cada parte: `docs/roadmap/etapa-01.md` (ler só a linha da parte).
 
-1.8-4 | Alto | autosave a cada 2 min e ao fechar, com recuperação
 1.8-5 | Alto | arredondar os números gravados e teste de ida e volta com muitas peças
 
 Depois da 1.8-5: o usuário pede “planeje a etapa 2” (`docs/roadmap/etapa-02.md`) e o Planejador gera uma fila nova.
