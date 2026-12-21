@@ -8,8 +8,9 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o script |
+| `project.godot`, `cenas/principal.tscn` | Configuração (Compatibility, Jolt, pt_BR) e cena mínima com o `principal_historico.gd` |
 | `scripts/principal.gd` | Monta a cena, a lista de peças, a seleção, o manipulador, câmera, textos, a coluna da direita (relógio e painel) e toda a entrada (mouse e teclas) |
+| `scripts/principal_historico.gd` | Script da cena: estende `principal.gd` e passa arrasto, giro, colar e excluir pelo histórico |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa à direita com a peça selecionada; segura o clique e a roda; o corpo (`corpo()`) rola em janela baixa; aviso vermelho no pé |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: rótulo + caixa com unidade, pt-BR, limites, modo derivado (cinza), sinais `mudou` e `invalido` |
@@ -22,7 +23,8 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar guarda `dados()` da peça; colar cria peça nova (id novo, “(cópia)”, +10 cm em X) |
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer (`nome`, `aplicar`, `desfazer`, `juntar`); as regras das filhas estão no topo |
-| `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: pilhas de desfazer e refazer (máximo 100), junta edições até `fechar_passo`, sinal `mudou`; ainda não ligado ao jogo |
+| `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: pilhas de desfazer e refazer (máximo 100), junta edições até `fechar_passo`, sinal `mudou` |
+| `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: liga o histórico ao painel, gestos, colar e excluir (foto da peça selecionada) |
 | `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça (colada ou solta); desfazer tira e libera, refazer cria nó novo com o mesmo id |
 | `scripts/nucleo/comando_excluir_peca.gd` | `ComandoExcluirPeca`: excluir peça; desfazer recria com os mesmos dados, id e lugar na ordem |
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade`: posição, giro, nome, material, massa, medidas; guarda só o que mudou |
@@ -37,7 +39,7 @@ Todos os caminhos abaixo são dentro de `engrenagens/`. Cada `class_name` é ún
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
 | `teste/checks/check_*.gd` | Um check sem janela por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro, excluir, copiar, botoes), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
+| `teste/integracao_*.gd` | Testes com janela virtual (selecao, arrasto, giro, painel, campo, campos, cilindro, excluir, copiar, botoes, historico), fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 | `scripts/**/*.gd.uid`, `teste/**/*.gd.uid` | Identificadores do Godot (vão para o Git; não editar) |
 
