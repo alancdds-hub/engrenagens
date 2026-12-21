@@ -3,10 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.7-4 (ligar o desfazer às ações que já existem)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+## Trava (21/12/2026)
+Base: a9d65ac. Arquivos: arquivo novo em scripts/nucleo/ (ligação do histórico), principal.gd (ligações curtas), check e integração novos, MAPA.md, PAINEL.md, FILA.md, docs/historico/1.7-4.md.
 
 ## Onde parou (21/12/2026)
 1.7-3 fechada: `ComandoMudarPropriedade` e junção de edições no `HistoricoComandos` (`fechar_passo`). Nada ligado ao jogo ainda. 25 checks ok.
