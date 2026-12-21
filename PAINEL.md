@@ -3,9 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.2-2 (funções de inércia J)
 ESFORCO: Alto
+BASE: b077739505a4823aed602d15a5edafd908f7a04a
+ARQUIVOS: engrenagens/scripts/sim/inercia.gd, engrenagens/teste/checks/check_inercia.gd, engrenagens/MAPA.md, PAINEL.md, FILA.md, docs/historico/2.2-2.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
