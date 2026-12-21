@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.2-4 (volante encaixa no eixo, J somado)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 7bb59b5 · ARQUIVOS: encaixe (nucleo, principal_*), campos de J, teste/
 
 ## Onde parou (21/12/2026)
 2.2-3 feita: `CamposInercia` (massa e J do volante, só leitura, abaixo das medidas), posto por `principal_inercia.gd` (agora o script da cena). 40 checks e integrações ok.
