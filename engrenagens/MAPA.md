@@ -8,15 +8,16 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 
 | Arquivo | O que é |
 |---|---|
-| `project.godot`, `cenas/principal.tscn` | Configuração e cena mínima |
+| `project.godot`, `cenas/principal.tscn` | Configuração e cena |
 | `scripts/principal.gd` | Monta cena, peças, ferramentas, textos e entrada |
 | `scripts/principal_historico.gd` | Estende `principal.gd`: arrasto, giro, colar e excluir pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Estende o de cima com Salvar, Abrir, Exportar, Importar e aviso |
 | `scripts/principal_autosave.gd` | Estende o de cima com autosave e a pergunta de recuperar |
 | `scripts/principal_adicionar.gd` | Estende o de cima com “Adicionar” (peça no centro da vista) |
-| `scripts/principal_encaixe.gd` | Script da cena: estende o de cima com o encaixe do eixo no mancal |
-| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`: caixa da peça selecionada |
-| `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar e Excluir no painel; avisam por sinal |
+| `scripts/principal_encaixe.gd` | Estende o de cima com o encaixe do eixo no mancal |
+| `scripts/principal_inercia.gd` | Script da cena: estende o de cima com o bloco de massa e J |
+| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades` |
+| `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar, Excluir |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
 | `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar, abaixo do Desfazer |
@@ -25,9 +26,10 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: caixa com unidade, pt-BR e limites |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os passos (0 = sem encaixe) |
-| `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume (derivado) e massa automática ou manual |
-| `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio e comprimento do cilindro selecionado |
-| `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito viscoso e seco do mancal selecionado |
+| `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume, massa |
+| `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio e comprimento |
+| `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa e J do volante, só leitura |
+| `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões para e do SI, formato pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |

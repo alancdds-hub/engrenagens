@@ -3,19 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.2-3 (J e massa no painel)
+ESTADO: LIVRE
+PARTE: 2.2-4 (volante encaixa no eixo, J somado)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-## Trava (21/12/2026)
-Base: 7ae3519. Arquivos: `scripts/ui/campos_inercia.gd`, `scripts/nucleo/unidades.gd`, script da cena, `teste/`, `MAPA.md`.
-
 ## Onde parou (21/12/2026)
-2.2-2 feita: `Inercia` em `scripts/sim/inercia.gd` (disco, eixo, cilindro_oco, disco_de_material; entrada ruim dá NaN). Volante novo de aço: J = 0,18727 kg·m². 39 checks ok; 8 erros plantados pegos.
+2.2-3 feita: `CamposInercia` (massa e J do volante, só leitura, abaixo das medidas), posto por `principal_inercia.gd` (agora o script da cena). 40 checks e integrações ok.
 
 ## Próximo passo exato
-2.2-3: o painel mostra J (kg·m²) e massa do volante em cinza (só leitura). J = `Inercia.disco(massa(), raio)`. Falta formato de kg·m² em `Unidades` (conferir antes). Campo novo em script novo (ex.: `scripts/ui/campos_inercia.gd`), não ampliar `painel_propriedades.gd`; integração nova `integracao_inercia.gd`. `MAPA.md` está em 6,1 KB: encurtar linhas antes de acrescentar.
+2.2-4: volante encaixa no eixo (`preso_a`), mover o eixo leva o preso, J do conjunto = soma. Ver `EncaixeMancal` (mesma ideia para volante no eixo), `LigacaoPecas` (`preso_a`) e `principal_encaixe.gd`. J somado = `Inercia.eixo` + `Inercia.disco`. `MAPA.md` está quase no limite de 6 KB.
 
 ## Avisos que valem sempre
 - Um eixo prende num mancal só, e o furo recebe um eixo. O raio do eixo não é conferido (furo fixo de 25 mm). Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
@@ -26,18 +23,18 @@ Base: 7ae3519. Arquivos: `scripts/ui/campos_inercia.gd`, `scripts/nucleo/unidade
 - Painel: só o corpo rola; sobre ele a roda não dá zoom. `principal.gd` trata o gesto em `_input`. Novidade na entrada: estender em script filho.
 - `principal.gd` e `manipulador.gd` passam de 15 KB: não ampliar.
 - `Manipulador.visible` = “setas OU anel” (`setas_visiveis()`, `anel_visivel()`). Gestos: `em_gesto()`, `terminar_gesto()`.
-- O giro usa `p.rotation.z`; vale enquanto X e Y forem zero.
-- `JSON.get_error_line()` conta a partir de 0. `FormatoProjeto.ler` prova numa `ListaPecas` descartável.
-- Posição e giro gravam com 7 casas (`Peca.arredondar`).
+- `JSON.get_error_line()` conta a partir de 0.
+- O giro usa `p.rotation.z` (X e Y zero). Posição e giro gravam com 7 casas.
 - GDScript: `-0.0` direto vira +0; `Vector3` guarda 32 bits (folga 1e-6); `lista.free()` libera as filhas; arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
-- Checks imprimem “!is_inside_tree” e avisos de vazamento (inofensivo).
+- Checks imprimem “!is_inside_tree” e vazamento (inofensivo).
 - Materiais têm nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, que são recusados.
+- kg·m² é formatado em `campos_inercia.gd` (`Unidades` não tem a grandeza). Em 800×600 o bloco de J só aparece rolando o painel.
 - Visual, não pedido mudar: raio maior enterra o cilindro no piso; caixa de “Comprimento” 9 px mais estreita; texto ainda diz “parte 1.4b” e a ajuda não cita Delete nem Ctrl+C/V/Z/Y; contorno cresce com a distância; falta grade de 10 cm e 1 cm (`arte.md`); anel de perfil não pega clique (de propósito).
 - Renomear não atualiza “Selecionada:” no topo até a câmera mexer. O cilindro de teste ainda nasce na cena.
 - A linha “Adicionar:” cresce para a esquerda a cada botão: conferir integrações (motor, 2.4-1).
 - Adicionar repetido empilha no mesmo ponto. Peça nova não nasce no cubo de escala nem sob o piso (sobe).
 - Sem seleção o painel some (e o Colar junto). Desfazer exclusão não volta a seleção. Colar repetido empilha; perto de 10.000 m falha sem aviso.
-- Abrir substitui sem perguntar; há um só arquivo salvo. Testes trocam `caminho_projeto` e `caminho_autosave` (este antes do `add_child`).
+- Abrir substitui sem perguntar; há um só arquivo salvo. Testes trocam os caminhos (autosave antes do `add_child`).
 - Autosave: com a pergunta aberta o X não fecha (Espaço = Recuperar). No navegador, fechar a aba não avisa.
 - `ConfirmationDialog`: fechar conta como cancelar; para escolha que apaga, `AcceptDialog` + `add_button`.
 - Diálogo do Godot tem textos em inglês. Navegador nunca testado; nada testado com mouse e placa de vídeo de verdade.

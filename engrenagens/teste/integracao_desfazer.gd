@@ -103,7 +103,7 @@ func _rodar() -> void:
 
 
 func _so_leitura(no: Node) -> LineEdit:
-	if no is LineEdit and not (no as LineEdit).editable:
+	if no is LineEdit and not (no as LineEdit).editable and (no as LineEdit).is_visible_in_tree():
 		return no
 	for f in no.get_children():
 		var achado: LineEdit = _so_leitura(f)
