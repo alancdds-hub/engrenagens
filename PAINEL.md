@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). O arquivo morto `PROGRESSO.md` (até 20/12/2026) NÃO é lido nem gravado.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 1.7-2 (comandos de criar e excluir peça)
-BASE: 4c8a9ea
-ARQUIVOS: scripts/nucleo/comando_criar_peca.gd, comando_excluir_peca.gd, teste/checks/check_comandos_peca.gd, MAPA.md
+ESTADO: LIVRE
+PARTE: 1.7-3 (comando de mudar propriedade, juntando edições seguidas)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
-1.7-1 fechada: `Comando` e `HistoricoComandos` (`scripts/nucleo/`), 100 passos, falha ao desfazer descarta o passo, nada entra enquanto um comando roda. Ainda não ligado ao jogo. 23 checks ok.
+1.7-2 fechada: `ComandoCriarPeca` (peça colada ou solta) e `ComandoExcluirPeca` (volta com os mesmos dados, id e lugar na ordem), em `scripts/nucleo/`. Ainda não ligados ao jogo. 24 checks ok.
 
 ## Próximo passo exato
-1.7-2: comandos de criar e excluir em arquivos novos, filhos de `Comando` (regras no topo dele). Recriar com `criar_por_tipo` + `carregar` + `lista.adicionar` (mantém o id); tirar com `lista.remover(id)` + `free()`. Atenção: `AreaTransferencia.colar` já põe a peça na lista. Não ligar ao jogo (1.7-4).
+1.7-3: comando de mudar propriedade em arquivo novo, filho de `Comando` (regras no topo dele): guarda o id da peça (`ListaPecas.por_id`), o campo e o antes/depois como dados, nunca o nó. Juntar edições seguidas do mesmo campo da mesma peça num passo só (ler a linha da 1.7-3 em `docs/roadmap/etapa-01.md`). Check novo; não ligar ao jogo (1.7-4).
 
 ## Avisos que valem sempre
 - Testes: `bash engrenagens/teste/checar.sh` (sem bit de execução). Integrações com janela (fora do `checar.sh`): `testes.md`, item 6b (`integracao_selecao`, `_arrasto`, `_giro`, `_painel`, `_campos`, `_cilindro`, `_excluir`, `_copiar`, `_botoes`; `_campo` só do componente).
@@ -35,3 +33,4 @@ MENSAGEM_PARA_COLAR: prossiga
 - Só o Planejador mexe no `docs/roadmap/` (etapa-01 parado na 1.4b-2).
 - O painel some sem seleção: depois de excluir, o botão Colar some junto (colar segue por Ctrl+V).
 - Colar repetido empilha cópias no mesmo lugar (sempre +10 cm da original; não pedido mudar). Colar com a posição perto de 10.000 m (limite) falha sem aviso na tela.
+- Para a 1.7-4: desfazer excluir cria nó NOVO (a seleção e o destaque não voltam sozinhos; soltar a seleção antes de executar excluir). `ListaPecas.mudou` sai antes de a peça voltar ao lugar na ordem.
