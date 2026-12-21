@@ -3,9 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.7-5 (Ctrl+Z e Ctrl+Y, botões e texto “Desfeito: …”; integração)
 ESFORCO: Alto
+BASE: f930bca179371d6947bc5e35f3689c4bce19d407
+ARQUIVOS: engenharia/scripts/principal_historico.gd, engrenagens/teste/integracao_desfazer.gd (novo), engrenagens/MAPA.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
