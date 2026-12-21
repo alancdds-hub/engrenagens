@@ -3,8 +3,10 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.3-3 (integrador ligado ao relógio e às peças)
+BASE: 74b9670690eb612782b809abd6c3e0e1aab3380d
+ARQUIVOS: scripts/sim/ (integrador, relógio), scripts/nucleo/encaixe_volante.gd, MAPA.md (ainda não gravados)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
