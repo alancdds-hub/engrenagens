@@ -4,6 +4,8 @@ extends "res://scripts/principal_adicionar.gd"
 ## desalinhado do mancal é solto, no mesmo passo de desfazer. Valor digitado não encaixa sozinho.
 ## Parte 2.2-4: o mesmo para o volante no eixo (`EncaixeVolante`). Levar o volante junto com o eixo é do
 ## `ComandoMoverEixo`.
+## Parte 2.4-1: eixo ou volante na saída do motor (`EncaixeMotor`). No eixo, o motor vale mais que o mancal; no
+## volante, um eixo ali vale mais que o motor.
 
 var _partida: Vector3 = Vector3.ZERO # posição da peça no começo do arrasto
 
@@ -35,11 +37,13 @@ func _concluir_arrasto() -> void:
 	if p == null or p.position == _partida:
 		return
 	if p is PecaEixo:
-		EncaixeMancal.encaixar(pecas, p as PecaEixo)
+		if not EncaixeMotor.encaixar(pecas, p):
+			EncaixeMancal.encaixar(pecas, p as PecaEixo)
 		ligacao.registrar("posicao") # junta no passo do arrasto (leva `preso_a` junto)
 		_atualizar_info()
 	elif p is PecaVolante:
-		EncaixeVolante.encaixar(pecas, p as PecaVolante)
+		if EncaixeVolante.eixo_para(pecas, p as PecaVolante) != 0 or not EncaixeMotor.encaixar(pecas, p):
+			EncaixeVolante.encaixar(pecas, p as PecaVolante)
 		ligacao.registrar("posicao")
 		_atualizar_info()
 	_soltar_desalinhados()
@@ -50,6 +54,8 @@ func _ao_editar_medida(_valor: Variant) -> void:
 
 
 func _soltar_desalinhados() -> void:
+	for peca in EncaixeMotor.desalinhados(pecas):
+		ligacao.historico.anexar(ComandoLigarPeca.new(pecas, peca, 0))
 	for eixo in EncaixeMancal.desalinhados(pecas):
 		ligacao.historico.anexar(ComandoLigarPeca.new(pecas, eixo, 0))
 	for volante in EncaixeVolante.desalinhados(pecas):

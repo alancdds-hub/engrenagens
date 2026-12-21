@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes: `docs/roadmap/etapa-02.md` (ler só a linha da parte).
 
-2.4-1 | Alto | peça motor
 2.4-2 | Alto | curva torque × rpm
 2.4-3 | Alto | motor acelera o volante
 2.5-1 | Máximo | carga de torque constante

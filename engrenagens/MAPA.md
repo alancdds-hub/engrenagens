@@ -2,7 +2,7 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
-Hoje: editor 3D de peças; o giro do eixo simula (sem motor ainda).
+Hoje: editor 3D de peças; o eixo simula; o motor ainda não gira.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto (não editar).
 
@@ -14,7 +14,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar, Importar |
 | `scripts/principal_autosave.gd` | Idem: autosave e recuperar |
 | `scripts/principal_adicionar.gd` | Idem: “Adicionar” |
-| `scripts/principal_encaixe.gd` | Idem: encaixes (mancal e volante) |
+| `scripts/principal_encaixe.gd` | Idem: encaixes |
 | `scripts/principal_inercia.gd` | Idem: massa e J |
 | `scripts/principal_simulacao.gd` | Script da cena. Idem: liga o giro (`SimRotacao`) |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades` |
@@ -32,7 +32,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
-| `scripts/nucleo/materiais.gd` | `Materiais`: catálogo de 12 materiais (densidade, atrito, cor, brilho) |
+| `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (+10 cm em X) |
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
@@ -45,6 +45,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/comando_ligar_peca.gd` | `ComandoLigarPeca`: prender ou soltar, com desfazer |
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
+| `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
 | `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: integrador por eixo no relógio; gira eixo e volantes presos |
 | `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: o eixo leva os volantes |
 | `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: vários comandos num passo (`HistoricoComandos.anexar`) |
@@ -54,10 +55,11 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, deslocar, zoom, F, vistas 1, 3, 7 |
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base (id, material, massa, `dados`, `carregar`, destaque) |
-| `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro com eixo em Z, raio, comprimento, contorno de destaque |
-| `scripts/pecas/peca_eixo.gd` | `PecaEixo`: eixo (cilindro fino), tipo “eixo” |
-| `scripts/pecas/peca_mancal.gd` | `PecaMancal`: bloco com furo de 25 mm em Z, tipo “mancal” |
-| `scripts/pecas/peca_volante.gd` | `PecaVolante`: disco com risco vermelho, tipo “volante” |
+| `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro em Z |
+| `scripts/pecas/peca_eixo.gd` | `PecaEixo`: tipo “eixo” |
+| `scripts/pecas/peca_mancal.gd` | `PecaMancal`: tipo “mancal” |
+| `scripts/pecas/peca_volante.gd` | `PecaVolante`: tipo “volante” |
+| `scripts/pecas/peca_motor.gd` | `PecaMotor`: tipo “motor” |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids únicos, adicionar, remover, `criar_por_tipo`, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
