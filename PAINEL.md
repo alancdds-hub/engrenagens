@@ -3,9 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.1-5 (atrito de mancal como dado)
 ESFORCO: Alto
+BASE: 60b5025
+ARQUIVOS: engrenagens/scripts/pecas/peca_mancal.gd, teste novo da 2.1-5, PAINEL.md, FILA.md, docs/historico/2.1-5.md
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
