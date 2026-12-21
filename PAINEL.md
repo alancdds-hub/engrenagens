@@ -3,16 +3,18 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.1-4 (mancal e encaixe do eixo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 0f3c627
+ARQUIVOS: scripts/pecas/peca_mancal.gd, lista_pecas.gd, botoes_adicionar.gd, script filho de principal_adicionar.gd, check e integração novos
 
 ## Onde parou (21/12/2026)
-2.1-3 feita: `Peca.preso_a` (0 = solta), `LigacaoPecas` (recusa ciclo), `ComandoLigarPeca`. Excluir solta as presas e desfazer religa; copiar não leva. Sem tela. 35 checks e integrações ok.
+2.1-3 feita: `Peca.preso_a`, `LigacaoPecas`, `ComandoLigarPeca`. 2.1-4 em andamento.
 
 ## Próximo passo exato
-2.1-4 (com tela): `scripts/pecas/peca_mancal.gd` (entra em `ListaPecas.criar_por_tipo`, `tipos` e `BotoesAdicionar.OPCOES`). Script filho de `principal_adicionar.gd`: depois do `super(evento)` que solta o arrasto, alinhar, `LigacaoPecas.ligar` e `ligacao.registrar("posicao")` de novo (junta num desfazer só; ver `_mover_e_prender` no check). Afastar solta. Integração nova.
+2.1-4 (com tela): `peca_mancal.gd` (entra em `ListaPecas.criar_por_tipo`, `tipos` e `BotoesAdicionar.OPCOES`). Script filho de `principal_adicionar.gd`: depois do `super(evento)` que solta o arrasto, alinhar, `LigacaoPecas.ligar` e `ligacao.registrar("posicao")` de novo (um desfazer só; ver `_mover_e_prender` no check). Afastar solta. Integração nova.
 
 ## Avisos que valem sempre
 - `preso_a` guarda uma peça só: um eixo não prende em dois mancais (decidir na 2.1-4 se precisa). Mudar ligação não emite `lista.mudou`.
