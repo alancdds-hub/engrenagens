@@ -3,13 +3,15 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.4-1 (peça motor)
+BASE: 5342515fa59efe9601ea6f357692be35691f4218
+ARQUIVOS: peca_motor.gd, encaixe (eixo/volante na saída), lista_pecas, formato_projeto, botoes_adicionar, check novo, MAPA.md (ainda não gravados)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (21/12/2026)
-2.3-4 feita: `check_estabilidade_rotacional.gd` (45 checks ok): J 1e-12 a 1.000, b 0 a 1e6, dt 1/60 e 1/240; a energia nunca sobe sozinha. Integrador intacto.
+2.3-4 feita (estabilidade; integrador intacto).
 
 ## Próximo passo exato
 2.4-1 (Alto): `PecaMotor` (`peca_motor.gd`, tipo “motor”, modelo `PecaMancal`), rpm alvo e torque máximo; registrar em `ListaPecas.criar_por_tipo`, `FormatoProjeto`, `BotoesAdicionar`; eixo ou volante prende na saída (modelo `EncaixeMancal`). Check novo; linha no `MAPA.md`.
