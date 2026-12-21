@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 1.8-3 (exportar e importar arquivo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 1b95796 (21/12/2026). Arquivos: `principal_projeto.gd`, script(s) novo(s) em `scripts/ui/`, check e integração novos, `MAPA.md`.
 
 ## Onde parou (21/12/2026)
 1.8-2 fechada: botões Salvar e Abrir, `user://projeto.json`. Cena usa `principal_projeto.gd`. 29 checks e integrações ok.
