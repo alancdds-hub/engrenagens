@@ -17,6 +17,7 @@ extends Node3D
 ## Parte 1.5-1: o painel de propriedades (`PainelPropriedades`) fica na coluna da direita, abaixo do relógio; aparece com
 ## a peça selecionada e segura o clique do mouse (clicar nele não desmarca a peça).
 ## Parte 1.6-1: Delete exclui a peça selecionada (`excluir_selecionada`); com o foco num campo de texto, não.
+## Parte 1.6-2: Ctrl+C copia a selecionada e Ctrl+V cola uma nova ao lado (`AreaTransferencia`); idem: não no campo de texto.
 
 const COR_FUNDO: Color = Color(0.82, 0.85, 0.89)
 const COR_TEXTO: Color = Color(0.10, 0.12, 0.16)
@@ -38,6 +39,8 @@ var selecao: Selecao
 var manipulador: Manipulador
 ## Painel de propriedades da peça selecionada (parte 1.5-1; público para os testes de integração).
 var painel_propriedades: PainelPropriedades
+## Cópia guardada pelo Ctrl+C (parte 1.6-2; público para os testes de integração).
+var area_transferencia: AreaTransferencia = AreaTransferencia.new()
 
 ## Peça que está com o contorno ligado agora (pode já ter sido liberada: conferir com `is_instance_valid`).
 var _destacada: Peca = null
@@ -113,7 +116,11 @@ func _unhandled_input(evento: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 	elif evento is InputEventKey:
 		var tecla := evento as InputEventKey
-		if tecla.pressed and not tecla.echo and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
+		if tecla.pressed and not tecla.echo and tecla.is_command_or_control_pressed() and not (tecla.alt_pressed or tecla.shift_pressed):
+			if (tecla.keycode == KEY_C or tecla.keycode == KEY_V) and not get_viewport().gui_get_focus_owner() is LineEdit:
+				_copiar_ou_colar(tecla.keycode == KEY_C) # Ctrl+C e Ctrl+V (1.6-2); no campo de texto, o texto cuida
+				get_viewport().set_input_as_handled()
+		elif tecla.pressed and not tecla.echo and not (tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed):
 			match tecla.keycode:
 				KEY_SPACE:
 					relogio.alternar()
@@ -139,6 +146,17 @@ func excluir_selecionada() -> void:
 		return
 	manipulador.terminar_gesto()
 	pecas.remover(p.id).free()
+
+
+## Ctrl+C guarda a selecionada; Ctrl+V cola uma peça nova ao lado e a seleciona (parte 1.6-2). Um arrasto ou giro
+## em andamento termina sozinho: o `Manipulador` acompanha a troca de seleção.
+func _copiar_ou_colar(copiar: bool) -> void:
+	if copiar:
+		area_transferencia.copiar(selecao.peca())
+		return
+	var nova: Peca = area_transferencia.colar(pecas)
+	if nova != null:
+		selecao.selecionar(nova)
 
 
 func _montar_ambiente() -> void:

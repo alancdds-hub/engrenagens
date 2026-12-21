@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes de cada parte: `docs/roadmap/etapa-01.md` (ler só a linha da parte).
 
-1.6-2 | Alto | copiar e colar (Ctrl+C e Ctrl+V)
 1.6-3 | Alto | botões Copiar, Colar e Excluir no painel; integração
 1.7-1 | Máximo | estrutura de comandos (`Comando`, pilhas, limite de 100) e o check
 1.7-2 | Alto | comandos de criar e excluir peça
