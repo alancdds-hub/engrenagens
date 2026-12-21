@@ -2,7 +2,8 @@ class_name Peca
 extends Node3D
 ## Peça base (parte 1.1): tudo o que toda peça tem em comum.
 ## id (inteiro único na lista, dado por `ListaPecas`), tipo (nome em texto, nunca índice), nome,
-## transformação (posição em m e rotação em rad, SI), material e massa (1.2) e dados salváveis (`dados`, `validar`, `carregar`).
+## transformação (posição em m e rotação em rad, SI), material e massa (1.2), ligação (2.1-3) e dados salváveis
+## (`dados`, `validar`, `carregar`).
 ## Peça nova (cilindro, engrenagem...) herda desta, define `tipo` no `_init` e sobrescreve
 ## `dados`, `validar` e `_aplicar` chamando `super` primeiro. Unidades da tela ficam fora daqui.
 
@@ -29,6 +30,9 @@ var massa_automatica: bool = true
 var massa_manual: float = 1.0
 ## true: a peça mostra o contorno de destaque (1.3b). Não é salvo. Mudar só por `definir_destacada`.
 var destacada: bool = false
+## id da peça em que esta está presa (2.1-3); 0 = solta. Mudar por `LigacaoPecas.ligar`, que recusa destino
+## inexistente e ciclo.
+var preso_a: int = 0
 
 
 ## Volume em m³. A peça filha sobrescreve; a base não tem forma (0).
@@ -141,6 +145,7 @@ func dados() -> Dictionary:
 		"material": material,
 		"massa_automatica": massa_automatica,
 		"massa_manual": massa_manual,
+		"preso_a": preso_a,
 	}
 
 
@@ -167,6 +172,13 @@ func validar(d: Dictionary) -> String:
 		return "massa_automatica deve ser verdadeiro ou falso"
 	if not e_numero(d["massa_manual"]) or float(d["massa_manual"]) < MASSA_MIN or float(d["massa_manual"]) > MASSA_MAX:
 		return "massa manual fora de 0,1 g a 1.000 t"
+	# `preso_a` é opcional: projeto salvo antes da 2.1-3 não tem o campo (= solta).
+	var alvo: Variant = d.get("preso_a", 0)
+	if not e_inteiro(alvo) or int(alvo) < 0:
+		return "preso_a inválido"
+	# Numa lista dá para conferir destino e ciclo; solta (arquivo sendo lido), quem confere é `ListaPecas.carregar`.
+	if get_parent() is ListaPecas:
+		return LigacaoPecas.problema(get_parent() as ListaPecas, id, int(alvo))
 	return ""
 
 
@@ -189,6 +201,7 @@ func _aplicar(d: Dictionary) -> void:
 	material = String(d["material"])
 	massa_automatica = bool(d["massa_automatica"])
 	massa_manual = float(d["massa_manual"])
+	preso_a = int(d.get("preso_a", 0))
 	if get_parent() == null:
 		name = "peca_%d" % id
 

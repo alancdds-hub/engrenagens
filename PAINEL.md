@@ -3,20 +3,19 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.1-3 (ligação entre peças, preso_a)
-ESFORCO: Máximo
+ESTADO: LIVRE
+PARTE: 2.1-4 (mancal e encaixe do eixo)
+ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: c7ece005995391363b274682d4df006cf5848e01
-ARQUIVOS: scripts/pecas/peca.gd, scripts/pecas/lista_pecas.gd, scripts/nucleo/ligacao_pecas.gd, scripts/nucleo/comando_ligar_peca.gd, scripts/nucleo/comando_excluir_peca.gd, scripts/nucleo/area_transferencia.gd, teste/checks/check_ligacao_pecas.gd, MAPA.md
 
 ## Onde parou (21/12/2026)
-2.1-2 feita: botão “Adicionar: Eixo” na coluna da direita (`principal_adicionar.gd` é o script da cena). Cria no alvo da câmera, selecionado, com desfazer. 34 checks ok. Trava da 2.1-3 assumida de uma conversa que parou sem gravar código.
+2.1-3 feita: `Peca.preso_a` (0 = solta), `LigacaoPecas` (recusa ciclo), `ComandoLigarPeca`. Excluir solta as presas e desfazer religa; copiar não leva. Sem tela. 35 checks e integrações ok.
 
 ## Próximo passo exato
-2.1-3 (sem tela): `scripts/nucleo/ligacao_pecas.gd` + check. `preso_a` (id) em `Peca`: salvar/abrir, desfazer, excluir solta as presas, copiar não leva a ligação, recusa ciclo. `peca.gd` é a base: ver `validar`, `carregar` e `ListaPecas.carregar` (projeto antigo sem o campo tem que abrir).
+2.1-4 (com tela): `scripts/pecas/peca_mancal.gd` (entra em `ListaPecas.criar_por_tipo`, `tipos` e `BotoesAdicionar.OPCOES`). Script filho de `principal_adicionar.gd`: depois do `super(evento)` que solta o arrasto, alinhar, `LigacaoPecas.ligar` e `ligacao.registrar("posicao")` de novo (junta num desfazer só; ver `_mover_e_prender` no check). Afastar solta. Integração nova.
 
 ## Avisos que valem sempre
+- `preso_a` guarda uma peça só: um eixo não prende em dois mancais (decidir na 2.1-4 se precisa). Mudar ligação não emite `lista.mudou`.
 - Testes: `bash engrenagens/teste/checar.sh`. Integrações com janela (`teste/integracao_*.gd`) ficam fora dele: `testes.md`, item 6b. Se sobrar `user://autosave.json`, a pergunta trava as antigas: apagar.
 - O painel cobre a direita da tela em 800×600: nas integrações, peça à esquerda do centro.
 - Controle novo à esquerda ou no alto cobre o anel ou a peça (quebra `_giro` e `_selecao`): pôr na coluna da direita.

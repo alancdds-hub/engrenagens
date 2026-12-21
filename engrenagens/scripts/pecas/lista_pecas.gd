@@ -4,6 +4,7 @@ extends Node3D
 ## Dá o id de cada peça (1, 2, 3...; um id nunca é reaproveitado), acha peça por id e cria peça
 ## pelo nome do tipo (`criar_por_tipo`, nunca por índice). `dados`/`carregar` salvam e leem a lista inteira:
 ## `carregar` confere tudo antes de trocar e, se algo estiver errado, deixa a lista como estava.
+## Ligações (2.1-3): `Peca.preso_a` de toda peça da lista é 0 ou o id de outra peça dela, sem ciclo.
 
 ## Emitido quando entra ou sai peça, ou a lista é trocada por `carregar`.
 signal mudou
@@ -29,18 +30,24 @@ static func tipos() -> PackedStringArray:
 
 ## Põe a peça na lista e na cena. Peça com id 0 recebe o próximo id; peça com id (vinda de arquivo)
 ## mantém o dela. Devolve false (sem mudar nada) se a peça for nula, já estiver em outro nó ou o id já existir.
+## Peça que chega presa a um id que não está na lista entra solta.
 func adicionar(peca: Peca) -> bool:
 	if not _inserir(peca):
 		return false
+	if LigacaoPecas.problema(self, peca.id, peca.preso_a) != "":
+		peca.preso_a = 0
 	mudou.emit()
 	return true
 
 
 ## Tira a peça da lista e da cena e a devolve (quem chamou decide se libera com `free`); null se não existe.
+## As peças presas nela ficam soltas.
 func remover(id: int) -> Peca:
 	if not _por_id.has(id):
 		return null
 	var peca: Peca = _por_id[id]
+	for presa in LigacaoPecas.presas_em(self, id):
+		por_id(presa).preso_a = 0
 	_por_id.erase(id)
 	remove_child(peca)
 	mudou.emit()
@@ -76,8 +83,8 @@ func dados() -> Dictionary:
 	return {"proximo_id": _proximo_id, "pecas": itens}
 
 
-## Confere TUDO antes de trocar. Com qualquer erro (tipo desconhecido, dado inválido, id repetido) devolve a frase
-## do problema e a lista fica como estava. Devolve "" se deu certo.
+## Confere TUDO antes de trocar. Com qualquer erro (tipo desconhecido, dado inválido, id repetido, ligação a id que
+## não existe ou em ciclo) devolve a frase do problema e a lista fica como estava. Devolve "" se deu certo.
 func carregar(d: Dictionary) -> String:
 	if not d.has("proximo_id") or not Peca.e_inteiro(d["proximo_id"]) or int(d["proximo_id"]) < 1:
 		return "proximo_id inválido"
@@ -110,6 +117,16 @@ func carregar(d: Dictionary) -> String:
 		ids[peca.id] = true
 		maior_id = maxi(maior_id, peca.id)
 		novas.append(peca)
+
+	# As ligações só dá para conferir com todas as peças lidas (a presa pode vir antes do destino).
+	var presos: Dictionary = {}
+	for p in novas:
+		presos[p.id] = p.preso_a
+	var erro_ligacao: String = LigacaoPecas.conferir(presos)
+	if erro_ligacao != "":
+		for p in novas:
+			p.free()
+		return erro_ligacao
 
 	# Tudo certo: troca.
 	for velha in todas():

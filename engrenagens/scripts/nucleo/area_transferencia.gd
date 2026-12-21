@@ -3,6 +3,7 @@ extends RefCounted
 ## Copiar e colar peças (parte 1.6-2). Guarda uma cópia dos dados da peça (`Peca.dados()`), não a peça: se a original
 ## mudar ou for excluída depois, o colar continua valendo. Colar cria uma peça nova (id novo, nome com “(cópia)”),
 ## 10 cm ao lado (+X) da posição copiada, e a põe na lista. Sem Node: serve para o check sem janela.
+## A ligação não vai junto (2.1-3): a cópia nasce solta, sem nada preso nela.
 
 const SUFIXO_COPIA: String = " (cópia)"
 ## Deslocamento do colar em relação à peça copiada, em m (10 cm).
@@ -21,6 +22,7 @@ func copiar(peca: Peca) -> bool:
 	if peca == null or not is_instance_valid(peca):
 		return false
 	_dados = peca.dados().duplicate(true)
+	_dados["preso_a"] = 0
 	return true
 
 
