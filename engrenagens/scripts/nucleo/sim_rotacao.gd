@@ -67,6 +67,18 @@ func torques(peca: Peca) -> Dictionary:
 	return _torques.get(peca.id, {})
 
 
+## ω da peça em rad/s, para os medidores; só lê (não cria estado). Volante preso num eixo gira com o eixo.
+## NaN = a peça não tem giro (mancal, motor, volante solto, peça nula).
+func omega(peca: Peca) -> float:
+	if peca is PecaVolante and lista.por_id(peca.preso_a) is PecaEixo:
+		peca = lista.por_id(peca.preso_a)
+	if peca == null or not _gira(peca):
+		return NAN
+	if _donos.get(peca.id) != peca:
+		return 0.0
+	return (_integradores[peca.id] as IntegradorRotacional).omega
+
+
 func _subpasso(dt: float) -> void:
 	for p in lista.todas():
 		if not _gira(p):

@@ -2,12 +2,14 @@ extends "res://scripts/principal_inercia.gd"
 ## Parte 2.3-3: é o script da cena principal. Liga o giro da simulação (`SimRotacao`) ao relógio e às peças.
 ## Parte 2.4-3: põe no painel, logo abaixo do nome, a caixa “Motor ligado”, com desfazer.
 ## Parte 2.6-2: setas de torque (`SetasTorque`).
+## Parte 2.7-1: tacômetro no painel, logo abaixo do nome.
 ## Parte 2.5-3: depois da massa e do J, os campos de carga e o freio (`CamposCarga`).
 
 var simulacao: SimRotacao
 var campos_motor: CamposMotor
 var campos_carga: CamposCarga
 var setas: SetasTorque
+var tacometro: Tacometro
 
 
 func _montar_pecas() -> void:
@@ -20,6 +22,9 @@ func _montar_pecas() -> void:
 	corpo.add_child(campos_motor)
 	corpo.move_child(campos_motor, 1)
 	campos_motor.mudou.connect(_ao_mudar_motor)
+	tacometro = Tacometro.new(selecao, simulacao)
+	corpo.add_child(tacometro)
+	corpo.move_child(tacometro, 1)
 	campos_carga = CamposCarga.new(selecao)
 	corpo.add_child(campos_carga)
 	corpo.move_child(campos_carga, campos_inercia.get_index() + 1)

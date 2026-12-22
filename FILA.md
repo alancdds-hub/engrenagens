@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes: `docs/roadmap/etapa-02.md` (ler só a linha da parte).
 
-2.7-1 | Alto | tacômetro
 2.7-2 | Alto | torquímetro e potência
 2.7-3 | Alto | gráfico no tempo
 2.7-4 | Alto | escolher peça medida; fotos

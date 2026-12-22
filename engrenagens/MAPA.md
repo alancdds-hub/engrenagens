@@ -1,22 +1,22 @@
 # Engrenagens: mapa do projeto
 
-Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5.
+Godot 4.8-stable (não .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
-Hoje: editor 3D de peças; o motor gira o eixo ou o volante.
+Hoje: editor 3D; o motor gira eixo ou volante.
 
-Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto (não editar).
+Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (não editar).
 
 | Arquivo | O que é |
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração e cena |
-| `scripts/principal.gd` | Monta cena, peças, ferramentas, textos e entrada |
+| `scripts/principal.gd` | Cena, peças, ferramentas, textos e entrada |
 | `scripts/principal_historico.gd` | Estende `principal.gd`: edições pelo histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar, Importar |
 | `scripts/principal_autosave.gd` | Idem: autosave e recuperar |
 | `scripts/principal_adicionar.gd` | Idem: “Adicionar” |
 | `scripts/principal_encaixe.gd` | Idem: encaixes |
 | `scripts/principal_inercia.gd` | Idem: massa e J |
-| `scripts/principal_simulacao.gd` | Script da cena. Idem: liga o giro (`SimRotacao`) |
+| `scripts/principal_simulacao.gd` | Script da cena. Idem: giro e medidores |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades` |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar, Excluir |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer |
@@ -33,6 +33,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/campos_carga.gd` | `CamposCarga`: carga e freio |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
+| `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
