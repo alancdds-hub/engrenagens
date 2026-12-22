@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.7-3 (gráfico no tempo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 103d894. ARQUIVOS: scripts/ui/grafico_tempo.gd (novo), principal_simulacao.gd, teste/, MAPA.md
 
 ## Onde parou (22/12/2026)
 2.7-2 feita: N·m, W e cv (Motor e Cargas) sob o tacômetro.
