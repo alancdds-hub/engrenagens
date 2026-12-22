@@ -7,7 +7,7 @@ ESTADO: TRAVA
 PARTE: 2.7-1 (tacômetro)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 7d77695
+BASE: f30ee98
 ARQUIVOS: scripts/sim, scripts/ui e scripts/principal_* novos; teste/ novos; MAPA.md
 
 ## Onde parou (21/12/2026)
