@@ -25,6 +25,7 @@ var relogio: RelogioSim
 var _integradores: Dictionary = {} # id da peça -> IntegradorRotacional
 var _donos: Dictionary = {} # id da peça -> a `Peca` a que o estado pertence
 var _avancos: Dictionary = {} # id da peça -> Δθ (rad) do último sub-passo, para o desenho
+var _torques: Dictionary = {} # id da peça -> o que agiu no último sub-passo (`TorquesGiro.separar`), para as setas
 
 
 func _init(lista_: ListaPecas, relogio_: RelogioSim) -> void:
@@ -40,6 +41,7 @@ func integrador(peca: Peca) -> IntegradorRotacional:
 		_integradores[peca.id] = IntegradorRotacional.new()
 		_donos[peca.id] = peca
 		_avancos.erase(peca.id)
+		_torques.erase(peca.id)
 	return _integradores[peca.id]
 
 
@@ -52,8 +54,17 @@ func zerar() -> void:
 	_integradores.clear()
 	_donos.clear()
 	_avancos.clear()
+	_torques.clear()
 	for p in lista.todas():
 		p.definir_angulo_sim(0.0)
+
+
+## Torques que agiram na peça no último sub-passo, em N·m ({"motor", "carga", "freio", "atrito"}); vazio se ela
+## não foi integrada (parada e sem torque, sem giro próprio ou ainda sem simular).
+func torques(peca: Peca) -> Dictionary:
+	if _donos.get(peca.id) != peca or not _gira(peca):
+		return {}
+	return _torques.get(peca.id, {})
 
 
 func _subpasso(dt: float) -> void:
@@ -77,10 +88,15 @@ func _subpasso(dt: float) -> void:
 			var carga: float = c.carga
 			var carga_k: float = c.carga_k
 			c.torque = externo + empurrao
+			var freio: float = 0.0 # N·m, só para separar as setas
 			for girada: PecaGiratoria in _conjunto(p):
 				c.carga += girada.torque_de_carga()
 				c.carga_k += girada.carga_k
+				freio += girada.freio * PecaGiratoria.FREIO_MAX
+			var omega_antes: float = c.omega
 			c.passo(dt)
+			_torques[p.id] = TorquesGiro.separar(c.j, omega_antes, c.omega, dt, externo, empurrao, b_motor,
+					c.b - b_motor, c.carga - freio, freio, c.carga_k)
 			c.torque = externo
 			c.carga = carga
 			c.carga_k = carga_k
@@ -88,7 +104,10 @@ func _subpasso(dt: float) -> void:
 			if not relogio.verificar(c.omega, "ω do %s “%s”" % [qual, p.nome]) or not relogio.verificar(c.angulo, "ângulo do %s “%s”" % [qual, p.nome]):
 				_integradores.erase(p.id) # estado inválido: some, e a peça recomeça do repouso
 				_donos.erase(p.id)
+				_torques.erase(p.id)
 				return
+		else:
+			_torques.erase(p.id)
 		_avancos[p.id] = c.angulo - antes
 		_desenhar(p, c.angulo)
 	_limpar()
@@ -134,6 +153,7 @@ func _limpar() -> void:
 			_integradores.erase(id)
 			_donos.erase(id)
 			_avancos.erase(id)
+			_torques.erase(id)
 	for p in lista.todas():
 		if p is PecaVolante:
 			var dono: Peca = lista.por_id(p.preso_a)

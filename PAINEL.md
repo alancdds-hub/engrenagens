@@ -3,23 +3,25 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.6-2 (setas 3D de torque)
+ESTADO: LIVRE
+PARTE: 2.7-1 (tacômetro)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-## Trava (21/12/2026)
-Base `d381c28`. Arquivos: `sim_rotacao.gd`, `principal_simulacao.gd`, arquivo novo das setas e checks.
+## Onde parou (21/12/2026)
+2.6-2 feita: setas 3D de torque na ponta +Z (verde motor, laranja carga, roxo freio, ciano atrito).
 
 ## Próximo passo exato
-2.6-2 (Alto): setas 3D de torque. Torques em `SimRotacao._subpasso` (motor, carga, freio, atrito), que hoje não os guarda. Ler a linha em `docs/roadmap/etapa-02.md`.
+2.7-1 (Alto): tacômetro. Ler a linha em `docs/roadmap/etapa-02.md`. `SimRotacao.integrador(peca)` cria estado: para só ler, fazer como `torques(peca)`.
 
 ## Avisos que valem sempre
+- Setas: 10 N·m = 270° e satura acima (valor adotado); sem legenda na tela.
+- Setas mostram o último sub-passo (pausado não atualiza); perto da rpm alvo, sem carga, a do motor some.
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
 - Motor: rpm e torque sem campo no painel (roadmap não pede): perguntar ao usuário.
 - A 1.750 rpm o giro engana a 1× (quase meia volta por quadro); 0,1× ajuda.
-- O desenho do giro atualiza a 60 Hz (quadro de física); tela mais rápida repete o quadro.
+- Giro desenhado a 60 Hz; tela mais rápida repete o quadro.
 - Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2.
 - Freio a 100% = 10 N·m (`FREIO_MAX`, valor adotado; o usuário pode mudar). Carga por rpm é digitada como torque a 1.000 rpm.
 - Cargas e freios do eixo e dos volantes presos se somam; o cilindro de teste não tem.
@@ -44,4 +46,4 @@ Base `d381c28`. Arquivos: `sim_rotacao.gd`, `principal_simulacao.gd`, arquivo no
 - Abrir substitui sem perguntar; um só arquivo salvo.
 - Autosave: com a pergunta aberta o X não fecha. No navegador, fechar a aba não avisa.
 - `ConfirmationDialog`: fechar = cancelar; escolha que apaga: `AcceptDialog` + `add_button`.
-- Diálogo do Godot em inglês. Navegador, mouse e placa de vídeo reais nunca testados.
+- Diálogo em inglês. Navegador, mouse e placa de vídeo reais nunca testados.
