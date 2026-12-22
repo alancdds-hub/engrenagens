@@ -3,7 +3,6 @@
 Ordem fixa. Fazer sempre a 1ª linha. Ao fechar uma parte: apagar a linha (e gravar 5 linhas em `docs/historico/<parte>.md`). Máximo 3 KB.
 Formato: parte | esforço | o que é. Detalhes: `docs/roadmap/etapa-02.md` (ler só a linha da parte).
 
-2.5-2 | Alto | carga proporcional à rpm
 2.5-3 | Alto | freio e campos no painel
 2.6-1 | Alto | giro com interpolação
 2.6-2 | Alto | setas 3D de torque
