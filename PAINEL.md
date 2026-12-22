@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.5-3 (freio e campos no painel)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 15ee36900ee1ff95c493207ffa70a40a9729e67a
+ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/ui/ (campos de carga e freio, novo), peça que gira, teste/
 
 ## Onde parou (21/12/2026)
 2.5-2 feita: `IntegradorRotacional.carga_k` (N·m·s/rad, ≥ 0) freia com k·ω. Junto com `carga` (constante, N·m), ainda sem campo na tela.
