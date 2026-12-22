@@ -3,25 +3,24 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.5-1 (carga de torque constante)
-ESFORCO: Máximo
+ESTADO: LIVRE
+PARTE: 2.5-2 (carga proporcional à rpm)
+ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 6456d2650607d5ec1d5e09b394179f80113282e7
-ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/sim/integrador_rotacional.gd, teste/ (checks novos)
 
 ## Onde parou (21/12/2026)
-2.4-3 feita: o motor gira o eixo ou o volante da saída até a rpm alvo; caixa “Motor ligado” no painel (nasce ligado).
+2.5-1 feita: `IntegradorRotacional.carga` (N·m, ≥ 0) freia contra o giro, para em ω = 0 exato e segura até o torque passar dela. Sem campo na tela ainda.
 
 ## Próximo passo exato
-2.5-1 (Máximo, bateria completa): carga de torque constante contra o giro, em `SimRotacao`. Em ω = 0 fica parada, sem tremer nem inverter: a carga só tira |ω| até zero (como atrito seco), não é um `torque` fixo com sinal. Campos no painel são da 2.5-3.
+2.5-2 (Alto): carga proporcional à rpm (τ = k·ω): somar k em `b` só durante o passo. `SimRotacao` reescreve `b` a cada passo, então k precisa de campo próprio. Conta: com motor, ω final = τmáx/(τmáx/ω₀ + k). Campos são da 2.5-3.
 
 ## Avisos que valem sempre
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
 - Motor: rpm e torque sem campo no painel (roadmap não pede): perguntar ao usuário.
 - A 1.750 rpm o giro na tela engana (quase meia volta por quadro); 0,1× ajuda. Interpolação é a 2.6-1.
-- Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2. Carga proporcional à rpm (2.5-2): usar `b`.
+- Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2.
+- `carga` vive só no estado da simulação (`zerar()`, troca da peça ou NaN apagam): na 2.5-3, guardar na peça; o freio soma nela.
 - `zerar()` não tem botão. O giro simulado não aparece em `rotation` nem em “Giro Z”.
 - Um eixo prende num mancal só; raio do eixo não é conferido. Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
 - Volante só encaixa arrastando o volante; sobreposição não é conferida. Colar eixo não copia volantes.

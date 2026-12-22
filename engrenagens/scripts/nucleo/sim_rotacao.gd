@@ -5,12 +5,14 @@ extends RefCounted
 ##   J = `EncaixeVolante.j_conjunto` (eixo + volantes presos) ou o J do disco (volante no motor);
 ##   b = atrito viscoso do mancal em que o eixo está preso (sem mancal, 0);
 ##   τ = `integrador.torque` (torque externo; ninguém o preenche no jogo ainda);
+##   τc = `integrador.carga` (carga constante contra o giro, 2.5-1; sem campo no jogo até a 2.5-3);
 ##   motor ligado na peça: τ_motor = τmáx − (τmáx/ω₀)·ω (`CurvaMotor`): τmáx soma em τ e τmáx/ω₀ soma em b, só
 ##   durante o passo (assim entra com o ω novo, implícito e estável). O sentido é o do Z do motor;
 ##   passo; confere ω e θ contra NaN com `RelogioSim.verificar` (pausa e avisa); gira a peça (e os volantes do eixo)
 ##   em θ mod 2π. Motor desligado não empurra nem freia: a peça segue girando.
 ## O ângulo é só desenho (`Peca.definir_angulo_sim`): não entra no arquivo, no desfazer nem no autosave.
-## Peça parada e sem torque não é integrada. Peça trocada ou tirada da lista perde o estado (ω, θ).
+## Peça parada e sem torque não é integrada (a carga sozinha não a tira do repouso). Peça trocada ou tirada
+## da lista perde o estado (ω, θ).
 ## Quem cria guarda a instância (o sinal do relógio não a mantém viva).
 
 var lista: ListaPecas
