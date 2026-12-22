@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.1-3 (malha 3D por extrusão)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 8f812e4
+ARQUIVOS: malha_engrenagem.gd e check (novos), MAPA.md
 
 ## Onde parou (22/12/2026)
 3.1-2 feita: `sim/perfil_engrenagem.gd` e check (nada muda na tela).
@@ -25,7 +27,7 @@ MENSAGEM_PARA_COLAR: prossiga
 - A 1.750 rpm o giro engana a 1× (quase meia volta por quadro); 0,1× ajuda.
 - Giro desenhado a 60 Hz; tela mais rápida repete o quadro.
 - Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2.
-- Freio a 100% = 10 N·m (`FREIO_MAX`, valor adotado; o usuário pode mudar). Carga por rpm é digitada como torque a 1.000 rpm.
+- Freio a 100% = 10 N·m (`FREIO_MAX`, valor adotado). Carga por rpm é digitada como torque a 1.000 rpm.
 - Cargas e freios do eixo e dos volantes presos se somam; o cilindro de teste não tem.
 - `zerar()` não tem botão. O giro simulado não aparece em `rotation` nem em “Giro Z”.
 - Um eixo prende num mancal só; raio do eixo não é conferido. Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
