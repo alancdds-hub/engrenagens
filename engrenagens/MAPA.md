@@ -10,7 +10,7 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração e cena |
 | `scripts/principal.gd` | Cena, peças, ferramentas, textos e entrada |
-| `scripts/principal_historico.gd` | Estende `principal.gd`: edições pelo histórico; Ctrl+Z e Ctrl+Y |
+| `scripts/principal_historico.gd` | Estende `principal.gd`: histórico; Ctrl+Z e Ctrl+Y |
 | `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar, Importar |
 | `scripts/principal_autosave.gd` | Idem: autosave e recuperar |
 | `scripts/principal_adicionar.gd` | Idem: “Adicionar” |
@@ -38,17 +38,17 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
 | `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
 | `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
-| `scripts/nucleo/unidades.gd` | `Unidades`: conversões SI, pt-BR, leitura de “1,5 kg” |
+| `scripts/nucleo/unidades.gd` | `Unidades`: SI e pt-BR, lê “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (+10 cm em X) |
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: desfazer e refazer (máx. 100) |
-| `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: liga o histórico ao painel e aos gestos |
+| `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: painel e gestos |
 | `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça |
 | `scripts/nucleo/comando_excluir_peca.gd` | `ComandoExcluirPeca`: excluir peça |
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade` |
-| `scripts/nucleo/ligacao_pecas.gd` | `LigacaoPecas`: peça presa a peça (`Peca.preso_a`); recusa ciclo |
+| `scripts/nucleo/ligacao_pecas.gd` | `LigacaoPecas`: `Peca.preso_a`; recusa ciclo |
 | `scripts/nucleo/comando_ligar_peca.gd` | `ComandoLigarPeca`: prender ou soltar |
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
@@ -78,6 +78,7 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²); entrada ruim dá NaN |
 | `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |
 | `scripts/sim/curva_motor.gd` | `CurvaMotor`: τ = τmáx·(1 − ω/ω₀) |
+| `scripts/sim/geometria_engrenagem.gd` | `GeometriaEngrenagem`: diâmetros e passo |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
 | `teste/integracao_*.gd` | Testes com janela, fora do `checar.sh` (`testes.md`, 6b) |
