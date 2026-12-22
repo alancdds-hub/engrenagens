@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.4-3 (motor acelera o volante)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: e57e919 (21/12/2026). Arquivos: `sim_rotacao.gd`, check e integração novos.
 
 ## Onde parou (21/12/2026)
 2.4-2 feita: `CurvaMotor.torque(ω, ω₀, τmáx)`, reta em toda a faixa (freia acima de ω₀). O motor ainda não gira.
