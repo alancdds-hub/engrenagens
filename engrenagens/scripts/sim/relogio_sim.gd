@@ -11,6 +11,8 @@ extends RefCounted
 signal subpasso(dt: float)
 ## Mudou play/pausa, velocidade ou aviso (a tela se atualiza).
 signal mudou
+## Fim de um `avancar`, depois dos sub-passos do quadro: hora de acertar o desenho (`fracao`).
+signal quadro_feito
 
 const PASSO: float = 1.0 / 240.0 # s por sub-passo
 const SUBPASSOS_POR_QUADRO: int = 4 # a 60 Hz de física: 4 × 1/240 s = 1/60 s; é também o tamanho de um "passo" do passo a passo
@@ -34,6 +36,11 @@ var _erro_no_passo: bool = false # um erro durante `avancar` interrompe o resto 
 
 func velocidade() -> float:
 	return VELOCIDADES[indice_velocidade]
+
+
+## Parte do próximo sub-passo que já passou e ainda não foi simulada, de 0 a 1. Só para o desenho (2.6-1).
+func fracao() -> float:
+	return clampf(_acumulado, 0.0, 1.0)
 
 
 ## Tempo simulado em segundos (SI).
@@ -96,6 +103,7 @@ func avancar(delta: float) -> int:
 		subpasso.emit(PASSO)
 		if _erro_no_passo:
 			break # alguém achou valor inválido neste sub-passo: o resto do quadro não roda
+	quadro_feito.emit()
 	return feitos
 
 

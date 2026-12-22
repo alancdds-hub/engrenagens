@@ -3,24 +3,23 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.6-1 (giro com interpolação)
+ESTADO: LIVRE
+PARTE: 2.6-2 (setas 3D de torque)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 87282680782aec32f8847088cee1ecf9369ba538
-ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/sim/relogio_sim.gd, teste/
 
 ## Onde parou (21/12/2026)
-2.5-3 feita: eixo e volante (`PecaGiratoria`) guardam carga, carga por rpm e freio; painel em `CamposCarga`.
+2.6-1 feita: giro liso. No fim do quadro (`RelogioSim.quadro_feito`) o desenho vira θ + `fracao`·Δθ (`SimRotacao`); física igual.
 
 ## Próximo passo exato
-2.6-1 (Alto): desenhar o giro interpolado entre sub-passos (sem degraus a 0,1×). Ver `SimRotacao._subpasso` (chama `definir_angulo_sim`) e `RelogioSim`. Só o desenho muda; ω e θ da física não.
+2.6-2 (Alto): setas 3D de torque. Torques em `SimRotacao._subpasso` (motor, carga, freio, atrito), que hoje não os guarda. Ler a linha em `docs/roadmap/etapa-02.md`.
 
 ## Avisos que valem sempre
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
 - Motor: rpm e torque sem campo no painel (roadmap não pede): perguntar ao usuário.
-- A 1.750 rpm o giro na tela engana (quase meia volta por quadro); 0,1× ajuda. Interpolação é a 2.6-1.
+- A 1.750 rpm o giro engana a 1× (quase meia volta por quadro); 0,1× ajuda.
+- O desenho do giro atualiza a 60 Hz (quadro de física); tela mais rápida repete o quadro.
 - Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2.
 - Freio a 100% = 10 N·m (`FREIO_MAX`, valor adotado; o usuário pode mudar). Carga por rpm é digitada como torque a 1.000 rpm.
 - Cargas e freios do eixo e dos volantes presos se somam; o cilindro de teste não tem.

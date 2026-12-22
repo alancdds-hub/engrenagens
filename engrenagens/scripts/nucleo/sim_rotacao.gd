@@ -12,6 +12,9 @@ extends RefCounted
 ##   passo; confere ω e θ contra NaN com `RelogioSim.verificar` (pausa e avisa); gira a peça (e os volantes do eixo)
 ##   em θ mod 2π. Motor desligado não empurra nem freia: a peça segue girando.
 ## O ângulo é só desenho (`Peca.definir_angulo_sim`): não entra no arquivo, no desfazer nem no autosave.
+## Desenho liso (2.6-1): a 0,1× um quadro vale 0,4 sub-passo e a peça andaria aos trancos. No fim de cada quadro o
+## desenho vira θ + fração·Δθ (`RelogioSim.fracao`; Δθ = avanço no último sub-passo). É uma previsão de menos de um
+## sub-passo a partir do estado atual: sem atraso, e com fração 0 mostra θ exato. A física (ω, θ) não muda.
 ## Peça parada e sem torque não é integrada (a carga sozinha não a tira do repouso). Peça trocada ou tirada
 ## da lista perde o estado (ω, θ).
 ## Quem cria guarda a instância (o sinal do relógio não a mantém viva).
@@ -21,12 +24,14 @@ var relogio: RelogioSim
 
 var _integradores: Dictionary = {} # id da peça -> IntegradorRotacional
 var _donos: Dictionary = {} # id da peça -> a `Peca` a que o estado pertence
+var _avancos: Dictionary = {} # id da peça -> Δθ (rad) do último sub-passo, para o desenho
 
 
 func _init(lista_: ListaPecas, relogio_: RelogioSim) -> void:
 	lista = lista_
 	relogio = relogio_
 	relogio.subpasso.connect(_subpasso)
+	relogio.quadro_feito.connect(_desenhar_entre_subpassos)
 
 
 ## Estado de giro da peça (cria se não houver): quem quiser dar ω inicial ou torque mexe aqui.
@@ -34,6 +39,7 @@ func integrador(peca: Peca) -> IntegradorRotacional:
 	if _donos.get(peca.id) != peca:
 		_integradores[peca.id] = IntegradorRotacional.new()
 		_donos[peca.id] = peca
+		_avancos.erase(peca.id)
 	return _integradores[peca.id]
 
 
@@ -45,6 +51,7 @@ func quantidade() -> int:
 func zerar() -> void:
 	_integradores.clear()
 	_donos.clear()
+	_avancos.clear()
 	for p in lista.todas():
 		p.definir_angulo_sim(0.0)
 
@@ -62,6 +69,7 @@ func _subpasso(dt: float) -> void:
 			var sentido: float = signf(p.basis.z.dot(motor.basis.z)) # peça virada ao contrário: ω dela troca de sinal
 			empurrao = sentido * motor.torque_maximo
 			b_motor = motor.torque_maximo / motor.velocidade_alvo
+		var antes: float = c.angulo
 		if c.omega != 0.0 or c.torque != 0.0 or empurrao != 0.0: # parada e sem torque: continua parada
 			c.j = EncaixeVolante.j_conjunto(lista, eixo) if eixo != null else Inercia.disco(p.massa(), (p as PecaVolante).raio)
 			c.b = _atrito_viscoso(p) + b_motor
@@ -81,12 +89,28 @@ func _subpasso(dt: float) -> void:
 				_integradores.erase(p.id) # estado inválido: some, e a peça recomeça do repouso
 				_donos.erase(p.id)
 				return
-		var a: float = fposmod(c.angulo, TAU)
-		p.definir_angulo_sim(a)
-		if eixo != null:
-			for volante in EncaixeVolante.volantes_de(lista, eixo.id):
-				volante.definir_angulo_sim(a)
+		_avancos[p.id] = c.angulo - antes
+		_desenhar(p, c.angulo)
 	_limpar()
+
+
+## Fim do quadro: θ + fração·Δθ (ver o cabeçalho). Peça que saiu da lista ou do motor fica para `_limpar`.
+func _desenhar_entre_subpassos() -> void:
+	var fracao: float = relogio.fracao()
+	for id: int in _integradores:
+		var p: Peca = lista.por_id(id)
+		if p != null and p == _donos.get(id) and _gira(p):
+			var c: IntegradorRotacional = _integradores[id]
+			_desenhar(p, c.angulo + fracao * float(_avancos.get(id, 0.0)))
+
+
+## Gira o desenho da peça (e, se for eixo, o dos volantes presos) em `angulo` mod 2π.
+func _desenhar(p: Peca, angulo: float) -> void:
+	var a: float = fposmod(angulo, TAU)
+	p.definir_angulo_sim(a)
+	if p is PecaEixo:
+		for volante in EncaixeVolante.volantes_de(lista, p.id):
+			volante.definir_angulo_sim(a)
 
 
 ## Tem giro próprio: todo eixo, e o volante preso direto num motor (o volante no eixo gira com o eixo).
@@ -109,6 +133,7 @@ func _limpar() -> void:
 		if p == null or p != _donos.get(id) or not _gira(p):
 			_integradores.erase(id)
 			_donos.erase(id)
+			_avancos.erase(id)
 	for p in lista.todas():
 		if p is PecaVolante:
 			var dono: Peca = lista.por_id(p.preso_a)
