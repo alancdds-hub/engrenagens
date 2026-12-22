@@ -4,7 +4,7 @@ Godot 4.8-stable (não .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
 Hoje: editor 3D; o motor gira eixo ou volante.
 
-Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (não editar).
+Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
@@ -53,11 +53,11 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
-| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: motor, cargas e giro |
+| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: motor e giro |
 | `scripts/nucleo/setas_torque.gd` | `SetasTorque`: setas |
 | `scripts/sim/torques_giro.gd` | `TorquesGiro` |
-| `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: o eixo leva os volantes |
-| `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: vários comandos num passo (`HistoricoComandos.anexar`) |
+| `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: leva volantes |
+| `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: comandos num passo |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar |
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: ângulo do mouse em torno de Z, estado do giro |
@@ -79,6 +79,7 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |
 | `scripts/sim/curva_motor.gd` | `CurvaMotor`: τ = τmáx·(1 − ω/ω₀) |
 | `scripts/sim/geometria_engrenagem.gd` | `GeometriaEngrenagem`: diâmetros e passo |
+| `scripts/sim/perfil_engrenagem.gd` | `PerfilEngrenagem`: contorno 2D |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
 | `teste/integracao_*.gd` | Testes com janela, fora do `checar.sh` (`testes.md`, 6b) |
@@ -87,4 +88,4 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 ## Como alterar
 1. Abrir só os arquivos ligados à mudança.
 2. Arquivo novo ou movido: uma linha aqui (máximo 6 KB).
-3. Teste de integração: arquivo novo por parte.
+3. Integração: arquivo novo por parte.

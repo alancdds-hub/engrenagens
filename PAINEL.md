@@ -3,20 +3,20 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.1-2 (perfil 2D do dente)
+ESTADO: LIVRE
+PARTE: 3.1-3 (malha 3D por extrusão)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 9f91842 · ARQUIVOS: scripts/sim/ (perfil novo), teste/checks/, MAPA.md
 
 ## Onde parou (22/12/2026)
-3.1-1 feita: `sim/geometria_engrenagem.gd` e check (nada muda na tela).
+3.1-2 feita: `sim/perfil_engrenagem.gd` e check (nada muda na tela).
 
 ## Próximo passo exato
-3.1-2 (Alto): perfil em pontos (metros, centro na origem), evolvente de `GeometriaEngrenagem.diametro_base`; dente no primitivo = π·m/2; até z=41 a base fica fora da raiz (flanco radial abaixo dela). Check: nº de dentes e simetria.
+3.1-3 (Alto): extrudar `PerfilEngrenagem.pontos` (XY, anti-horário) em Z, com largura; malha por código. O contorno é visível do centro: tampas em leque (pular área zero). Godot: face da frente é horária. Normais planas.
 
 ## Avisos que valem sempre
 - Engrenagem: limites adotados m 0,5–20 mm, z 6–200, α 14,5–25°; pé = 1,25·m (o usuário pode mudar).
+- Perfil sem adelgaçamento de pé: com z < 17 o desenho pode sobrepor o par.
 - Medidores: sem sentido de giro; nada no motor; rolam em 800×600. Fixos não gravam.
 - Setas: 10 N·m = 270° e satura (valor adotado); sem legenda; último sub-passo.
 - Motor: τmáx soma em `torque` (só no passo) e τmáx/ω₀ em `b`. Desligado não freia.
