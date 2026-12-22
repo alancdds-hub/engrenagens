@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.5-1 (carga de torque constante)
 ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 6456d2650607d5ec1d5e09b394179f80113282e7
+ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/sim/integrador_rotacional.gd, teste/ (checks novos)
 
 ## Onde parou (21/12/2026)
 2.4-3 feita: o motor gira o eixo ou o volante da saída até a rpm alvo; caixa “Motor ligado” no painel (nasce ligado).
