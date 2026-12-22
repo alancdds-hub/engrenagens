@@ -2,7 +2,7 @@ class_name PecaMotor
 extends Peca
 ## Motor (parte 2.4-1): carcaça cilíndrica de eixo em Z sobre um pé, com a ponta de saída na face +Z. Um eixo ou um
 ## volante prende na saída (`EncaixeMotor`). Medidas fixas em m; a origem do nó é o centro da carcaça.
-## `velocidade_alvo` e `torque_maximo` são só dados: o motor passa a girar na 2.4-3.
+## `velocidade_alvo`, `torque_maximo` e `ligado` são dados; quem gira a peça da saída é a `SimRotacao` (2.4-3).
 
 const TIPO: String = "motor"
 const RAIO: float = 0.06 # carcaça
@@ -26,6 +26,7 @@ const TORQUE_INICIAL: float = 4.0
 
 var velocidade_alvo: float = VELOCIDADE_INICIAL # ω₀, rad/s: a rotação sem carga
 var torque_maximo: float = TORQUE_INICIAL # τmáx, N·m: o torque parado
+var ligado: bool = true # desligado não empurra nem freia
 
 var malha: MeshInstance3D # a carcaça
 ## Só existe enquanto `destacada` é true.
@@ -109,6 +110,7 @@ func dados() -> Dictionary:
 	var d: Dictionary = super()
 	d["velocidade_alvo"] = velocidade_alvo
 	d["torque_maximo"] = torque_maximo
+	d["ligado"] = ligado
 	return d
 
 
@@ -123,6 +125,9 @@ func validar(d: Dictionary) -> String:
 		return "rotação do motor fora de 1 a 20.000 rpm"
 	if not e_numero(d["torque_maximo"]) or not torque_valido(float(d["torque_maximo"])):
 		return "torque do motor fora de 0 a 100.000 N·m"
+	# `ligado` é opcional: projeto salvo antes da 2.4-3 não tem o campo (= ligado).
+	if typeof(d.get("ligado", true)) != TYPE_BOOL:
+		return "\"ligado\" do motor inválido"
 	return ""
 
 
@@ -130,6 +135,7 @@ func _aplicar(d: Dictionary) -> void:
 	super._aplicar(d)
 	velocidade_alvo = float(d["velocidade_alvo"])
 	torque_maximo = float(d["torque_maximo"])
+	ligado = d.get("ligado", true)
 	_material_mudou()
 
 

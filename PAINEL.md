@@ -3,24 +3,24 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.4-3 (motor acelera o volante)
-ESFORCO: Alto
+ESTADO: LIVRE
+PARTE: 2.5-1 (carga de torque constante)
+ESFORCO: Máximo
 MENSAGEM_PARA_COLAR: prossiga
-BASE: e57e919 (21/12/2026). Arquivos: `sim_rotacao.gd`, check e integração novos.
 
 ## Onde parou (21/12/2026)
-2.4-2 feita: `CurvaMotor.torque(ω, ω₀, τmáx)`, reta em toda a faixa (freia acima de ω₀). O motor ainda não gira.
+2.4-3 feita: o motor gira o eixo ou o volante da saída até a rpm alvo; caixa “Motor ligado” no painel (nasce ligado).
 
 ## Próximo passo exato
-2.4-3 (Alto): motor no integrador, em `SimRotacao`: eixo ou volante na saída acelera até ω₀; liga e desliga. Teste sem atrito: ω(t) = ω₀·(1 − e^(−t·τmáx/(ω₀·J))).
+2.5-1 (Máximo, bateria completa): carga de torque constante contra o giro, em `SimRotacao`. Em ω = 0 fica parada, sem tremer nem inverter: a carga só tira |ω| até zero (como atrito seco), não é um `torque` fixo com sinal. Campos no painel são da 2.5-3.
 
 ## Avisos que valem sempre
-- 2.4-3: no integrador usar τ = τmáx e b += τmáx/ω₀ (não `torque = −c·ω`). Volante direto no motor não tem integrador e `SimRotacao._limpar` zera o ângulo dele.
-- Motor: a saída aceita uma peça; eixo no motor não fica em mancal (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
+- Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
+- Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
 - Motor: rpm e torque sem campo no painel (roadmap não pede): perguntar ao usuário.
+- A 1.750 rpm o giro na tela engana (quase meia volta por quadro); 0,1× ajuda. Interpolação é a 2.6-1.
 - Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2. Carga proporcional à rpm (2.5-2): usar `b`.
-- Nada gira na tela até a 2.4-3: para ver, `simulacao.integrador(eixo).omega = x`. `zerar()` não tem botão. O giro simulado não aparece em `rotation` nem em “Giro Z”.
+- `zerar()` não tem botão. O giro simulado não aparece em `rotation` nem em “Giro Z”.
 - Um eixo prende num mancal só; raio do eixo não é conferido. Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
 - Volante só encaixa arrastando o volante; sobreposição não é conferida. Colar eixo não copia volantes.
 - Arrasto cortado por tecla (W, E, Ctrl+V) não encaixa nem solta.

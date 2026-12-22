@@ -2,7 +2,7 @@
 
 Godot 4.8-stable (versão padrão, não a .NET), 3D, GDScript. Abrir `project.godot`, F5.
 
-Hoje: editor 3D de peças; o eixo simula; o motor ainda não gira.
+Hoje: editor 3D de peças; o motor gira o eixo ou o volante.
 
 Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `.gd` novo vai junto (não editar).
 
@@ -19,9 +19,9 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/principal_simulacao.gd` | Script da cena. Idem: liga o giro (`SimRotacao`) |
 | `scripts/ui/painel_propriedades.gd` | `PainelPropriedades` |
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar, Excluir |
-| `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer abaixo do relógio |
-| `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir na linha do Desfazer |
-| `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar, abaixo do Desfazer |
+| `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer |
+| `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir |
+| `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar |
 | `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos; navegador |
 | `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:”, um botão por tipo de peça |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: caixa com unidade, pt-BR e limites |
@@ -31,6 +31,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio, comprimento |
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
+| `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
@@ -46,7 +47,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
-| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: integrador por eixo no relógio; gira eixo e volantes presos |
+| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: integrador no relógio; motor; gira eixo e volantes |
 | `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: o eixo leva os volantes |
 | `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: vários comandos num passo (`HistoricoComandos.anexar`) |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar, `pode_girar` |

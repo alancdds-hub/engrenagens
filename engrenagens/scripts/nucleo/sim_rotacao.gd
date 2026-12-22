@@ -1,19 +1,23 @@
 class_name SimRotacao
 extends RefCounted
-## Giro dos eixos na simulação (parte 2.3-3): um `IntegradorRotacional` por eixo, ligado ao `RelogioSim` (sinal
-## `subpasso`) e às peças. A cada sub-passo de 1/240 s, para cada eixo:
-##   J = `EncaixeVolante.j_conjunto` (eixo + volantes presos), b = atrito viscoso do mancal em que ele está preso
-##   (sem mancal, 0), τ = `integrador.torque` (nada o preenche ainda: o motor entra na 2.4); passo; confere ω e θ
-##   contra NaN com `RelogioSim.verificar` (pausa e avisa); gira o eixo e os volantes presos em θ mod 2π.
+## Giro na simulação (partes 2.3-3 e 2.4-3): um `IntegradorRotacional` por eixo, e um por volante preso direto num
+## motor, ligado ao `RelogioSim` (sinal `subpasso`) e às peças. A cada sub-passo de 1/240 s, para cada um:
+##   J = `EncaixeVolante.j_conjunto` (eixo + volantes presos) ou o J do disco (volante no motor);
+##   b = atrito viscoso do mancal em que o eixo está preso (sem mancal, 0);
+##   τ = `integrador.torque` (torque externo; ninguém o preenche no jogo ainda);
+##   motor ligado na peça: τ_motor = τmáx − (τmáx/ω₀)·ω (`CurvaMotor`): τmáx soma em τ e τmáx/ω₀ soma em b, só
+##   durante o passo (assim entra com o ω novo, implícito e estável). O sentido é o do Z do motor;
+##   passo; confere ω e θ contra NaN com `RelogioSim.verificar` (pausa e avisa); gira a peça (e os volantes do eixo)
+##   em θ mod 2π. Motor desligado não empurra nem freia: a peça segue girando.
 ## O ângulo é só desenho (`Peca.definir_angulo_sim`): não entra no arquivo, no desfazer nem no autosave.
-## Eixo parado e sem torque não é integrado. Peça trocada ou tirada da lista perde o estado (ω, θ).
+## Peça parada e sem torque não é integrada. Peça trocada ou tirada da lista perde o estado (ω, θ).
 ## Quem cria guarda a instância (o sinal do relógio não a mantém viva).
 
 var lista: ListaPecas
 var relogio: RelogioSim
 
-var _integradores: Dictionary = {} # id do eixo -> IntegradorRotacional
-var _donos: Dictionary = {} # id do eixo -> a `PecaEixo` a que o estado pertence
+var _integradores: Dictionary = {} # id da peça -> IntegradorRotacional
+var _donos: Dictionary = {} # id da peça -> a `Peca` a que o estado pertence
 
 
 func _init(lista_: ListaPecas, relogio_: RelogioSim) -> void:
@@ -22,12 +26,12 @@ func _init(lista_: ListaPecas, relogio_: RelogioSim) -> void:
 	relogio.subpasso.connect(_subpasso)
 
 
-## Estado de giro do eixo (cria se não houver): quem quiser dar ω inicial ou torque mexe aqui.
-func integrador(eixo: PecaEixo) -> IntegradorRotacional:
-	if _donos.get(eixo.id) != eixo:
-		_integradores[eixo.id] = IntegradorRotacional.new()
-		_donos[eixo.id] = eixo
-	return _integradores[eixo.id]
+## Estado de giro da peça (cria se não houver): quem quiser dar ω inicial ou torque mexe aqui.
+func integrador(peca: Peca) -> IntegradorRotacional:
+	if _donos.get(peca.id) != peca:
+		_integradores[peca.id] = IntegradorRotacional.new()
+		_donos[peca.id] = peca
+	return _integradores[peca.id]
 
 
 func quantidade() -> int:
@@ -44,36 +48,56 @@ func zerar() -> void:
 
 func _subpasso(dt: float) -> void:
 	for p in lista.todas():
-		var eixo := p as PecaEixo
-		if eixo == null:
+		if not _gira(p):
 			continue
-		var c: IntegradorRotacional = integrador(eixo)
-		if c.omega != 0.0 or c.torque != 0.0: # parado e sem torque: continua parado
-			c.j = EncaixeVolante.j_conjunto(lista, eixo)
-			c.b = _atrito_viscoso(eixo)
+		var c: IntegradorRotacional = integrador(p)
+		var eixo := p as PecaEixo
+		var motor := lista.por_id(p.preso_a) as PecaMotor
+		var empurrao: float = 0.0 # N·m, o torque do motor parado, no sentido da peça
+		var b_motor: float = 0.0 # N·m·s/rad, a queda do torque com a rotação (τmáx/ω₀)
+		if motor != null and motor.ligado:
+			var sentido: float = signf(p.basis.z.dot(motor.basis.z)) # peça virada ao contrário: ω dela troca de sinal
+			empurrao = sentido * motor.torque_maximo
+			b_motor = motor.torque_maximo / motor.velocidade_alvo
+		if c.omega != 0.0 or c.torque != 0.0 or empurrao != 0.0: # parada e sem torque: continua parada
+			c.j = EncaixeVolante.j_conjunto(lista, eixo) if eixo != null else Inercia.disco(p.massa(), (p as PecaVolante).raio)
+			c.b = _atrito_viscoso(p) + b_motor
+			var externo: float = c.torque
+			c.torque = externo + empurrao
 			c.passo(dt)
-			if not relogio.verificar(c.omega, "ω do eixo “%s”" % eixo.nome) or not relogio.verificar(c.angulo, "ângulo do eixo “%s”" % eixo.nome):
-				_integradores.erase(eixo.id) # estado inválido: some, e o eixo recomeça do repouso
-				_donos.erase(eixo.id)
+			c.torque = externo
+			var qual: String = "eixo" if eixo != null else "volante"
+			if not relogio.verificar(c.omega, "ω do %s “%s”" % [qual, p.nome]) or not relogio.verificar(c.angulo, "ângulo do %s “%s”" % [qual, p.nome]):
+				_integradores.erase(p.id) # estado inválido: some, e a peça recomeça do repouso
+				_donos.erase(p.id)
 				return
 		var a: float = fposmod(c.angulo, TAU)
-		eixo.definir_angulo_sim(a)
-		for volante in EncaixeVolante.volantes_de(lista, eixo.id):
-			volante.definir_angulo_sim(a)
+		p.definir_angulo_sim(a)
+		if eixo != null:
+			for volante in EncaixeVolante.volantes_de(lista, eixo.id):
+				volante.definir_angulo_sim(a)
 	_limpar()
 
 
-## Tira o estado de eixo que saiu da lista e desgira volante que já não está preso num eixo.
+## Tem giro próprio: todo eixo, e o volante preso direto num motor (o volante no eixo gira com o eixo).
+func _gira(p: Peca) -> bool:
+	return p is PecaEixo or (p is PecaVolante and lista.por_id(p.preso_a) is PecaMotor)
+
+
+## Tira o estado de peça que saiu da lista ou do motor e desgira volante que já não está preso em nada que gire.
 func _limpar() -> void:
 	for id: int in _integradores.keys():
-		if lista.por_id(id) != _donos.get(id):
+		var p: Peca = lista.por_id(id)
+		if p == null or p != _donos.get(id) or not _gira(p):
 			_integradores.erase(id)
 			_donos.erase(id)
 	for p in lista.todas():
-		if p is PecaVolante and not lista.por_id(p.preso_a) is PecaEixo:
-			p.definir_angulo_sim(0.0)
+		if p is PecaVolante:
+			var dono: Peca = lista.por_id(p.preso_a)
+			if not (dono is PecaEixo or dono is PecaMotor):
+				p.definir_angulo_sim(0.0)
 
 
-func _atrito_viscoso(eixo: PecaEixo) -> float:
-	var mancal := lista.por_id(eixo.preso_a) as PecaMancal
+func _atrito_viscoso(peca: Peca) -> float:
+	var mancal := lista.por_id(peca.preso_a) as PecaMancal
 	return mancal.atrito_viscoso if mancal != null else 0.0
