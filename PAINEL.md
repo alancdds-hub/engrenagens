@@ -3,21 +3,19 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.7-2 (torquímetro e potência)
+ESTADO: LIVRE
+PARTE: 2.7-3 (gráfico no tempo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: b0e3692f294ddd00fb91292dd6452180d2d92e3f
-ARQUIVOS: scripts/ui/ (novo), principal_simulacao.gd, MAPA.md, teste/
 
-## Onde parou (21/12/2026)
-2.7-1 feita: tacômetro no painel (peça selecionada).
+## Onde parou (22/12/2026)
+2.7-2 feita: N·m, W e cv (Motor e Cargas) sob o tacômetro.
 
 ## Próximo passo exato
-2.7-2 (Alto): N·m, W e cv (P = τ·ω) sob o tacômetro (`principal_simulacao.gd`). `torques(peca)` dá {} em volante no eixo: redirecionar como `omega(peca)`.
+2.7-3 (Alto): `Control` novo em `scripts/ui/`, uma série (rpm), buffer circular, alimentado por `relogio.subpasso` e lido de `SimRotacao.omega`. Em 800×600 o corpo do painel só tem 180 px.
 
 ## Avisos que valem sempre
-- Tacômetro: sem sentido de giro; nada no motor; em 800×600 empurra os campos para a rolagem.
+- Medidores: sem sentido de giro; nada no motor; em 800×600 o torquímetro só aparece rolando.
 - Setas: 10 N·m = 270° e satura acima (valor adotado); sem legenda. Mostram o último sub-passo; perto da rpm alvo, sem carga, a do motor some.
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
@@ -41,7 +39,7 @@ ARQUIVOS: scripts/ui/ (novo), principal_simulacao.gd, MAPA.md, teste/
 - GDScript: `-0.0` vira +0; `Vector3` guarda 32 bits (folga 1e-6); arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
 - Checks imprimem “!is_inside_tree” e vazamento (inofensivo).
 - Materiais têm nome minúsculo (“aço”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, recusados.
-- kg·m² é formatado em `campos_inercia.gd`. Em 800×600 o bloco de J só aparece rolando.
+- kg·m² é formatado em `campos_inercia.gd`.
 - Visual (não pedido): raio maior enterra o cilindro; texto diz “parte 1.4b”; ajuda sem Delete e Ctrl+C/V/Z/Y; falta grade de 10 e 1 cm; “Adicionar:” cobre peças.
 - Renomear não atualiza “Selecionada:” até a câmera mexer. O cilindro de teste ainda nasce na cena.
 - Adicionar repetido empilha. Sem seleção o painel some (e o Colar). Desfazer exclusão não volta a seleção.

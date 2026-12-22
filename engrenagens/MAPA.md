@@ -34,6 +34,7 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
 | `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
+| `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
@@ -80,6 +81,6 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 
 ## Como alterar
-1. Ler este mapa e abrir só os arquivos ligados à mudança.
-2. Ao criar ou mover um arquivo, acrescentar uma linha aqui (uma linha só, sem detalhes; máximo 6 KB no total).
+1. Abrir só os arquivos ligados à mudança.
+2. Arquivo novo ou movido: uma linha aqui (máximo 6 KB).
 3. Teste de integração: arquivo novo por parte.
