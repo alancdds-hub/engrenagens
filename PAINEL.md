@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.1-1 (geometria da engrenagem reta)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 11bbe344b15cd4a8e5c4c09948dc48655043cefd
+ARQUIVOS: engrenagens/scripts/sim/geometria_engrenagem.gd, teste/checks/check_geometria_engrenagem.gd
 
 ## Onde parou (22/12/2026)
 2.7-4 feita: caixa “Fixar medidores” sob o gráfico. Etapa 2 completa.
