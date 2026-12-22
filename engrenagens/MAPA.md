@@ -35,6 +35,7 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
 | `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
 | `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
+| `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
@@ -75,9 +76,9 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²); entrada ruim dá NaN |
 | `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |
 | `scripts/sim/curva_motor.gd` | `CurvaMotor`: τ = τmáx·(1 − ω/ω₀) |
-| `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |
+| `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
-| `teste/integracao_*.gd` | Testes com janela virtual, fora do `checar.sh` (`docs/regras/testes.md`, item 6b) |
+| `teste/integracao_*.gd` | Testes com janela, fora do `checar.sh` (`testes.md`, 6b) |
 | `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
 
 ## Como alterar

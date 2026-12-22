@@ -3,20 +3,19 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.7-3 (gráfico no tempo)
+ESTADO: LIVRE
+PARTE: 2.7-4 (escolher peça medida; fotos)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 103d894. ARQUIVOS: scripts/ui/grafico_tempo.gd (novo), principal_simulacao.gd, teste/, MAPA.md
 
 ## Onde parou (22/12/2026)
-2.7-2 feita: N·m, W e cv (Motor e Cargas) sob o tacômetro.
+2.7-3 feita: gráfico da rpm (10 s simulados) sob o torquímetro.
 
 ## Próximo passo exato
-2.7-3 (Alto): `Control` novo em `scripts/ui/`, uma série (rpm), buffer circular, alimentado por `relogio.subpasso` e lido de `SimRotacao.omega`. Em 800×600 o corpo do painel só tem 180 px.
+2.7-4 (Alto): os 3 medidores seguem a `Selecao` recebida no `_init` (`principal_simulacao.gd`). Falta escolher a peça medida. O painel some sem seleção, e o gráfico apaga a série ao trocar de peça.
 
 ## Avisos que valem sempre
-- Medidores: sem sentido de giro; nada no motor; em 800×600 o torquímetro só aparece rolando.
+- Medidores: sem sentido de giro; nada no motor; em 800×600 torquímetro e gráfico só aparecem rolando.
 - Setas: 10 N·m = 270° e satura acima (valor adotado); sem legenda. Mostram o último sub-passo; perto da rpm alvo, sem carga, a do motor some.
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
