@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.5-2 (carga proporcional à rpm)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 1ab2c27
+ARQUIVOS: integrador_rotacional.gd, sim_rotacao.gd, check novo
 
 ## Onde parou (21/12/2026)
 2.5-1 feita: `IntegradorRotacional.carga` (N·m, ≥ 0) freia contra o giro, para em ω = 0 exato e segura até o torque passar dela. Sem campo na tela ainda.
