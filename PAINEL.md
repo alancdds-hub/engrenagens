@@ -3,13 +3,13 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.6-2 (setas 3D de torque)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-## Onde parou (21/12/2026)
-2.6-1 feita: giro liso. No fim do quadro (`RelogioSim.quadro_feito`) o desenho vira θ + `fracao`·Δθ (`SimRotacao`); física igual.
+## Trava (21/12/2026)
+Base `d381c28`. Arquivos: `sim_rotacao.gd`, `principal_simulacao.gd`, arquivo novo das setas e checks.
 
 ## Próximo passo exato
 2.6-2 (Alto): setas 3D de torque. Torques em `SimRotacao._subpasso` (motor, carga, freio, atrito), que hoje não os guarda. Ler a linha em `docs/roadmap/etapa-02.md`.
