@@ -3,10 +3,11 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.1-2 (perfil 2D do dente)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 9f91842 · ARQUIVOS: scripts/sim/ (perfil novo), teste/checks/, MAPA.md
 
 ## Onde parou (22/12/2026)
 3.1-1 feita: `sim/geometria_engrenagem.gd` e check (nada muda na tela).
