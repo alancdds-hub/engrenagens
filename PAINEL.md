@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.5-3 (freio e campos no painel)
+ESTADO: LIVRE
+PARTE: 2.6-1 (giro com interpolação)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 15ee36900ee1ff95c493207ffa70a40a9729e67a
-ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/ui/ (campos de carga e freio, novo), peça que gira, teste/
 
 ## Onde parou (21/12/2026)
-2.5-2 feita: `IntegradorRotacional.carga_k` (N·m·s/rad, ≥ 0) freia com k·ω. Junto com `carga` (constante, N·m), ainda sem campo na tela.
+2.5-3 feita: eixo e volante (`PecaGiratoria`) guardam carga, carga por rpm e freio; painel em `CamposCarga`.
 
 ## Próximo passo exato
-2.5-3 (Alto): freio de 0 a 100% e campos de carga (constante e k) e freio no painel. Guardar os três na peça que gira (salvar e desfazer, como `atrito_viscoso`); `SimRotacao` copia para `carga` e `carga_k` no passo; freio soma em `carga`. Torque do freio a 100% não está no roadmap: perguntar ou adotar um e avisar. k na tela: unidade em rpm; dentro, SI.
+2.6-1 (Alto): desenhar o giro interpolado entre sub-passos (sem degraus a 0,1×). Ver `SimRotacao._subpasso` (chama `definir_angulo_sim`) e `RelogioSim`. Só o desenho muda; ω e θ da física não.
 
 ## Avisos que valem sempre
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
@@ -22,7 +20,8 @@ ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/ui/ (campos de carga e freio, n
 - Motor: rpm e torque sem campo no painel (roadmap não pede): perguntar ao usuário.
 - A 1.750 rpm o giro na tela engana (quase meia volta por quadro); 0,1× ajuda. Interpolação é a 2.6-1.
 - Integrador: `angulo` acumula. Torque que depende do ângulo: estável só com ωn·dt < 2.
-- `carga` e `carga_k` vivem só no estado da simulação (`zerar()`, troca da peça ou NaN apagam) até a 2.5-3.
+- Freio a 100% = 10 N·m (`FREIO_MAX`, valor adotado; o usuário pode mudar). Carga por rpm é digitada como torque a 1.000 rpm.
+- Cargas e freios do eixo e dos volantes presos se somam; o cilindro de teste não tem.
 - `zerar()` não tem botão. O giro simulado não aparece em `rotation` nem em “Giro Z”.
 - Um eixo prende num mancal só; raio do eixo não é conferido. Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
 - Volante só encaixa arrastando o volante; sobreposição não é conferida. Colar eixo não copia volantes.

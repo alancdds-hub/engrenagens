@@ -23,13 +23,14 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir |
 | `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar |
 | `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos; navegador |
-| `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:”, um botão por tipo de peça |
-| `scripts/ui/campo_unidade.gd` | `CampoUnidade`: caixa com unidade, pt-BR e limites |
+| `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:” |
+| `scripts/ui/campo_unidade.gd` | `CampoUnidade`: unidade, pt-BR, limites |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: campo de texto com rótulo (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os passos (0 = sem encaixe) |
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume, massa |
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio, comprimento |
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
+| `scripts/ui/campos_carga.gd` | `CamposCarga`: carga e freio |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
 | `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
@@ -47,7 +48,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
-| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: integrador no relógio; motor; gira eixo e volantes |
+| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: motor, cargas e giro |
 | `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: o eixo leva os volantes |
 | `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: vários comandos num passo (`HistoricoComandos.anexar`) |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar, `pode_girar` |
@@ -57,6 +58,7 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base (id, material, massa, `dados`, `carregar`, destaque) |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro em Z |
+| `scripts/pecas/peca_giratoria.gd` | `PecaGiratoria`: carga e freio |
 | `scripts/pecas/peca_eixo.gd` | `PecaEixo`: tipo “eixo” |
 | `scripts/pecas/peca_mancal.gd` | `PecaMancal`: tipo “mancal” |
 | `scripts/pecas/peca_volante.gd` | `PecaVolante`: tipo “volante” |
@@ -64,9 +66,9 @@ Caminhos dentro de `engrenagens/`. `class_name` é único. O `.gd.uid` de cada `
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids únicos, adicionar, remover, `criar_por_tipo`, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
-| `scripts/nucleo/autosave.gd` | `Autosave`: `user://autosave.json` a cada 2 min e ao fechar, se mudou |
+| `scripts/nucleo/autosave.gd` | `Autosave`: a cada 2 min e ao fechar |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo fixo de 1/240 s, velocidades, aviso de NaN |
-| `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²) de disco, eixo e cilindro oco; entrada ruim dá NaN |
+| `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²); entrada ruim dá NaN |
 | `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |
 | `scripts/sim/curva_motor.gd` | `CurvaMotor`: τ = τmáx·(1 − ω/ω₀) |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor de testes e atalho (`bash engrenagens/teste/checar.sh`) |

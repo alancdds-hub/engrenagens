@@ -1,5 +1,5 @@
 class_name PecaEixo
-extends PecaCilindro
+extends PecaGiratoria
 ## Eixo (parte 2.1-1): cilindro fino ao longo de Z, onde entram mancais e volante nas próximas partes.
 ## Medidas, volume, massa, desenho, seleção e dados salvos vêm de `PecaCilindro`; mudam o tipo e as medidas iniciais.
 

@@ -5,7 +5,8 @@ extends RefCounted
 ##   J = `EncaixeVolante.j_conjunto` (eixo + volantes presos) ou o J do disco (volante no motor);
 ##   b = atrito viscoso do mancal em que o eixo está preso (sem mancal, 0);
 ##   τ = `integrador.torque` (torque externo; ninguém o preenche no jogo ainda);
-##   τc = `integrador.carga` (carga constante contra o giro, 2.5-1; sem campo no jogo até a 2.5-3);
+##   τc e k = `integrador.carga` e `carga_k` (externas) + carga, freio e carga por rpm do eixo e dos volantes presos
+##   (`PecaGiratoria`, 2.5-3), só durante o passo;
 ##   motor ligado na peça: τ_motor = τmáx − (τmáx/ω₀)·ω (`CurvaMotor`): τmáx soma em τ e τmáx/ω₀ soma em b, só
 ##   durante o passo (assim entra com o ω novo, implícito e estável). O sentido é o do Z do motor;
 ##   passo; confere ω e θ contra NaN com `RelogioSim.verificar` (pausa e avisa); gira a peça (e os volantes do eixo)
@@ -65,9 +66,16 @@ func _subpasso(dt: float) -> void:
 			c.j = EncaixeVolante.j_conjunto(lista, eixo) if eixo != null else Inercia.disco(p.massa(), (p as PecaVolante).raio)
 			c.b = _atrito_viscoso(p) + b_motor
 			var externo: float = c.torque
+			var carga: float = c.carga
+			var carga_k: float = c.carga_k
 			c.torque = externo + empurrao
+			for girada: PecaGiratoria in _conjunto(p):
+				c.carga += girada.torque_de_carga()
+				c.carga_k += girada.carga_k
 			c.passo(dt)
 			c.torque = externo
+			c.carga = carga
+			c.carga_k = carga_k
 			var qual: String = "eixo" if eixo != null else "volante"
 			if not relogio.verificar(c.omega, "ω do %s “%s”" % [qual, p.nome]) or not relogio.verificar(c.angulo, "ângulo do %s “%s”" % [qual, p.nome]):
 				_integradores.erase(p.id) # estado inválido: some, e a peça recomeça do repouso
@@ -84,6 +92,14 @@ func _subpasso(dt: float) -> void:
 ## Tem giro próprio: todo eixo, e o volante preso direto num motor (o volante no eixo gira com o eixo).
 func _gira(p: Peca) -> bool:
 	return p is PecaEixo or (p is PecaVolante and lista.por_id(p.preso_a) is PecaMotor)
+
+
+## A peça com giro próprio e, se for eixo, os volantes presos nele: as cargas e os freios de todos se somam.
+func _conjunto(p: Peca) -> Array:
+	var todas: Array = [p]
+	if p is PecaEixo:
+		todas.append_array(EncaixeVolante.volantes_de(lista, p.id))
+	return todas
 
 
 ## Tira o estado de peça que saiu da lista ou do motor e desgira volante que já não está preso em nada que gire.

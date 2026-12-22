@@ -1,5 +1,5 @@
 class_name PecaVolante
-extends PecaCilindro
+extends PecaGiratoria
 ## Volante (parte 2.2-1): disco de eixo em Z, com um risco vermelho de referência que mostra o giro.
 ## O `raio` é o do disco e o `comprimento` é a espessura. Medidas, volume, massa, seleção e dados salvos vêm de
 ## `PecaCilindro`. O risco é só desenho (nas duas faces e na borda, a 45° do X da peça,
