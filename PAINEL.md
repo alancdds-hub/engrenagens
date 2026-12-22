@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.6-1 (giro com interpolação)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 87282680782aec32f8847088cee1ecf9369ba538
+ARQUIVOS: scripts/nucleo/sim_rotacao.gd, scripts/sim/relogio_sim.gd, teste/
 
 ## Onde parou (21/12/2026)
 2.5-3 feita: eixo e volante (`PecaGiratoria`) guardam carga, carga por rpm e freio; painel em `CamposCarga`.
