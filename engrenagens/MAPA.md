@@ -26,17 +26,19 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:” |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: número com unidade |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: texto (nome da peça) |
-| `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro em Z e os passos (0 = sem encaixe) |
+| `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro e passos |
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume, massa |
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio, comprimento |
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
 | `scripts/ui/campos_carga.gd` | `CamposCarga`: carga e freio |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
+| `scripts/ui/campos_medicao.gd` | `CamposMedicao`: fixar medidores |
+| `scripts/nucleo/medicao.gd` | `Medicao`: peça medida |
 | `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
 | `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
 | `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
-| `scripts/nucleo/unidades.gd` | `Unidades`: conversões do e para o SI, pt-BR, leitura de “1,5 kg” |
+| `scripts/nucleo/unidades.gd` | `Unidades`: conversões SI, pt-BR, leitura de “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (+10 cm em X) |
@@ -61,14 +63,14 @@ Caminhos em `engrenagens/`. `class_name` é único. O `.gd.uid` novo vai junto (
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: ângulo do mouse em torno de Z, estado do giro |
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, deslocar, zoom, F, vistas 1, 3, 7 |
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
-| `scripts/pecas/peca.gd` | `Peca`: peça base (id, material, massa, `dados`, `carregar`, destaque) |
+| `scripts/pecas/peca.gd` | `Peca`: peça base |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro em Z |
 | `scripts/pecas/peca_giratoria.gd` | `PecaGiratoria`: carga e freio |
 | `scripts/pecas/peca_eixo.gd` | `PecaEixo`: tipo “eixo” |
 | `scripts/pecas/peca_mancal.gd` | `PecaMancal`: tipo “mancal” |
 | `scripts/pecas/peca_volante.gd` | `PecaVolante`: tipo “volante” |
 | `scripts/pecas/peca_motor.gd` | `PecaMotor`: tipo “motor” |
-| `scripts/pecas/lista_pecas.gd` | `ListaPecas`: ids únicos, adicionar, remover, `criar_por_tipo`, salvar e carregar |
+| `scripts/pecas/lista_pecas.gd` | `ListaPecas`: a lista, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
 | `scripts/nucleo/autosave.gd` | `Autosave`: a cada 2 min e ao fechar |

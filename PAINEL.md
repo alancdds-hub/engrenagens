@@ -3,21 +3,19 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 2.7-4 (escolher peça medida; fotos)
+ESTADO: LIVRE
+PARTE: 3.1-1 (geometria da engrenagem reta)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: a65e32044c0e585be38145354bbf4ab84262b13c
-ARQUIVOS: medidores em engrenagens/scripts/ (ui e principal_simulacao.gd), testes
 
 ## Onde parou (22/12/2026)
-2.7-3 feita: gráfico da rpm (10 s simulados) sob o torquímetro.
+2.7-4 feita: caixa “Fixar medidores” sob o gráfico. Etapa 2 completa.
 
 ## Próximo passo exato
-2.7-4 (Alto): os 3 medidores seguem a `Selecao` recebida no `_init` (`principal_simulacao.gd`). Falta escolher a peça medida. O painel some sem seleção, e o gráfico apaga a série ao trocar de peça.
+3.1-1 (Alto): geometria pura em `scripts/sim/` (primitivo = m·z, externo = m·(z+2), base, raiz; limites de m e z) e check de caderno. Ler `etapa-03.md` e `docs/gdd/engrenagens.md`.
 
 ## Avisos que valem sempre
-- Medidores: sem sentido de giro; nada no motor; em 800×600 torquímetro e gráfico só aparecem rolando.
+- Medidores: sem sentido de giro; nada no motor; em 800×600 rolam (torquímetro, gráfico e o nome medido). Fixos não gravam; sem seleção o painel some (a série segue).
 - Setas: 10 N·m = 270° e satura acima (valor adotado); sem legenda. Mostram o último sub-passo; perto da rpm alvo, sem carga, a do motor some.
 - Motor: entra no passo como τmáx somado a `torque` (só durante o passo) e τmáx/ω₀ somado a `b`. Desligado não freia; eixo no motor não tem mancal, então segue girando.
 - Motor: a saída aceita uma peça (`preso_a` é um só). Arrastar o motor até a peça não encaixa.
