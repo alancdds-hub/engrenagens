@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 2.7-2 (torquímetro e potência)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: b0e3692f294ddd00fb91292dd6452180d2d92e3f
+ARQUIVOS: scripts/ui/ (novo), principal_simulacao.gd, MAPA.md, teste/
 
 ## Onde parou (21/12/2026)
 2.7-1 feita: tacômetro no painel (peça selecionada).
