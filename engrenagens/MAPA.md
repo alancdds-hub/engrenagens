@@ -40,7 +40,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
 | `scripts/nucleo/unidades.gd` | `Unidades`: SI e pt-BR, lê “1,5 kg” |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
-| `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada, escolha por raio, sinal `mudou` |
+| `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada; sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (+10 cm em X) |
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: desfazer e refazer (máx. 100) |
@@ -60,7 +60,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: comandos num passo |
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar |
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro |
-| `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: ângulo do mouse em torno de Z, estado do giro |
+| `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: giro do mouse em Z |
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, deslocar, zoom, F, vistas 1, 3, 7 |
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base |
@@ -70,6 +70,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/pecas/peca_mancal.gd` | `PecaMancal`: tipo “mancal” |
 | `scripts/pecas/peca_volante.gd` | `PecaVolante`: tipo “volante” |
 | `scripts/pecas/peca_motor.gd` | `PecaMotor`: tipo “motor” |
+| `scripts/pecas/malha_engrenagem.gd` | `MalhaEngrenagem`: perfil extrudado |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: a lista, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
@@ -82,8 +83,8 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/sim/perfil_engrenagem.gd` | `PerfilEngrenagem`: contorno 2D |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
-| `teste/integracao_*.gd` | Testes com janela, fora do `checar.sh` (`testes.md`, 6b) |
-| `teste/foto.gd` | Tira foto PNG de uma cena para `teste/saida/` |
+| `teste/integracao_*.gd` | Testes com janela (`testes.md`, 6b) |
+| `teste/foto.gd` | Foto PNG em `teste/saida/` |
 
 ## Como alterar
 1. Abrir só os arquivos ligados à mudança.

@@ -3,18 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.1-3 (malha 3D por extrusão)
+ESTADO: LIVRE
+PARTE: 3.1-4 (peça PecaEngrenagem)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 8f812e4
-ARQUIVOS: malha_engrenagem.gd e check (novos), MAPA.md
 
 ## Onde parou (22/12/2026)
-3.1-2 feita: `sim/perfil_engrenagem.gd` e check (nada muda na tela).
+3.1-3 feita: `pecas/malha_engrenagem.gd` e check (nada muda na tela).
 
 ## Próximo passo exato
-3.1-3 (Alto): extrudar `PerfilEngrenagem.pontos` (XY, anti-horário) em Z, com largura; malha por código. O contorno é visível do centro: tampas em leque (pular área zero). Godot: face da frente é horária. Normais planas.
+3.1-4 (Alto): `PecaEngrenagem`; malha de `MalhaEngrenagem.gerar(m, z, largura, alfa)` (null se inválido; definir limites de largura). Volume = área do contorno (cadarço) × largura.
 
 ## Avisos que valem sempre
 - Engrenagem: limites adotados m 0,5–20 mm, z 6–200, α 14,5–25°; pé = 1,25·m (o usuário pode mudar).
@@ -42,6 +40,7 @@ ARQUIVOS: malha_engrenagem.gd e check (novos), MAPA.md
 - O giro usa `p.rotation.z` (X e Y zero). Posição e giro gravam com 7 casas.
 - GDScript: `-0.0` vira +0; `Vector3` guarda 32 bits (folga 1e-6); arrasto simulado exige `button_mask`; `teste/saida/` guarda a ÚLTIMA rodada.
 - Checks imprimem “!is_inside_tree” e vazamento (inofensivo).
+- `is_point_in_polygon` erra em contorno de milímetros: não usar em teste.
 - Materiais têm nome minúsculo (“aço”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, recusados.
 - kg·m² é formatado em `campos_inercia.gd`.
 - Visual (não pedido): raio maior enterra o cilindro; texto diz “parte 1.4b”; ajuda sem Delete e Ctrl+C/V/Z/Y; sem grade de 10 e 1 cm; “Adicionar:” cobre peças.
