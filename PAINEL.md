@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.1-4 (peça PecaEngrenagem)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+
+Trava: base 04efcd987cd5f8fe54a84d9d6f6e21cba1cfad98. Arquivos: `pecas/peca_engrenagem.gd` (novo), `lista_pecas.gd`, check novo, `MAPA.md`.
 
 ## Onde parou (22/12/2026)
 3.1-3 feita: `pecas/malha_engrenagem.gd` e check (nada muda na tela).
