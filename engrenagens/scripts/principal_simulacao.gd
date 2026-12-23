@@ -7,6 +7,7 @@ extends "res://scripts/principal_inercia.gd"
 ## Parte 2.7-3: gráfico da rpm no tempo, abaixo do torquímetro.
 ## Parte 2.7-4: caixa “Fixar medidores”; os medidores leem `Medicao` (a peça fixada ou a selecionada).
 ## Parte 2.5-3: depois da massa e do J, os campos de carga e o freio (`CamposCarga`).
+## Parte 3.2-4: aviso do engrenamento (`AvisoEngrenamento`), fixo acima da rolagem do painel.
 
 var simulacao: SimRotacao
 var campos_motor: CamposMotor
@@ -17,6 +18,7 @@ var torquimetro: Torquimetro
 var grafico: GraficoTempo
 var medicao: Medicao
 var campos_medicao: CamposMedicao
+var aviso_engrenamento: AvisoEngrenamento
 
 
 func _montar_pecas() -> void:
@@ -48,6 +50,10 @@ func _montar_pecas() -> void:
 	campos_carga.mudou.connect(_ao_mudar_carga)
 	campos_carga.passo_fechado.connect(_fechar_passo)
 	campos_carga.invalido.connect(painel_propriedades._mostrar_aviso)
+	aviso_engrenamento = AvisoEngrenamento.new(selecao, pecas)
+	var rolagem: ScrollContainer = painel_propriedades.rolagem()
+	rolagem.get_parent().add_child(aviso_engrenamento)
+	rolagem.get_parent().move_child(aviso_engrenamento, rolagem.get_index())
 
 
 func _ao_mudar_motor(campo: String) -> void:

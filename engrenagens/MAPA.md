@@ -2,28 +2,26 @@
 
 Godot 4.8-stable (não .NET), GDScript. Abrir `project.godot`, F5.
 
-Hoje: editor 3D; o motor gira eixo ou volante.
-
 Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 
 | Arquivo | O que é |
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração e cena |
 | `scripts/principal.gd` | Cena, peças, ferramentas, textos e entrada |
-| `scripts/principal_historico.gd` | Estende `principal.gd`: histórico |
-| `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar, Importar |
+| `scripts/principal_historico.gd` | De `principal.gd`: histórico |
+| `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar |
 | `scripts/principal_autosave.gd` | Idem: autosave e recuperar |
 | `scripts/principal_adicionar.gd` | Idem: “Adicionar” |
 | `scripts/principal_encaixe.gd` | Idem: encaixes |
 | `scripts/principal_inercia.gd` | Idem: massa e J |
-| `scripts/principal_simulacao.gd` | Script da cena. Idem: giro e medidores |
-| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades` |
+| `scripts/principal_simulacao.gd` | Script da cena: giro, medidores |
+| `scripts/ui/painel_propriedades.gd` | `PainelPropriedades`|
 | `scripts/ui/botoes_edicao.gd` | `BotoesEdicao`: Copiar, Colar, Excluir |
 | `scripts/ui/botoes_historico.gd` | `BotoesHistorico`: Desfazer e Refazer |
 | `scripts/ui/botoes_projeto.gd` | `BotoesProjeto`: Salvar e Abrir |
 | `scripts/ui/botoes_arquivo.gd` | `BotoesArquivo`: Exportar e Importar |
 | `scripts/ui/troca_arquivo.gd` | `TrocaArquivo`: diálogo de arquivos; navegador |
-| `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: linha “Adicionar:” |
+| `scripts/ui/botoes_adicionar.gd` | `BotoesAdicionar`: “Adicionar:” |
 | `scripts/ui/campo_unidade.gd` | `CampoUnidade`: número com unidade |
 | `scripts/ui/campo_texto.gd` | `CampoTexto`: texto (nome da peça) |
 | `scripts/ui/campos_posicao.gd` | `CamposPosicao`: X, Y, Z, giro e passos |
@@ -31,6 +29,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio, comprimento |
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
 | `scripts/ui/campos_engrenagem.gd` | `CamposEngrenagem`: diâmetros |
+| `scripts/ui/aviso_engrenamento.gd` | `AvisoEngrenamento`: par mais próximo |
 | `scripts/ui/campos_carga.gd` | `CamposCarga`: carga e freio |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
@@ -40,7 +39,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
 | `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
 | `scripts/nucleo/unidades.gd` | `Unidades`: SI e pt-BR |
-| `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
+| `scripts/nucleo/materiais.gd` | `Materiais` |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada; sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar |
 | `scripts/nucleo/comando.gd` | `Comando`: passo desfazível |
@@ -50,7 +49,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/comando_excluir_peca.gd` | `ComandoExcluirPeca`: excluir peça |
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade` |
 | `scripts/nucleo/ligacao_pecas.gd` | `LigacaoPecas`: `Peca.preso_a`; recusa ciclo |
-| `scripts/nucleo/comando_ligar_peca.gd` | `ComandoLigarPeca`: prender ou soltar |
+| `scripts/nucleo/comando_ligar_peca.gd` | `ComandoLigarPeca` |
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: eixo no mancal |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
@@ -63,7 +62,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: giro do mouse em Z |
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, zoom, vistas |
-| `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
+| `scripts/nucleo/piso_grade.gd` | `PisoGrade`: grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro em Z |
 | `scripts/pecas/peca_giratoria.gd` | `PecaGiratoria`: carga e freio |
@@ -90,6 +89,4 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `teste/foto.gd` | Foto PNG em `teste/saida/` |
 
 ## Como alterar
-1. Abrir só os arquivos ligados à mudança.
-2. Arquivo novo ou movido: uma linha aqui (máximo 6 KB).
-3. Integração: arquivo novo por parte.
+Abrir só o ligado à mudança. Arquivo novo ou movido: uma linha aqui (máx. 6 KB). Integração: arquivo novo por parte.
