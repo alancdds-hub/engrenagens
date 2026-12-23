@@ -3,21 +3,20 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.2-2 (distância entre centros e largura sobreposta)
+ESTADO: LIVRE
+PARTE: 3.2-3 (resultado da detecção)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 7e7104d
-ARQUIVOS: sim/engrenamento.gd, check_engrenamento.gd
 
-## Onde parou (22/12/2026)
-3.2-1 feita: `sim/engrenamento.gd` (eixos paralelos, módulo, α) e check.
+## Onde parou (23/12/2026)
+3.2-2 feita: em `sim/engrenamento.gd`, distância entre centros e largura sobreposta, com check.
 
 ## Próximo passo exato
-3.2-2: em `sim/engrenamento.gd`, com d = centro B − centro A e n = eixo de A unitário: distância no plano = |d − (d·n)·n| deve ser m·(z1+z2)/2 ± 0,5 mm (configurável); larguras sobrepõem se |d·n| < (l1+l2)/2. Ampliar `check_engrenamento.gd`.
+3.2-3: em `sim/engrenamento.gd`, função que devolve “engrenada”, “longe”, “sobreposta” (distância menor que a − folga) ou “módulos diferentes”; check. O roadmap não nomeia eixo torto, α diferente nem larguras separadas (sugestão: larguras separadas = “longe”).
 
 ## Avisos que valem sempre
 - Engrenagem: sem botão “Adicionar” nem encaixe no eixo; o roadmap não prevê o botão: perguntar ao usuário.
+- Folga de distância fixa em ±0,5 mm: é muito para módulo perto de 0,5 mm.
 - Engrenagem maciça, sem furo. Adotados: m 0,5–20 mm, z 6–200, α 14,5–25°, largura 1–200 mm, pé 1,25·m.
 - Painel não mostra nem edita módulo, dentes, largura e α (não pedido).
 - Perfil sem adelgaçamento de pé: com z < 17 o desenho pode sobrepor o par.

@@ -1,5 +1,5 @@
 extends RefCounted
-## Check da 3.2-1: `Engrenamento` (eixos paralelos, mesmo módulo, mesmo ângulo de pressão).
+## Check de `Engrenamento`: eixos paralelos, mesmo módulo e ângulo (3.2-1), distância e largura (3.2-2).
 
 var _erros: Array = []
 
@@ -10,6 +10,8 @@ func rodar() -> Array:
 	_modulo()
 	_angulo()
 	_par()
+	_distancia()
+	_largura()
 	return _erros
 
 
@@ -58,6 +60,55 @@ func _par() -> void:
 	_confere(not Engrenamento.compativeis(z, 0.005, a, Vector3.RIGHT, 0.005, a), "só os eixos errados")
 	_confere(not Engrenamento.compativeis(z, 0.005, a, z, 0.004, a), "só o módulo errado")
 	_confere(not Engrenamento.compativeis(z, 0.005, a, z, 0.005, deg_to_rad(25.0)), "só o ângulo errado")
+
+
+## Caderno: m = 5 mm, z = 20 e 40 → a = 5·60/2 = 150 mm.
+func _distancia() -> void:
+	var z := Vector3.BACK
+	var o := Vector3(1.0, 0.5, -0.3)
+	_confere(is_equal_approx(Engrenamento.distancia_centros(0.005, 20, 40), 0.15), "a = 150 mm")
+	_confere(is_equal_approx(Engrenamento.distancia_centros(0.002, 20, 30), 0.05), "a = 50 mm")
+	for mm in [149.5, 150.0, 150.5]:
+		_confere(Engrenamento.distancia_certa(o, o + Vector3(mm / 1000.0, 0, 0), z, 0.005, 20, 40), "%f mm engrena" % mm)
+	for mm in [0.0, 100.0, 149.4, 150.6, 200.0]:
+		_confere(not Engrenamento.distancia_certa(o, o + Vector3(mm / 1000.0, 0, 0), z, 0.005, 20, 40), "%f mm não" % mm)
+	# 90-120-150 no plano, com 70 mm ao longo do eixo: o deslocamento axial não entra na distância.
+	var b := o + Vector3(-0.09, 0.12, 0.07)
+	_confere(absf(Engrenamento.distancia_no_plano(o, b, z * 4.0) - 0.15) < 1e-6, "plano 150 mm")
+	_confere(absf(Engrenamento.deslocamento_axial(o, b, -z * 4.0) - 0.07) < 1e-6, "axial 70 mm")
+	_confere(Engrenamento.distancia_certa(o, b, z, 0.005, 20, 40), "diagonal engrena")
+	# Eixo em X: o plano passa a ser Y-Z.
+	_confere(Engrenamento.distancia_certa(o, o + Vector3(0.3, 0.09, 0.12), Vector3.RIGHT, 0.005, 20, 40), "eixo X")
+	# Folga configurável.
+	var c := o + Vector3(0.1509, 0, 0)
+	_confere(Engrenamento.distancia_certa(o, c, z, 0.005, 20, 40, 0.001), "folga 1 mm")
+	_confere(Engrenamento.distancia_certa(o, o + Vector3(0.15, 0, 0), z, 0.005, 20, 40, 0.0), "folga zero, exata")
+	for ruim in [-0.001, -1e-7, NAN, INF]:
+		_confere(not Engrenamento.distancia_certa(o, o + Vector3(0.15, 0, 0), z, 0.005, 20, 40, ruim), "folga %f" % ruim)
+	# Entradas inválidas.
+	_confere(is_nan(Engrenamento.distancia_centros(0.005, 5, 40)), "5 dentes")
+	_confere(is_nan(Engrenamento.distancia_centros(0.005, 20, 201)), "201 dentes")
+	_confere(is_nan(Engrenamento.distancia_centros(0.0, 20, 40)), "módulo zero")
+	_confere(is_nan(Engrenamento.distancia_no_plano(o, b, Vector3.ZERO)), "eixo nulo no plano")
+	_confere(is_nan(Engrenamento.deslocamento_axial(Vector3(NAN, 0, 0), b, z)), "centro NaN")
+	_confere(not Engrenamento.distancia_certa(o, Vector3(INF, 0, 0), z, 0.005, 20, 40), "centro infinito")
+
+
+## Larguras de 20 mm: sobrepõem enquanto o deslocamento no eixo for menor que 20 mm.
+func _largura() -> void:
+	var z := Vector3.BACK
+	var o := Vector3(1.0, 0.5, -0.3)
+	for mm in [0.0, 19.9, -19.9]:
+		_confere(Engrenamento.larguras_sobrepoem(o, o + Vector3(0.15, 0, mm / 1000.0), z, 0.02, 0.02), "%f mm sobrepõe" % mm)
+	for mm in [20.0, -20.0, 20.1, 100.0]:
+		_confere(not Engrenamento.larguras_sobrepoem(o, o + Vector3(0.15, 0, mm / 1000.0), z, 0.02, 0.02), "%f mm não" % mm)
+	# Larguras diferentes, 10 e 30 mm: o limite também é 20 mm.
+	_confere(Engrenamento.larguras_sobrepoem(o, o + Vector3(0, 0, 0.019), z, 0.01, 0.03), "10+30 a 19 mm")
+	_confere(not Engrenamento.larguras_sobrepoem(o, o + Vector3(0, 0, 0.021), z, 0.01, 0.03), "10+30 a 21 mm")
+	for ruim in [0.0, -0.02, NAN, INF]:
+		_confere(not Engrenamento.larguras_sobrepoem(o, o, z, ruim, 0.05), "largura %f (1ª)" % ruim)
+		_confere(not Engrenamento.larguras_sobrepoem(o, o, z, 0.05, ruim), "largura %f (2ª)" % ruim)
+	_confere(not Engrenamento.larguras_sobrepoem(o, o, Vector3.ZERO, 0.02, 0.02), "eixo nulo na largura")
 
 
 ## Eixo Z inclinado de `graus` em torno de X.
