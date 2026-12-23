@@ -3,19 +3,16 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.2-1 (regras puras de engrenamento: eixos, módulo, ângulo; check)
+ESTADO: LIVRE
+PARTE: 3.2-2 (distância entre centros e largura sobreposta)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
-## Trava
-Base `6d6959c`. Arquivos: `scripts/sim/engrenamento.gd`, `teste/checks/check_engrenamento.gd`, `MAPA.md`.
-
 ## Onde parou (22/12/2026)
-3.1-5 feita: `ui/campos_engrenagem.gd` mostra diâmetros e passo. A 3.1 acabou.
+3.2-1 feita: `sim/engrenamento.gd` (eixos paralelos, módulo, α) e check.
 
 ## Próximo passo exato
-3.2-1: arquivo novo em `scripts/sim/` sem Node: par só engrena com eixos (Z da peça) paralelos, mesmo módulo e mesmo ângulo de pressão (com folga); check. Ler `docs/gdd/engrenagens.md`.
+3.2-2: em `sim/engrenamento.gd`, com d = centro B − centro A e n = eixo de A unitário: distância no plano = |d − (d·n)·n| deve ser m·(z1+z2)/2 ± 0,5 mm (configurável); larguras sobrepõem se |d·n| < (l1+l2)/2. Ampliar `check_engrenamento.gd`.
 
 ## Avisos que valem sempre
 - Engrenagem: sem botão “Adicionar” nem encaixe no eixo; o roadmap não prevê o botão: perguntar ao usuário.
@@ -42,7 +39,7 @@ Base `6d6959c`. Arquivos: `scripts/sim/engrenamento.gd`, `teste/checks/check_eng
 - `Manipulador.visible` = setas OU anel. Gestos: `em_gesto()`, `terminar_gesto()`.
 - O giro usa `p.rotation.z` (X e Y zero). Posição e giro gravam com 7 casas.
 - GDScript: `-0.0` vira +0; `Vector3` 32 bits (folga 1e-6); arrasto simulado exige `button_mask`.
-- Checks imprimem “!is_inside_tree” e vazamento (inofensivo).
+- Checks imprimem “!is_inside_tree” e vazamento (inofensivo): filtrar a saída (são muitas linhas).
 - `is_point_in_polygon` erra em milímetros: não usar.
 - Materiais: nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, recusados.
 - kg·m² é formatado em `campos_inercia.gd`.

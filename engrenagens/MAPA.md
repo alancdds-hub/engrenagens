@@ -1,6 +1,6 @@
 # Engrenagens: mapa do projeto
 
-Godot 4.8-stable (não .NET), 3D, GDScript. Abrir `project.godot`, F5.
+Godot 4.8-stable (não .NET), GDScript. Abrir `project.godot`, F5.
 
 Hoje: editor 3D; o motor gira eixo ou volante.
 
@@ -51,7 +51,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/comando_mudar_propriedade.gd` | `ComandoMudarPropriedade` |
 | `scripts/nucleo/ligacao_pecas.gd` | `LigacaoPecas`: `Peca.preso_a`; recusa ciclo |
 | `scripts/nucleo/comando_ligar_peca.gd` | `ComandoLigarPeca`: prender ou soltar |
-| `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
+| `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: eixo no mancal |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
 | `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: giro |
@@ -75,14 +75,15 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/pecas/peca_engrenagem.gd` | `PecaEngrenagem`: tipo “engrenagem” |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: salvar, carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: JSON conferido |
-| `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
+| `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva e abre no disco |
 | `scripts/nucleo/autosave.gd` | `Autosave` |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo de 1/240 s, aviso de NaN |
 | `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²); entrada ruim dá NaN |
-| `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |
+| `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito b |
 | `scripts/sim/curva_motor.gd` | `CurvaMotor`: τ = τmáx·(1 − ω/ω₀) |
 | `scripts/sim/geometria_engrenagem.gd` | `GeometriaEngrenagem`: diâmetros e passo |
 | `scripts/sim/perfil_engrenagem.gd` | `PerfilEngrenagem`: contorno 2D |
+| `scripts/sim/engrenamento.gd` | `Engrenamento`: o par pode engrenar |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
 | `teste/integracao_*.gd` | Testes com janela (`testes.md`, 6b) |
