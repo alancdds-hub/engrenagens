@@ -3,22 +3,21 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.3-1 (posição ideal ao mover)
+ESTADO: LIVRE
+PARTE: 3.3-2 (fase dos dentes)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: 3322afa85b37dd0d5c03cc40a500ec73d3c36af6
-ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/, engrenagens/MAPA.md
 
 ## Onde parou (23/12/2026)
-3.2-4 feita: `AvisoEngrenamento` no painel (texto e cor) para a engrenagem mais próxima da selecionada.
+3.3-1 feita: `EncaixeDentes.posicao_ideal` (`scripts/sim/`), ainda sem ligar na cena.
 
 ## Próximo passo exato
-3.3-1: função pura em `scripts/sim/`: ponto à distância `Engrenamento.distancia_centros` da outra, no plano dela, no sentido do arrasto; check. Sem ligar na cena (é a 3.3-3).
+3.3-2: em `EncaixeDentes`, função pura que dá o giro da arrastada para o dente entrar no vão (entram o giro e o centro da fixa); check. No perfil, o dente 0 fica em +X, anti-horário; conferir eixo virado de costas.
 
 ## Avisos que valem sempre
 - Engrenagem: sem botão “Adicionar” nem encaixe no eixo; o roadmap não prevê o botão: perguntar ao usuário.
 - Aviso do par: “mais próxima” = centro em 3D; no mesmo eixo pode esconder o par engrenado. Eixo torto ou α diferente: sem texto (perguntar).
+- Encaixe: o lado é onde o arrasto deixou o centro (não a direção do movimento); em cima do eixo não há posição.
 - Folga de distância fixa em ±0,5 mm: muito para módulo perto de 0,5 mm.
 - Engrenagem maciça. Adotados: m 0,5–20 mm, z 6–200, α 14,5–25°, largura 1–200 mm, pé 1,25·m.
 - Painel não edita módulo, dentes, largura e α (não pedido).

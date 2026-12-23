@@ -83,10 +83,11 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/sim/geometria_engrenagem.gd` | `GeometriaEngrenagem`: diâmetros e passo |
 | `scripts/sim/perfil_engrenagem.gd` | `PerfilEngrenagem`: contorno 2D |
 | `scripts/sim/engrenamento.gd` | `Engrenamento`: o par pode engrenar |
+| `scripts/sim/encaixe_dentes.gd` | `EncaixeDentes`: encaixe |
 | `teste/rodar.gd`, `teste/checar.sh` | Executor e atalho dos testes |
 | `teste/checks/check_*.gd` | Um check por assunto |
 | `teste/integracao_*.gd` | Testes com janela (`testes.md`, 6b) |
 | `teste/foto.gd` | Foto PNG em `teste/saida/` |
 
 ## Como alterar
-Abrir só o ligado à mudança. Arquivo novo ou movido: uma linha aqui (máx. 6 KB). Integração: arquivo novo por parte.
+Abrir só o ligado à mudança. Novo ou movido: uma linha aqui (máx. 6 KB). Integração: arquivo novo por parte.
