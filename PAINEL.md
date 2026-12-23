@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.3-1 (posição ideal ao mover)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 3322afa85b37dd0d5c03cc40a500ec73d3c36af6
+ARQUIVOS: engrenagens/scripts/sim/, engrenagens/teste/checks/, engrenagens/MAPA.md
 
 ## Onde parou (23/12/2026)
 3.2-4 feita: `AvisoEngrenamento` no painel (texto e cor) para a engrenagem mais próxima da selecionada.
