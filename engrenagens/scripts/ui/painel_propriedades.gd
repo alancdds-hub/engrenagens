@@ -10,6 +10,7 @@ extends PanelContainer
 ## Parte 1.5-4: abaixo da dica ficam o material, o volume e a massa (`CamposMaterial`).
 ## Parte 1.5-5: entre a dica e o material ficam o raio e o comprimento do cilindro (`CamposCilindro`).
 ## Parte 2.1-5: depois do cilindro, o atrito do mancal (`CamposMancal`).
+## Parte 3.1-5: depois do mancal, os diâmetros e o passo da engrenagem (`CamposEngrenagem`).
 ## Parte 1.6-3: entre o nome e o corpo ficam os botões Copiar, Colar e Excluir (`BotoesEdicao`), fixos (não rolam).
 ## Janela baixa: o painel não passa da borda de baixo da tela. O título, o nome, os botões e o aviso ficam fixos; só o corpo (os
 ## campos) rola (`rolagem()`), com a roda do mouse sobre ele ou pela barra.
@@ -41,6 +42,7 @@ var _posicao: CamposPosicao
 var _material: CamposMaterial
 var _cilindro: CamposCilindro
 var _mancal: CamposMancal
+var _engrenagem: CamposEngrenagem
 var _aviso: Label
 var _botoes: BotoesEdicao
 var _area: AreaTransferencia
@@ -112,6 +114,8 @@ func _init(selecao: Selecao, manipulador: Manipulador = null, area: AreaTransfer
 	_mancal.invalido.connect(_mostrar_aviso)
 	_mancal.mudou.connect(_mostrar_aviso.bind("").unbind(1))
 	_corpo.add_child(_mancal)
+	_engrenagem = CamposEngrenagem.new(selecao)
+	_corpo.add_child(_engrenagem)
 	_material = CamposMaterial.new(selecao)
 	_material.invalido.connect(_mostrar_aviso)
 	_material.mudou.connect(_mostrar_aviso.bind(""))
@@ -175,6 +179,10 @@ func campos_mancal() -> CamposMancal:
 	return _mancal
 
 
+func campos_engrenagem() -> CamposEngrenagem:
+	return _engrenagem
+
+
 ## Texto do aviso de recusa mostrado agora (vazio = sem aviso).
 func texto_aviso() -> String:
 	return _aviso.text
@@ -201,6 +209,7 @@ func atualizar() -> void:
 		_posicao.atualizar()
 		_cilindro.atualizar()
 		_mancal.atualizar()
+		_engrenagem.atualizar()
 		_material.atualizar()
 		_ajustar_altura()
 

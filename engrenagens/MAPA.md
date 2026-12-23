@@ -30,6 +30,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/ui/campos_material.gd` | `CamposMaterial`: material, volume, massa |
 | `scripts/ui/campos_cilindro.gd` | `CamposCilindro`: raio, comprimento |
 | `scripts/ui/campos_inercia.gd` | `CamposInercia`: massa, J e J do conjunto |
+| `scripts/ui/campos_engrenagem.gd` | `CamposEngrenagem`: diâmetros |
 | `scripts/ui/campos_carga.gd` | `CamposCarga`: carga e freio |
 | `scripts/ui/campos_mancal.gd` | `CamposMancal`: atrito do mancal |
 | `scripts/ui/campos_motor.gd` | `CamposMotor`: caixa “Motor ligado” |
@@ -42,7 +43,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada; sinal `mudou` |
 | `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar |
-| `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
+| `scripts/nucleo/comando.gd` | `Comando`: passo desfazível |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: desfazer e refazer (máx. 100) |
 | `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: painel e gestos |
 | `scripts/nucleo/comando_criar_peca.gd` | `ComandoCriarPeca`: criar peça |
@@ -53,12 +54,12 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/encaixe_mancal.gd` | `EncaixeMancal`: quando o eixo encaixa no mancal e solta |
 | `scripts/nucleo/encaixe_volante.gd` | `EncaixeVolante`: volante no eixo e J do conjunto |
 | `scripts/nucleo/encaixe_motor.gd` | `EncaixeMotor`: saída do motor |
-| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: motor e giro |
+| `scripts/nucleo/sim_rotacao.gd` | `SimRotacao`: giro |
 | `scripts/nucleo/setas_torque.gd` | `SetasTorque`: setas |
 | `scripts/sim/torques_giro.gd` | `TorquesGiro` |
 | `scripts/nucleo/comando_mover_eixo.gd` | `ComandoMoverEixo`: leva volantes |
 | `scripts/nucleo/comando_grupo.gd` | `ComandoGrupo`: comandos num passo |
-| `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar |
+| `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas |
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: giro do mouse em Z |
 | `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, zoom, vistas |
@@ -72,8 +73,8 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/pecas/peca_motor.gd` | `PecaMotor`: tipo “motor” |
 | `scripts/pecas/malha_engrenagem.gd` | `MalhaEngrenagem`: perfil extrudado |
 | `scripts/pecas/peca_engrenagem.gd` | `PecaEngrenagem`: tipo “engrenagem” |
-| `scripts/pecas/lista_pecas.gd` | `ListaPecas`: a lista, salvar e carregar |
-| `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
+| `scripts/pecas/lista_pecas.gd` | `ListaPecas`: salvar, carregar |
+| `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: JSON conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
 | `scripts/nucleo/autosave.gd` | `Autosave` |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo de 1/240 s, aviso de NaN |
