@@ -3,16 +3,18 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.2-3 (resultado da detecção)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: e0953c3
+ARQUIVOS: sim/engrenamento.gd, teste/checks/check_engrenamento_resultado.gd
 
 ## Onde parou (23/12/2026)
 3.2-2 feita: em `sim/engrenamento.gd`, distância entre centros e largura sobreposta, com check.
 
 ## Próximo passo exato
-3.2-3: em `sim/engrenamento.gd`, função que devolve “engrenada”, “longe”, “sobreposta” (distância menor que a − folga) ou “módulos diferentes”; check. O roadmap não nomeia eixo torto, α diferente nem larguras separadas (sugestão: larguras separadas = “longe”).
+3.2-3: função de resultado (“engrenada”, “longe”, “sobreposta”, “módulos diferentes”) e check.
 
 ## Avisos que valem sempre
 - Engrenagem: sem botão “Adicionar” nem encaixe no eixo; o roadmap não prevê o botão: perguntar ao usuário.
