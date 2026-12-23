@@ -3,13 +3,14 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.2-4 (aviso na tela do par mais próximo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
 
 ## Onde parou (23/12/2026)
 3.2-3 feita: `Engrenamento.resultado(Roda, Roda)` devolve os 4 textos ou "", com check.
+3.2-4 em andamento. Base: daad57f. Arquivos: script novo em `scripts/`, integração nova, `peca_engrenagem.gd`, `principal.tscn` ou script filho.
 
 ## Próximo passo exato
 3.2-4: script novo (não ampliar `principal.gd`); `Roda` de cada `PecaEngrenagem` com `transform_no_mundo()` (origin, basis.z); "" = sem aviso; integração nova.
