@@ -3,10 +3,12 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: LIVRE
+ESTADO: TRAVA
 PARTE: 3.2-2 (distância entre centros e largura sobreposta)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
+BASE: 7e7104d
+ARQUIVOS: sim/engrenamento.gd, check_engrenamento.gd
 
 ## Onde parou (22/12/2026)
 3.2-1 feita: `sim/engrenamento.gd` (eixos paralelos, módulo, α) e check.
