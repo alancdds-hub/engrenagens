@@ -1,6 +1,6 @@
 class_name Engrenamento
 extends RefCounted
-## Regras de engrenamento entre duas engrenagens retas externas (partes 3.2-1 e 3.2-2). Funções puras, sem Node.
+## Regras de engrenamento entre duas engrenagens retas externas (partes 3.2-1 a 3.2-3). Funções puras, sem Node.
 ## O par precisa de eixos paralelos, mesmo módulo, mesmo ângulo de pressão, distância certa entre centros
 ## e larguras sobrepostas. Centros no mundo, larguras e folgas em m.
 ## O eixo é a direção do Z da peça no mundo (`transform_no_mundo().basis.z`); não precisa ter módulo 1 e o
@@ -15,6 +15,10 @@ extends RefCounted
 ##   distância certa:    a = m·(z1 + z2)/2
 ##   distância no plano: |d − (d·n)·n|, aceita em a ± folga
 ##   larguras:           sobrepõem se |d·n| < (l1 + l2)/2 (faces só encostadas não contam)
+##
+## `resultado` decide nesta ordem: entrada inválida → "" · módulos diferentes (em qualquer posição) ·
+## eixo torto ou α diferente → "" (sem texto definido) · larguras separadas → longe ·
+## distância < a − folga → sobreposta · > a + folga → longe · senão engrenada.
 
 # Folgas adotadas (o usuário pode mudar): só cobrem arredondamento e um desalinhamento mínimo.
 const FOLGA_EIXOS: float = 0.5 * PI / 180.0  # 0,5°
@@ -23,6 +27,31 @@ const FOLGA_ANGULO: float = 0.01 * PI / 180.0  # 0,01°
 const FOLGA_DISTANCIA: float = 0.0005  # ± 0,5 mm entre centros
 ## `Vector3` tem 32 bits: 1 µm de arredondamento não decide nos limites.
 const _ARREDONDAMENTO: float = 1e-6
+
+# Respostas de `resultado`.
+const ENGRENADA: String = "engrenada"
+const LONGE: String = "longe"
+const SOBREPOSTA: String = "sobreposta"
+const MODULOS_DIFERENTES: String = "módulos diferentes"
+const SEM_RESULTADO: String = ""
+
+
+## Dados de uma engrenagem para `resultado`: centro e eixo no mundo, m e largura em m, α em rad.
+class Roda:
+	var centro: Vector3
+	var eixo: Vector3
+	var m: float
+	var z: int
+	var alfa: float
+	var largura: float
+
+	func _init(p_centro: Vector3, p_eixo: Vector3, p_m: float, p_z: int, p_alfa: float, p_largura: float) -> void:
+		centro = p_centro
+		eixo = p_eixo
+		m = p_m
+		z = p_z
+		alfa = p_alfa
+		largura = p_largura
 
 
 static func eixos_paralelos(eixo_a: Vector3, eixo_b: Vector3) -> bool:
@@ -86,6 +115,31 @@ static func larguras_sobrepoem(centro_a: Vector3, centro_b: Vector3, eixo_a: Vec
 	if largura_a <= 0.0 or largura_b <= 0.0:
 		return false
 	return axial < (largura_a + largura_b) / 2.0 - _ARREDONDAMENTO
+
+
+static func resultado(a: Roda, b: Roda) -> String:
+	if not _roda_valida(a) or not _roda_valida(b):
+		return SEM_RESULTADO
+	if not mesmo_modulo(a.m, b.m):
+		return MODULOS_DIFERENTES
+	if not eixos_paralelos(a.eixo, b.eixo) or not mesmo_angulo(a.alfa, b.alfa):
+		return SEM_RESULTADO
+	if not larguras_sobrepoem(a.centro, b.centro, a.eixo, a.largura, b.largura):
+		return LONGE
+	if distancia_certa(a.centro, b.centro, a.eixo, a.m, a.z, b.z):
+		return ENGRENADA
+	if distancia_no_plano(a.centro, b.centro, a.eixo) < distancia_centros(a.m, a.z, b.z):
+		return SOBREPOSTA
+	return LONGE
+
+
+static func _roda_valida(r: Roda) -> bool:
+	if r == null or not r.centro.is_finite() or not _eixo_valido(r.eixo):
+		return false
+	if not is_finite(r.largura) or r.largura <= 0.0:
+		return false
+	return GeometriaEngrenagem.modulo_valido(r.m) and GeometriaEngrenagem.dentes_validos(r.z) \
+			and GeometriaEngrenagem.angulo_valido(r.alfa)
 
 
 static func _posicoes_validas(centro_a: Vector3, centro_b: Vector3, eixo_a: Vector3) -> bool:

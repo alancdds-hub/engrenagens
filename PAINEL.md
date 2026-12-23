@@ -3,21 +3,20 @@
 Único arquivo que muda a cada conversa (máximo 4 KB: se passar, encurtar antes de gravar). `PROGRESSO.md` é arquivo morto: NÃO ler nem gravar.
 
 ## Estado (a IA monitora lê só este bloco)
-ESTADO: TRAVA
-PARTE: 3.2-3 (resultado da detecção)
+ESTADO: LIVRE
+PARTE: 3.2-4 (aviso na tela do par mais próximo)
 ESFORCO: Alto
 MENSAGEM_PARA_COLAR: prossiga
-BASE: e0953c3
-ARQUIVOS: sim/engrenamento.gd, teste/checks/check_engrenamento_resultado.gd
 
 ## Onde parou (23/12/2026)
-3.2-2 feita: em `sim/engrenamento.gd`, distância entre centros e largura sobreposta, com check.
+3.2-3 feita: `Engrenamento.resultado(Roda, Roda)` devolve os 4 textos ou "", com check.
 
 ## Próximo passo exato
-3.2-3: função de resultado (“engrenada”, “longe”, “sobreposta”, “módulos diferentes”) e check.
+3.2-4: script novo (não ampliar `principal.gd`); `Roda` de cada `PecaEngrenagem` com `transform_no_mundo()` (origin, basis.z); "" = sem aviso; integração nova.
 
 ## Avisos que valem sempre
 - Engrenagem: sem botão “Adicionar” nem encaixe no eixo; o roadmap não prevê o botão: perguntar ao usuário.
+- Eixo torto ou α diferente dá "" (sem aviso): perguntar se quer texto.
 - Folga de distância fixa em ±0,5 mm: é muito para módulo perto de 0,5 mm.
 - Engrenagem maciça, sem furo. Adotados: m 0,5–20 mm, z 6–200, α 14,5–25°, largura 1–200 mm, pé 1,25·m.
 - Painel não mostra nem edita módulo, dentes, largura e α (não pedido).
@@ -31,7 +30,7 @@ ARQUIVOS: sim/engrenamento.gd, teste/checks/check_engrenamento_resultado.gd
 - Freio a 100% = 10 N·m (`FREIO_MAX`). Carga por rpm é digitada como torque a 1.000 rpm.
 - Cargas e freios do eixo e dos volantes presos se somam; o cilindro de teste não tem.
 - `zerar()` sem botão; giro simulado não aparece em `rotation` nem em “Giro Z”.
-- Eixo prende num mancal só; raio não conferido. Mancal movido não leva o eixo. Mudar ligação não emite `lista.mudou`.
+- Eixo prende num mancal só; raio não conferido. Mancal movido não leva o eixo. Ligação não emite `lista.mudou`.
 - Volante só encaixa arrastando o volante; sobreposição não conferida. Colar eixo não copia volantes.
 - Arrasto cortado por tecla (W, E, Ctrl+V) não encaixa nem solta.
 - `user://autosave.json` sobrando trava as integrações: apagar.
@@ -42,15 +41,14 @@ ARQUIVOS: sim/engrenamento.gd, teste/checks/check_engrenamento_resultado.gd
 - `Manipulador.visible` = setas OU anel. Gestos: `em_gesto()`, `terminar_gesto()`.
 - O giro usa `p.rotation.z` (X e Y zero). Posição e giro gravam com 7 casas.
 - GDScript: `-0.0` vira +0; `Vector3` 32 bits (folga 1e-6); arrasto simulado exige `button_mask`.
-- Checks imprimem “!is_inside_tree” e vazamento (inofensivo): filtrar a saída (são muitas linhas).
+- Checks imprimem “!is_inside_tree” e vazamento (inofensivo): filtrar a saída.
 - `is_point_in_polygon` erra em milímetros: não usar.
 - Materiais: nome minúsculo (“aço”, “madeira pinus”). `check_comandos_peca.gd` usa “Aço”/“Madeira”, recusados.
-- kg·m² é formatado em `campos_inercia.gd`.
 - Visual (não pedido): texto diz “parte 1.4b”; ajuda sem Delete e Ctrl+C/V/Z/Y; sem grade de 10 e 1 cm; “Adicionar:” cobre peças.
 - Raio maior enterra o cilindro.
 - Renomear não atualiza “Selecionada:” até a câmera mexer. O cilindro de teste ainda nasce na cena.
 - Adicionar repetido empilha. Sem seleção o painel some (e o Colar). Desfazer exclusão não volta a seleção.
 - Abrir substitui sem perguntar; um só arquivo salvo.
 - Autosave: com a pergunta aberta o X não fecha. No navegador, fechar a aba não avisa.
-- `ConfirmationDialog`: fechar = cancelar; escolha que apaga: `AcceptDialog` + `add_button`.
+- `ConfirmationDialog`: fechar = cancelar; apagar: `AcceptDialog` + `add_button`.
 - Diálogo em inglês. Navegador, mouse e placa de vídeo reais nunca testados.
