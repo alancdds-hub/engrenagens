@@ -14,7 +14,11 @@ const _SENO_MIN: float = 1e-5
 
 
 static func gerar(m: float, z: int, largura: float, alfa: float = GeometriaEngrenagem.ANGULO_PADRAO) -> ArrayMesh:
-	var contorno: PackedVector2Array = PerfilEngrenagem.pontos(m, z, alfa)
+	return extrudar(PerfilEngrenagem.pontos(m, z, alfa), largura)
+
+
+## Extruda um contorno anti-horário visível do centro (a peça usa também para o destaque, 3.1-4).
+static func extrudar(contorno: PackedVector2Array, largura: float) -> ArrayMesh:
 	if contorno.is_empty() or not is_finite(largura) or largura <= 0.0:
 		return null
 	var vertices := PackedVector3Array()

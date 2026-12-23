@@ -118,7 +118,7 @@ func _recusas() -> void:
 	_recusa(_variar(bom, func(d): d["versao"] = 2), "mais nova", "versão futura")
 	_recusa(_variar(bom, func(d): d.erase("projeto")), "projeto", "sem projeto")
 	_recusa(_variar(bom, func(d): d["projeto"].erase("pecas")), "lista de peças", "sem lista de peças")
-	_recusa(_variar(bom, func(d): d["projeto"]["pecas"][1]["tipo"] = "engrenagem"), "peça 2: tipo desconhecido", "tipo desconhecido")
+	_recusa(_variar(bom, func(d): d["projeto"]["pecas"][1]["tipo"] = "polia"), "peça 2: tipo desconhecido", "tipo desconhecido")
 	_recusa(_variar(bom, func(d): d["projeto"]["pecas"][1]["raio"] = -1.0), "peça 2: raio", "raio fora do limite")
 	_recusa(_variar(bom, func(d): d["projeto"]["pecas"][1]["id"] = 1), "repetido", "id repetido")
 	_recusa(_variar(bom, func(d): d["projeto"]["pecas"][0]["nome"] = "x".repeat(81)), "peça 1: nome", "nome grande")

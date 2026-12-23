@@ -10,7 +10,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 |---|---|
 | `project.godot`, `cenas/principal.tscn` | Configuração e cena |
 | `scripts/principal.gd` | Cena, peças, ferramentas, textos e entrada |
-| `scripts/principal_historico.gd` | Estende `principal.gd`: histórico; Ctrl+Z e Ctrl+Y |
+| `scripts/principal_historico.gd` | Estende `principal.gd`: histórico |
 | `scripts/principal_projeto.gd` | Idem: Salvar, Abrir, Exportar, Importar |
 | `scripts/principal_autosave.gd` | Idem: autosave e recuperar |
 | `scripts/principal_adicionar.gd` | Idem: “Adicionar” |
@@ -38,10 +38,10 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/ui/tacometro.gd` | `Tacometro`: rpm da peça selecionada |
 | `scripts/ui/torquimetro.gd` | `Torquimetro`: N·m, W e cv |
 | `scripts/ui/grafico_tempo.gd` | `GraficoTempo`: rpm nos últimos 10 s |
-| `scripts/nucleo/unidades.gd` | `Unidades`: SI e pt-BR, lê “1,5 kg” |
+| `scripts/nucleo/unidades.gd` | `Unidades`: SI e pt-BR |
 | `scripts/nucleo/materiais.gd` | `Materiais`: 12 materiais |
 | `scripts/nucleo/selecao.gd` | `Selecao`: peça selecionada; sinal `mudou` |
-| `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar (+10 cm em X) |
+| `scripts/nucleo/area_transferencia.gd` | `AreaTransferencia`: copiar e colar |
 | `scripts/nucleo/comando.gd` | `Comando`: um passo que dá para desfazer |
 | `scripts/nucleo/historico_comandos.gd` | `HistoricoComandos`: desfazer e refazer (máx. 100) |
 | `scripts/nucleo/ligacao_historico.gd` | `LigacaoHistorico`: painel e gestos |
@@ -61,7 +61,7 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/nucleo/manipulacao.gd` | `Manipulacao`: contas de mover e girar |
 | `scripts/nucleo/manipulador.gd` | `Manipulador`: setas dos eixos e anel de giro |
 | `scripts/nucleo/giro_em_z.gd` | `GiroEmZ`: giro do mouse em Z |
-| `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, deslocar, zoom, F, vistas 1, 3, 7 |
+| `scripts/nucleo/camera_orbital.gd` | `CameraOrbital`: órbita, zoom, vistas |
 | `scripts/nucleo/piso_grade.gd` | `PisoGrade`: piso com grade de 1 m |
 | `scripts/pecas/peca.gd` | `Peca`: peça base |
 | `scripts/pecas/peca_cilindro.gd` | `PecaCilindro`: cilindro em Z |
@@ -71,10 +71,11 @@ Caminhos em `engrenagens/`. `class_name` único. `.gd.uid` novo vai junto.
 | `scripts/pecas/peca_volante.gd` | `PecaVolante`: tipo “volante” |
 | `scripts/pecas/peca_motor.gd` | `PecaMotor`: tipo “motor” |
 | `scripts/pecas/malha_engrenagem.gd` | `MalhaEngrenagem`: perfil extrudado |
+| `scripts/pecas/peca_engrenagem.gd` | `PecaEngrenagem`: tipo “engrenagem” |
 | `scripts/pecas/lista_pecas.gd` | `ListaPecas`: a lista, salvar e carregar |
 | `scripts/nucleo/formato_projeto.gd` | `FormatoProjeto`: projeto em JSON, conferido |
 | `scripts/nucleo/projeto_arquivo.gd` | `ProjetoArquivo`: salva (via `.tmp`) e abre no disco |
-| `scripts/nucleo/autosave.gd` | `Autosave`: a cada 2 min e ao fechar |
+| `scripts/nucleo/autosave.gd` | `Autosave` |
 | `scripts/sim/relogio_sim.gd` | `RelogioSim`: passo de 1/240 s, aviso de NaN |
 | `scripts/sim/inercia.gd` | `Inercia`: J (kg·m²); entrada ruim dá NaN |
 | `scripts/sim/integrador_rotacional.gd` | `IntegradorRotacional`: passo α = τ/J, atrito viscoso b |

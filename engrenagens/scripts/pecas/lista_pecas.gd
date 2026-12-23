@@ -27,11 +27,13 @@ static func criar_por_tipo(nome_do_tipo: String) -> Peca:
 			return PecaVolante.new()
 		PecaMotor.TIPO:
 			return PecaMotor.new()
+		PecaEngrenagem.TIPO:
+			return PecaEngrenagem.new()
 	return null
 
 
 static func tipos() -> PackedStringArray:
-	return PackedStringArray([PecaCilindro.TIPO, PecaEixo.TIPO_EIXO, PecaMancal.TIPO, PecaVolante.TIPO_VOLANTE, PecaMotor.TIPO])
+	return PackedStringArray([PecaCilindro.TIPO, PecaEixo.TIPO_EIXO, PecaMancal.TIPO, PecaVolante.TIPO_VOLANTE, PecaMotor.TIPO, PecaEngrenagem.TIPO])
 
 
 ## Põe a peça na lista e na cena. Peça com id 0 recebe o próximo id; peça com id (vinda de arquivo)
